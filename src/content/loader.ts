@@ -78,11 +78,11 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
 
 export const CURRICULUM_ROADMAP = [
   { level: 'A1', title: 'Découverte & bases solides', units: 12, status: 'Semaine 1 active', unlocked: true },
-  { level: 'A2', title: 'Autonomie quotidienne & datif', units: 14, status: 'Phase 3', unlocked: false },
-  { level: 'B1', title: 'Seuil & Goethe B1 ≥ 90/100', units: 16, status: 'Phase 3', unlocked: false },
-  { level: 'B2', title: 'Nuances & interface en allemand', units: 16, status: 'Phase 4', unlocked: false },
-  { level: 'C1', title: 'Maîtrise académique & pro', units: 16, status: 'Phase 4', unlocked: false },
-  { level: 'C2', title: 'Style, idiomes & synthèse', units: 12, status: 'Phase 4', unlocked: false },
+  { level: 'A2', title: 'Autonomie quotidienne', units: 14, status: 'En préparation', unlocked: false },
+  { level: 'B1', title: 'Seuil & autonomie complète', units: 16, status: 'En préparation', unlocked: false },
+  { level: 'B2', title: 'Nuances & interface en allemand', units: 16, status: 'En préparation', unlocked: false },
+  { level: 'C1', title: 'Maîtrise académique & pro', units: 16, status: 'En préparation', unlocked: false },
+  { level: 'C2', title: 'Style, idiomes & synthèse', units: 12, status: 'En préparation', unlocked: false },
 ] as const;
 
 export const GOETHE_REDEMITTEL_A1 = [

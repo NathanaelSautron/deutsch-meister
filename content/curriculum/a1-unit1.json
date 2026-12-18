@@ -10,19 +10,19 @@
       "level": "A1",
       "unit": "a1-u1",
       "title": "Prononciation essentielle (ich/ach, ü/ö, h, voyelles)",
-      "shortRule": "L'allemand se prononce de façon très régulière : le « h » initial est expiré, le « ch » change selon la voyelle précédente (doux après i/e/ä/ö/ü, guttural après a/o/u/au), et la longueur des voyelles change parfois le sens.",
+      "shortRule": "L'allemand se prononce de façon très régulière : le « h » au début d'un mot se souffle doucement, et la longueur des voyelles change parfois le sens.",
       "schema": [
-        "ich-Laut (doux, langue vers le palais) : ich, nicht, sprechen, Brötchen",
-        "ach-Laut (guttural, fond de gorge) : machen, Buch, Sprache, Woche",
-        "h initial expiré : Haus, haben, heißen (≠ h muet après voyelle qui allonge : wohnen, gehen)",
-        "Paires proches : schon (déjà) ≠ schön (beau) · Stadt (ville) ≠ Staat (État)"
+        "Souffle le « h » au début des mots, comme pour faire de la buée : Haus, haben, heißen",
+        "Après une voyelle, le « h » ne s'entend pas mais allonge le son : wohnen, gehen",
+        "« ch » doux (après i, e, ä, ö, ü) : ich, nicht, sprechen, Brötchen",
+        "« ch » plus grave (après a, o, u) : machen, Buch, Sprache, Woche"
       ],
       "examples": [
         { "de": "Ich spreche nicht so schnell.", "fr": "Je ne parle pas si vite.", "highlight": "ich / spreche / nicht" },
         { "de": "Das Buch ist für die Woche.", "fr": "Le livre est pour la semaine.", "highlight": "Buch / Woche" },
         { "de": "Ich wohne in einem Haus.", "fr": "J'habite dans une maison.", "highlight": "wohne / Haus" }
       ],
-      "frenchTrap": "Ne confonds pas « schon » (déjà, o fermé) et « schön » (beau, eu arrondi), et n'oublie pas d'expirer le « h » au début des mots comme « Haus » ou « haben ».",
+      "frenchTrap": "Ne confonds pas « schon » (déjà) et « schön » (beau, lèvres arrondies comme dans « feu »), et pense à souffler le « h » de « Haus » ou « haben ».",
       "prerequisites": [],
       "source": {
         "origin": "ai_unverified",
@@ -327,7 +327,7 @@
       "contextDe": "schön",
       "options": ["schon (déjà)", "schön (beau)"],
       "acceptedAnswers": ["schön (beau)"],
-      "explanation": "« schön » se prononce avec un ö arrondi (comme « feu » en français), tandis que « schon » a un o fermé.",
+      "explanation": "« schön » se prononce avec les lèvres arrondies (comme « feu »), tandis que « schon » se prononce avec un « o » simple.",
       "errorCategory": "vocabulaire",
       "source": { "origin": "ai_unverified", "note": "Paire minimale standard DaF A1" }
     },

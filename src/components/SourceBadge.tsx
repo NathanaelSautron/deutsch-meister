@@ -1,21 +1,48 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Info } from 'lucide-react';
 import type { SourceRef } from '../domain/schemas';
 
+/**
+ * Affiche la source ou la mention « Généré par IA, à vérifier »
+ * discrètement derrière une petite icône d'information.
+ */
 export const SourceBadge: React.FC<{ source: SourceRef }> = ({ source }) => {
+  const [open, setOpen] = useState(false);
   const isVerified = source.origin === 'file';
+  const label = isVerified
+    ? `Contenu vérifié (${source.note ?? 'dictionnaire de référence'})`
+    : 'Généré par IA, à vérifier';
+
   return (
-    <span
-      title={source.note ?? ''}
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium border ${
-        isVerified
-          ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
-          : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800'
-      }`}
-    >
-      <span aria-hidden="true">{isVerified ? '✓' : '⚠'}</span>
-      {isVerified
-        ? `Source : ${source.file?.replace('sources/', '') ?? 'fichier local'}`
-        : 'Généré par IA, à vérifier'}
+    <span className="relative inline-flex items-center">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        onBlur={() => setOpen(false)}
+        aria-label={label}
+        title={label}
+        className="inline-flex items-center justify-center w-7 h-7 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+      >
+        <Info className="w-4 h-4" />
+      </button>
+      {open && (
+        <span
+          role="tooltip"
+          className="absolute right-0 top-8 z-40 w-60 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 text-xs text-slate-700 dark:text-slate-200 shadow-lg"
+        >
+          {isVerified ? (
+            <>
+              <strong className="text-emerald-700 dark:text-emerald-400">Vérifié</strong>
+              {source.note ? ` — ${source.note.replace(/noms\.csv|verbes\.csv/gi, 'dictionnaire')}` : ''}
+            </>
+          ) : (
+            <>
+              <strong className="text-amber-700 dark:text-amber-400">Généré par IA, à vérifier</strong>
+              {source.note ? ` — ${source.note}` : ''}
+            </>
+          )}
+        </span>
+      )}
     </span>
   );
 };

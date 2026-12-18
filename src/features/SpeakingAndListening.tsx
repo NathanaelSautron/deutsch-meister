@@ -11,10 +11,10 @@ interface SpeakingProps {
 }
 
 const MINIMAL_PAIRS = [
-  { id: 'mp-1', a: 'schon', aFr: 'déjà', b: 'schön', bFr: 'beau', focus: 'o fermé vs ö arrondi' },
+  { id: 'mp-1', a: 'schon', aFr: 'déjà', b: 'schön', bFr: 'beau', focus: 'o simple vs ö (comme « feu »)' },
   { id: 'mp-2', a: 'Stadt', aFr: 'ville', b: 'Staat', bFr: 'État', focus: 'a court vs a long' },
-  { id: 'mp-3', a: 'ich', aFr: 'je (ich-Laut doux)', b: 'ach', bFr: 'ah (ach-Laut guttural)', focus: 'ich-Laut vs ach-Laut' },
-  { id: 'mp-4', a: 'Haus', aFr: 'maison (h expiré)', b: 'aus', bFr: 'de / hors de (sans h)', focus: 'h initial expiré' },
+  { id: 'mp-3', a: 'ich', aFr: 'je', b: 'ach', bFr: 'ah', focus: 'ch doux vs ch plus grave' },
+  { id: 'mp-4', a: 'Haus', aFr: 'maison', b: 'aus', bFr: 'de / hors de', focus: 'Souffle le h, comme pour faire de la buée' },
 ];
 
 export const SpeakingAndListening: React.FC<SpeakingProps> = ({

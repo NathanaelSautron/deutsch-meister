@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
-  CalendarCheck,
-  BookA,
-  Table2,
+  Compass,
+  Layers,
   GraduationCap,
-  Mic,
-  BookOpen,
-  Award,
-  Gamepad2,
   BarChart3,
   Moon,
   Sun,
@@ -18,41 +13,26 @@ import {
   patchProfile,
   type UserProfileRecord,
 } from './storage/db';
-import { DailySession } from './features/DailySession';
-import { VocabularyModule } from './features/VocabularyModule';
-import { DeclensionWorkshop } from './features/DeclensionWorkshop';
-import { GrammarAndConjugation } from './features/GrammarAndConjugation';
-import { SpeakingAndListening } from './features/SpeakingAndListening';
-import { ReadingAndWriting } from './features/ReadingAndWriting';
-import { GoetheAndErrors } from './features/GoetheAndErrors';
-import { PlayAndStory } from './features/PlayAndStory';
+import { LearnHome } from './features/LearnHome';
+import { ReviewHub } from './features/ReviewHub';
+import { GrammarHub } from './features/GrammarHub';
 import { DashboardAndSettings } from './features/DashboardAndSettings';
 
-type TabKey =
-  | 'daily'
-  | 'vocab'
-  | 'declension'
-  | 'grammar'
-  | 'speaking'
-  | 'reading'
-  | 'goethe'
-  | 'play'
-  | 'dashboard';
+type MainTab = 'learn' | 'review' | 'grammar' | 'progress';
 
-const NAV_ITEMS: Array<{ id: TabKey; label: string; icon: React.FC<{ className?: string }> }> = [
-  { id: 'daily', label: 'Séance du jour', icon: CalendarCheck },
-  { id: 'vocab', label: 'Vocabulaire', icon: BookA },
-  { id: 'declension', label: 'Déclinaisons', icon: Table2 },
+const NAV_ITEMS: Array<{
+  id: MainTab;
+  label: string;
+  icon: React.FC<{ className?: string }>;
+}> = [
+  { id: 'learn', label: 'Apprendre', icon: Compass },
+  { id: 'review', label: 'Réviser', icon: Layers },
   { id: 'grammar', label: 'Grammaire', icon: GraduationCap },
-  { id: 'speaking', label: 'Oral & Écoute', icon: Mic },
-  { id: 'reading', label: 'Lecture & Écrit', icon: BookOpen },
-  { id: 'goethe', label: 'Goethe & Erreurs', icon: Award },
-  { id: 'play', label: 'Histoire & Jeux', icon: Gamepad2 },
-  { id: 'dashboard', label: 'Suivi & Réglages', icon: BarChart3 },
+  { id: 'progress', label: 'Progrès', icon: BarChart3 },
 ];
 
 export function App() {
-  const [tab, setTab] = useState<TabKey>('daily');
+  const [tab, setTab] = useState<MainTab>('learn');
   const [profile, setProfile] = useState<UserProfileRecord>(DEFAULT_PROFILE);
 
   const loadProfile = async () => {
@@ -75,44 +55,103 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-black text-xs tracking-tight">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      {/* Barre supérieure (logo + 4 onglets sur ordinateur + mode sombre) */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-black text-xs tracking-tight shrink-0">
               DE
             </span>
-            <div>
-              <span className="font-extrabold text-sm sm:text-base tracking-tight">
-                DeutschMeister
-              </span>
-              <span className="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 ml-2">
-                A1 → C2 · Oral courant & Goethe ≥ 90
-              </span>
-            </div>
+            <span className="font-extrabold text-base tracking-tight truncate">
+              DeutschMeister
+            </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="hidden md:inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold">
-              Est. {profile.estimatedLevel} · Série {profile.streakDays} j
+          {/* Navigation 4 onglets sur ordinateur */}
+          <nav
+            aria-label="Navigation principale"
+            className="hidden md:flex items-center gap-1"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = tab === item.id;
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTab(item.id)}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold min-h-[40px] transition cursor-pointer ${
+                    active
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="hidden sm:inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold">
+              {profile.streakDays} j · {profile.points} pts
             </span>
             <button
               type="button"
               onClick={() => void updateProfile({ darkMode: !profile.darkMode })}
-              className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               aria-label={profile.darkMode ? 'Activer le mode clair' : 'Activer le mode sombre'}
             >
-              {profile.darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+              {profile.darkMode ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Navigation scrollable sur mobile, complète sur desktop */}
-        <nav
-          aria-label="Modules principaux"
-          className="max-w-6xl mx-auto px-4 pb-2 flex items-center gap-1 overflow-x-auto lg:overflow-x-visible lg:flex-wrap"
-        >
+      {/* Contenu principal (marge basse sur mobile pour la barre fixe) */}
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 pt-5 pb-24 md:pb-10">
+        {tab === 'learn' && (
+          <LearnHome
+            profile={profile}
+            onUpdateProfile={updateProfile}
+            onGoToReview={() => setTab('review')}
+          />
+        )}
+        {tab === 'review' && (
+          <ReviewHub
+            capitalizationMode={profile.capitalizationMode}
+            speechRate={profile.speechRate}
+            onSpeechRateChange={(speechRate) => void updateProfile({ speechRate })}
+          />
+        )}
+        {tab === 'grammar' && (
+          <GrammarHub
+            completedLessonIds={profile.completedLessonIds ?? []}
+            capitalizationMode={profile.capitalizationMode}
+            speechRate={profile.speechRate}
+          />
+        )}
+        {tab === 'progress' && (
+          <DashboardAndSettings
+            profile={profile}
+            onUpdateProfile={updateProfile}
+            onRefreshAll={loadProfile}
+          />
+        )}
+      </main>
+
+      {/* Barre de navigation fixe en bas sur mobile : 4 icônes + libellés, sans défilement */}
+      <nav
+        aria-label="Navigation mobile"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur"
+      >
+        <div className="grid grid-cols-4">
           {NAV_ITEMS.map((item) => {
             const active = tab === item.id;
             const Icon = item.icon;
@@ -121,66 +160,19 @@ export function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] text-[11px] font-semibold transition cursor-pointer ${
                   active
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'text-indigo-600 dark:text-indigo-400'
+                    : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
-                {item.label}
+                <Icon className="w-5 h-5" />
+                <span>{item.label}</span>
               </button>
             );
           })}
-        </nav>
-      </header>
-
-      {/* Main content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-        {tab === 'daily' && (
-          <DailySession
-            profile={profile}
-            onChangeDuration={(dailyMinutes) => void updateProfile({ dailyMinutes })}
-            onNavigate={setTab}
-          />
-        )}
-        {tab === 'vocab' && (
-          <VocabularyModule
-            capitalizationMode={profile.capitalizationMode}
-            speechRate={profile.speechRate}
-          />
-        )}
-        {tab === 'declension' && (
-          <DeclensionWorkshop capitalizationMode={profile.capitalizationMode} />
-        )}
-        {tab === 'grammar' && (
-          <GrammarAndConjugation
-            capitalizationMode={profile.capitalizationMode}
-            speechRate={profile.speechRate}
-          />
-        )}
-        {tab === 'speaking' && (
-          <SpeakingAndListening
-            speechRate={profile.speechRate}
-            onSpeechRateChange={(speechRate) => void updateProfile({ speechRate })}
-          />
-        )}
-        {tab === 'reading' && <ReadingAndWriting speechRate={profile.speechRate} />}
-        {tab === 'goethe' && (
-          <GoetheAndErrors
-            targetExamLevel={profile.targetExamLevel}
-            targetExamDate={profile.targetExamDate}
-          />
-        )}
-        {tab === 'play' && <PlayAndStory speechRate={profile.speechRate} />}
-        {tab === 'dashboard' && (
-          <DashboardAndSettings
-            profile={profile}
-            onUpdateProfile={updateProfile}
-            onRefreshAll={loadProfile}
-          />
-        )}
-      </main>
+        </div>
+      </nav>
     </div>
   );
 }

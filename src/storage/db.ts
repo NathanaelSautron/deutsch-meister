@@ -29,6 +29,7 @@ export interface UserProfileRecord {
   lastActiveDate: string | null; // YYYY-MM-DD (heure locale)
   points: number;
   badges: string[];
+  completedLessonIds?: string[];
   declensionHeatmap: Record<string, { attempts: number; errors: number }>;
 }
 
@@ -176,6 +177,7 @@ export const DEFAULT_PROFILE: UserProfileRecord = {
   lastActiveDate: null,
   points: 0,
   badges: [],
+  completedLessonIds: [],
   declensionHeatmap: {},
 };
 
