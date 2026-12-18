@@ -39,13 +39,17 @@ export const DeclensionWorkshop: React.FC<{ capitalizationMode: CapitalizationMo
       setTimeLeft((t) => {
         if (t <= 1) {
           window.clearInterval(id);
+          setResult({
+            ok: false,
+            text: `Temps écoulé ! Réponse attendue : « ${drill.expectedArticle} ». ${drill.explanationFr}`,
+          });
           return 0;
         }
         return t - 1;
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [aidMode, drillIdx, result]);
+  }, [aidMode, drillIdx, result, drill.expectedArticle, drill.explanationFr]);
 
   const handleValidate = async () => {
     const check = checkGermanAnswer(typedArticle, [drill.expectedArticle], capitalizationMode);
@@ -68,11 +72,15 @@ export const DeclensionWorkshop: React.FC<{ capitalizationMode: CapitalizationMo
       attempts: prev.attempts + 1,
       errors: prev.errors + (ok ? 0 : 1),
     };
-    await db.profile.put({ ...profile, declensionHeatmap: nextMap });
+    await db.profile.update('default', { declensionHeatmap: nextMap });
     setHeatmap(nextMap);
 
-    await recordDailyActivity({ exercisesCompleted: 1, pointsEarned: ok ? 6 : 2 });
-    await recordConceptScore('gram-a1-articles', ok ? 100 : 40);
+    await recordDailyActivity({
+      exercisesCompleted: 1,
+      pointsEarned: ok ? 6 : 2,
+      completedStep: 'declension',
+    });
+    await recordConceptScore('gram-a1-articles', ok);
 
     if (!ok) {
       await logUserError({

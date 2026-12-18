@@ -1,16 +1,28 @@
 import React, { useEffect, useState } from 'react';
-import { Volume2, CheckCircle2, XCircle, RotateCcw, BookOpen, Layers } from 'lucide-react';
+import { Volume2, CheckCircle2, XCircle, AlertCircle, RotateCcw, BookOpen, Layers } from 'lucide-react';
 import { A1_WEEK1_LEXICON } from '../content/loader';
 import { GENDER_STYLE, type Lexeme } from '../domain/schemas';
 import {
+  buildReviewQueue,
   computeDailyNewCardLimit,
   createNewFsrsCard,
   reviewFsrsCard,
   type FsrsCard,
   type FsrsRating,
 } from '../domain/fsrs';
-import { checkGermanAnswer, type CapitalizationMode } from '../domain/answerChecker';
-import { db, logUserError, recordDailyActivity } from '../storage/db';
+import {
+  checkFrenchMeaning,
+  checkGermanAnswer,
+  type AnswerStatus,
+  type CapitalizationMode,
+} from '../domain/answerChecker';
+import {
+  db,
+  getTodayLog,
+  logUserError,
+  markNewLexemeSeenToday,
+  recordDailyActivity,
+} from '../storage/db';
 import { speakGerman } from '../audio/speech';
 import { GermanInputBar } from '../components/GermanInputBar';
 import { SourceBadge } from '../components/SourceBadge';
@@ -25,26 +37,24 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
   speechRate,
 }) => {
   const [subTab, setSubTab] = useState<'review' | 'browse'>('review');
-  const [cards, setCards] = useState<FsrsCard[]>([]);
+  const [queue, setQueue] = useState<FsrsCard[]>([]);
   const [currentCard, setCurrentCard] = useState<FsrsCard | null>(null);
   const [answer, setAnswer] = useState('');
   const [revealed, setRevealed] = useState(false);
-  const [checkMsg, setCheckMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [checkMsg, setCheckMsg] = useState<{ status: AnswerStatus; text: string } | null>(null);
   const [search, setSearch] = useState('');
   const [dueCount, setDueCount] = useState(0);
+  const [newWordsTodayCount, setNewWordsTodayCount] = useState(0);
+  const [nextDueDate, setNextDueDate] = useState<string | null>(null);
 
-  const loadQueue = async () => {
+  const loadQueue = async (requeueCard?: FsrsCard) => {
     const existing = await db.fsrsCards.toArray();
     const existingIds = new Set(existing.map((c) => c.id));
     const now = Date.now();
 
-    // Créer les cartes initiales (FR→DE et AUDIO→DE pour la production active)
-    const dueExisting = existing.filter((c) => c.due <= now && c.state !== 'new');
-    const dailyLimit = computeDailyNewCardLimit(dueExisting.length, 10);
-
     const toInsert: FsrsCard[] = [];
     for (const lex of A1_WEEK1_LEXICON) {
-      const dirs: FsrsCard['direction'][] = ['fr_to_de', 'de_to_fr', 'audio_to_de', 'cloze'];
+      const dirs: FsrsCard['direction'][] = ['de_to_fr', 'audio_to_de', 'cloze', 'fr_to_de'];
       for (const dir of dirs) {
         const id = `${lex.id}::${dir}`;
         if (!existingIds.has(id)) {
@@ -56,14 +66,27 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
       await db.fsrsCards.bulkPut(toInsert);
     }
 
-    const all = await db.fsrsCards.toArray();
+    const [all, todayLog] = await Promise.all([db.fsrsCards.toArray(), getTodayLog()]);
     const dueReviews = all.filter((c) => c.state !== 'new' && c.due <= now);
-    const newCards = all.filter((c) => c.state === 'new').slice(0, dailyLimit);
-    const queue = [...dueReviews, ...newCards];
+    const dailyLimit = computeDailyNewCardLimit(dueReviews.length, 10);
+    const newToday = todayLog.newLexemeIdsToday ?? [];
 
-    setCards(all);
+    let nextQueue = buildReviewQueue(all, newToday, dailyLimit, now);
+    if (requeueCard && !nextQueue.some((c) => c.id === requeueCard.id)) {
+      nextQueue = [...nextQueue, requeueCard];
+    }
+
+    const futureCards = all
+      .filter((c) => c.state !== 'new' && c.due > now)
+      .sort((a, b) => a.due - b.due);
+
+    setQueue(nextQueue);
     setDueCount(dueReviews.length);
-    setCurrentCard(queue[0] ?? null);
+    setNewWordsTodayCount(newToday.length);
+    setNextDueDate(
+      futureCards[0] ? new Date(futureCards[0].due).toLocaleDateString('fr-FR') : null
+    );
+    setCurrentCard(nextQueue[0] ?? null);
     setAnswer('');
     setRevealed(false);
     setCheckMsg(null);
@@ -86,34 +109,38 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
 
   const handleCheck = async () => {
     if (!currentCard || !currentLexeme) return;
+
     if (currentCard.direction === 'de_to_fr') {
-      const ok = currentLexeme.translationsFr.some((t) =>
-        answer.trim().toLowerCase().includes(t.toLowerCase().split(' ')[0])
-      );
+      const ok = checkFrenchMeaning(answer, currentLexeme.translationsFr);
       setCheckMsg({
-        ok,
+        status: ok ? 'exact' : 'wrong',
         text: ok
-          ? `Bien vu ! Sens : ${currentLexeme.translationsFr.join(', ')}`
-          : `Réponse attendue : ${currentLexeme.translationsFr.join(', ')}`,
+          ? `Exact ! Sens : ${currentLexeme.translationsFr.join(', ')}`
+          : `Pas tout à fait. Sens attendu : ${currentLexeme.translationsFr.join(', ')}`,
       });
       setRevealed(true);
       return;
     }
 
     const targets =
-      currentLexeme.pos === 'noun' && currentLexeme.noun
-        ? [`${currentLexeme.noun.gender} ${currentLexeme.lemma}`, currentLexeme.lemma]
-        : [currentLexeme.lemma];
+      currentCard.direction === 'cloze'
+        ? [currentLexeme.clozeTarget]
+        : [expectedGerman(currentLexeme)];
 
-    const res = checkGermanAnswer(answer, targets, capitalizationMode);
-    setCheckMsg({ ok: res.isCorrect, text: res.feedbackFr });
+    const res = checkGermanAnswer(answer, targets, capitalizationMode, {
+      pos: currentLexeme.pos,
+    });
+    setCheckMsg({ status: res.status, text: res.feedbackFr });
     setRevealed(true);
 
-    if (!res.isCorrect) {
+    if (res.status === 'wrong') {
       await logUserError({
         category: currentLexeme.pos === 'noun' ? 'genre' : 'vocabulaire',
-        prompt: `Vocabulaire (${currentLexeme.translationsFr[0]})`,
-        expected: expectedGerman(currentLexeme),
+        prompt:
+          currentCard.direction === 'cloze'
+            ? currentLexeme.exampleDe.replace(currentLexeme.clozeTarget, '_____')
+            : `Vocabulaire (${currentLexeme.translationsFr[0]})`,
+        expected: targets[0],
         actual: answer || '(vide)',
         explanation: `${expectedGerman(currentLexeme)} — ${currentLexeme.exampleDe}`,
       });
@@ -121,14 +148,26 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
   };
 
   const handleRate = async (rating: FsrsRating) => {
-    if (!currentCard) return;
-    const updated = reviewFsrsCard(currentCard, rating);
+    if (!currentCard || !currentLexeme) return;
+    const wasNew = currentCard.state === 'new';
+    const effectiveRating: FsrsRating =
+      checkMsg?.status === 'wrong'
+        ? 1
+        : checkMsg?.status === 'almost' && rating > 2
+        ? 2
+        : rating;
+
+    const updated = reviewFsrsCard(currentCard, effectiveRating);
     await db.fsrsCards.put(updated);
+    if (wasNew) {
+      await markNewLexemeSeenToday(currentLexeme.id);
+    }
     await recordDailyActivity({
       reviewsCompleted: 1,
-      pointsEarned: rating >= 3 ? 5 : 2,
+      pointsEarned: effectiveRating >= 3 ? 5 : 2,
+      completedStep: 'vocab',
     });
-    await loadQueue();
+    await loadQueue(effectiveRating === 1 ? updated : undefined);
   };
 
   const filteredLexicon = A1_WEEK1_LEXICON.filter(
@@ -142,11 +181,10 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Vocabulaire & Révision espacée FSRS
+            Vocabulaire & Révisions du jour
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            100 % des genres, pluriels et formes verbales vérifiés dans <code className="text-xs">noms.csv</code> et{' '}
-            <code className="text-xs">verbes.csv</code>.
+            {newWordsTodayCount}/10 mots nouveaux aujourd’hui · {dueCount} révision(s) due(s) · {queue.length} carte(s) restante(s)
           </p>
         </div>
         <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1">
@@ -159,7 +197,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Layers className="w-4 h-4" /> Cartes FSRS ({dueCount} dues)
+            <Layers className="w-4 h-4" /> Réviser ({queue.length})
           </button>
           <button
             type="button"
@@ -175,7 +213,6 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
         </div>
       </div>
 
-      {/* Légende constante couleur + symbole */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="text-slate-500 dark:text-slate-400 font-medium">Repères genres :</span>
         {(['der', 'die', 'das', 'plural'] as const).map((g) => (
@@ -193,19 +230,20 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
           {!currentCard || !currentLexeme ? (
             <div className="text-center py-8 space-y-3">
               <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-              <h3 className="text-lg font-semibold">Toutes les révisions du jour sont terminées !</h3>
+              <h3 className="text-lg font-semibold">C’est fini pour aujourd’hui !</h3>
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                Limite quotidienne respectée ({cards.filter((c) => c.reps > 0).length} cartes déjà travaillées).
+                Tu as vu {newWordsTodayCount} mot(s) nouveau(x) aujourd’hui.
+                {nextDueDate ? ` Prochaine révision prévue le ${nextDueDate}.` : ''}
               </p>
             </div>
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
-                  {currentCard.direction === 'fr_to_de' && 'Production active : Français → Allemand'}
-                  {currentCard.direction === 'de_to_fr' && 'Compréhension : Allemand → Français'}
-                  {currentCard.direction === 'audio_to_de' && 'Dictée audio → Allemand'}
-                  {currentCard.direction === 'cloze' && 'Phrase à trous en contexte'}
+                  {currentCard.direction === 'de_to_fr' && '1. Reconnaître : Allemand → Français'}
+                  {currentCard.direction === 'audio_to_de' && '2. Écouter → Allemand'}
+                  {currentCard.direction === 'cloze' && '3. Compléter en contexte'}
+                  {currentCard.direction === 'fr_to_de' && '4. Produire : Français → Allemand'}
                 </span>
                 <SourceBadge source={currentLexeme.source} />
               </div>
@@ -215,8 +253,8 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                   <>
                     <p className="text-xs text-slate-500">
                       {currentLexeme.pos === 'noun'
-                        ? 'Tape l’article + le nom avec sa majuscule (ex. der Tisch)'
-                        : 'Tape l’infinitif allemand'}
+                        ? 'Écris l’article + le nom avec sa majuscule (ex. der Tisch)'
+                        : 'Écris le verbe en allemand'}
                     </p>
                     <p className="text-2xl font-bold text-slate-900 dark:text-white">
                       {currentLexeme.translationsFr.join(' / ')}
@@ -259,13 +297,10 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                 {currentCard.direction === 'cloze' && (
                   <div className="space-y-2">
                     <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                      {currentLexeme.exampleDe.replace(
-                        new RegExp(currentLexeme.lemma, 'i'),
-                        '_____'
-                      )}
+                      {currentLexeme.exampleDe.replace(currentLexeme.clozeTarget, '_____')}
                     </p>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                      Indice : {currentLexeme.translationsFr[0]}
+                      Indice : {currentLexeme.translationsFr[0]} ({currentLexeme.lemma})
                     </p>
                   </div>
                 )}
@@ -293,10 +328,13 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                     </button>
                     <button
                       type="button"
-                      onClick={() => setRevealed(true)}
+                      onClick={() => {
+                        setCheckMsg({ status: 'wrong', text: `Réponse : ${expectedGerman(currentLexeme)}` });
+                        setRevealed(true);
+                      }}
                       className="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                     >
-                      Afficher la fiche
+                      Voir la réponse
                     </button>
                   </div>
                 </div>
@@ -305,13 +343,17 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                   {checkMsg && (
                     <div
                       className={`flex items-center gap-2 rounded-xl p-3 text-sm font-medium ${
-                        checkMsg.ok
+                        checkMsg.status === 'exact'
                           ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200'
+                          : checkMsg.status === 'almost'
+                          ? 'bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'
                           : 'bg-rose-50 text-rose-800 dark:bg-rose-950/50 dark:text-rose-200'
                       }`}
                     >
-                      {checkMsg.ok ? (
+                      {checkMsg.status === 'exact' ? (
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      ) : checkMsg.status === 'almost' ? (
+                        <AlertCircle className="w-4 h-4 shrink-0" />
                       ) : (
                         <XCircle className="w-4 h-4 shrink-0" />
                       )}
@@ -322,26 +364,32 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                   <LexemeDetailCard lexeme={currentLexeme} speechRate={speechRate} />
 
                   <div className="space-y-2 pt-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Évalue ton effort de rappel (FSRS) :
-                    </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {[
-                        { r: 1 as FsrsRating, label: 'À revoir', cls: 'bg-rose-600 hover:bg-rose-700 text-white' },
-                        { r: 2 as FsrsRating, label: 'Difficile', cls: 'bg-amber-600 hover:bg-amber-700 text-white' },
-                        { r: 3 as FsrsRating, label: 'Bien', cls: 'bg-emerald-600 hover:bg-emerald-700 text-white' },
-                        { r: 4 as FsrsRating, label: 'Facile', cls: 'bg-sky-600 hover:bg-sky-700 text-white' },
-                      ].map((btn) => (
-                        <button
-                          key={btn.r}
-                          type="button"
-                          onClick={() => handleRate(btn.r)}
-                          className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition cursor-pointer ${btn.cls}`}
-                        >
-                          {btn.label}
-                        </button>
-                      ))}
-                    </div>
+                    {checkMsg?.status === 'wrong' ? (
+                      <button
+                        type="button"
+                        onClick={() => handleRate(1)}
+                        className="w-full rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-4 py-3 text-sm font-semibold cursor-pointer"
+                      >
+                        Continuer (carte notée « À revoir » dans cette séance)
+                      </button>
+                    ) : (
+                      <div className="grid grid-cols-3 gap-2">
+                        {[
+                          { r: 2 as FsrsRating, label: 'Difficile', cls: 'bg-amber-600 hover:bg-amber-700 text-white' },
+                          { r: 3 as FsrsRating, label: 'Bien (Continuer)', cls: 'bg-emerald-600 hover:bg-emerald-700 text-white ring-2 ring-emerald-400' },
+                          { r: 4 as FsrsRating, label: 'Facile', cls: 'bg-sky-600 hover:bg-sky-700 text-white' },
+                        ].map((btn) => (
+                          <button
+                            key={btn.r}
+                            type="button"
+                            onClick={() => handleRate(btn.r)}
+                            className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition cursor-pointer ${btn.cls}`}
+                          >
+                            {btn.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

@@ -3,6 +3,7 @@ import { CheckCircle2, XCircle, Volume2, GitBranch, Shuffle, Sparkles } from 'lu
 import { A1_UNIT1, A1_WEEK1_LEXICON } from '../content/loader';
 import { checkGermanAnswer, type CapitalizationMode } from '../domain/answerChecker';
 import { computeMasteryStatus, type ConceptMasteryRecord } from '../domain/mastery';
+import { shuffleTokensNotAccepted } from '../domain/shuffle';
 import { db, logUserError, recordConceptScore, recordDailyActivity } from '../storage/db';
 import { speakGerman } from '../audio/speech';
 import { GermanInputBar } from '../components/GermanInputBar';
@@ -18,7 +19,7 @@ const V2_SENTENCES = [
     id: 'v2-1',
     fr: "Aujourd'hui je vais au café.",
     tokens: ['Heute', 'gehe', 'ich', 'ins', 'Café'],
-    accepted: ['Heute gehe ich ins Café', 'Ich gehe heute ins Café'],
+    accepted: ['Heute gehe ich ins Café', 'Ich gehe heute ins Café', 'Ins Café gehe ich heute'],
   },
   {
     id: 'v2-2',
@@ -45,11 +46,14 @@ export const GrammarAndConjugation: React.FC<GrammarProps> = ({
   const [exIdx, setExIdx] = useState(0);
   const [exInput, setExInput] = useState('');
   const [exTokens, setExTokens] = useState<string[]>([]);
+  const [exShuffledPool, setExShuffledPool] = useState<string[]>([]);
   const [exFeedback, setExFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   // V2 builder state
   const [v2Idx, setV2Idx] = useState(0);
-  const [v2Pool, setV2Pool] = useState<string[]>([...V2_SENTENCES[0].tokens].sort());
+  const [v2Pool, setV2Pool] = useState<string[]>(() =>
+    shuffleTokensNotAccepted(V2_SENTENCES[0].tokens, V2_SENTENCES[0].accepted)
+  );
   const [v2Built, setV2Built] = useState<string[]>([]);
   const [v2Msg, setV2Msg] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -71,17 +75,31 @@ export const GrammarAndConjugation: React.FC<GrammarProps> = ({
 
   const currentEx = A1_UNIT1.exercises[exIdx % A1_UNIT1.exercises.length];
 
+  useEffect(() => {
+    if (currentEx.type === 'reorder' && currentEx.tokens) {
+      setExShuffledPool(shuffleTokensNotAccepted(currentEx.tokens, currentEx.acceptedAnswers));
+    } else {
+      setExShuffledPool([]);
+    }
+  }, [currentEx]);
+
   const handleCheckExercise = async (forcedAnswer?: string) => {
     const raw =
       forcedAnswer ??
       (currentEx.type === 'reorder' ? exTokens.join(' ') : exInput);
-    const res = checkGermanAnswer(raw, currentEx.acceptedAnswers, capitalizationMode);
-    setExFeedback({ ok: res.isCorrect, text: `${res.feedbackFr} ${currentEx.explanation}` });
-    await recordDailyActivity({ exercisesCompleted: 1, pointsEarned: res.isCorrect ? 5 : 2 });
-    await recordConceptScore(currentEx.conceptId, res.isCorrect ? 100 : 40);
+    const res = checkGermanAnswer(raw, currentEx.acceptedAnswers, capitalizationMode, {
+      pos: currentEx.skill === 'conjugation' ? 'verb' : undefined,
+    });
+    setExFeedback({ ok: res.isAccepted, text: `${res.feedbackFr} ${currentEx.explanation}` });
+    await recordDailyActivity({
+      exercisesCompleted: 1,
+      pointsEarned: res.isCorrect ? 5 : 2,
+      completedStep: 'grammar',
+    });
+    await recordConceptScore(currentEx.conceptId, res.isCorrect);
     await loadMastery();
 
-    if (!res.isCorrect) {
+    if (res.status === 'wrong') {
       await logUserError({
         category: currentEx.errorCategory,
         prompt: currentEx.prompt,
@@ -112,16 +130,20 @@ export const GrammarAndConjugation: React.FC<GrammarProps> = ({
   const checkV2 = async () => {
     const builtStr = v2Built.join(' ');
     const res = checkGermanAnswer(builtStr, currentV2.accepted, capitalizationMode);
-    setV2Msg({ ok: res.isCorrect, text: res.feedbackFr });
-    await recordConceptScore('gram-a1-v2', res.isCorrect ? 100 : 40);
-    await recordDailyActivity({ exercisesCompleted: 1, pointsEarned: res.isCorrect ? 6 : 2 });
+    setV2Msg({ ok: res.isAccepted, text: res.feedbackFr });
+    await recordConceptScore('gram-a1-v2', res.isCorrect);
+    await recordDailyActivity({
+      exercisesCompleted: 1,
+      pointsEarned: res.isCorrect ? 6 : 2,
+      completedStep: 'grammar',
+    });
     await loadMastery();
   };
   const nextV2 = () => {
     const next = (v2Idx + 1) % V2_SENTENCES.length;
     setV2Idx(next);
     setV2Built([]);
-    setV2Pool([...V2_SENTENCES[next].tokens].sort());
+    setV2Pool(shuffleTokensNotAccepted(V2_SENTENCES[next].tokens, V2_SENTENCES[next].accepted));
     setV2Msg(null);
   };
 
@@ -327,7 +349,7 @@ export const GrammarAndConjugation: React.FC<GrammarProps> = ({
                 ))}
               </div>
               <div className="flex flex-wrap gap-2">
-                {currentEx.tokens
+                {exShuffledPool
                   .filter((t) => !exTokens.includes(t))
                   .map((t) => (
                     <button

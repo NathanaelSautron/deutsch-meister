@@ -218,7 +218,7 @@
       "type": "reorder",
       "prompt": "Remets la phrase dans l'ordre en respectant le verbe en 2e position (V2) :",
       "tokens": ["Heute", "gehe", "ich", "ins", "Café"],
-      "acceptedAnswers": ["Heute gehe ich ins Café", "Ich gehe heute ins Café"],
+      "acceptedAnswers": ["Heute gehe ich ins Café", "Ich gehe heute ins Café", "Ins Café gehe ich heute"],
       "explanation": "Le verbe conjugué « gehe » est toujours en 2e position : « Heute gehe ich ins Café » (ou « Ich gehe heute ins Café »).",
       "errorCategory": "ordre_mots",
       "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
@@ -312,7 +312,7 @@
       "skill": "vocabulary",
       "type": "translate",
       "prompt": "Traduis en allemand : « Je ne comprends pas le mot. »",
-      "acceptedAnswers": ["Ich verstehe das Wort nicht"],
+      "acceptedAnswers": ["Ich verstehe das Wort nicht", "Das Wort verstehe ich nicht"],
       "explanation": "« Wort » est neutre (das, noms.csv). Avec un article défini (das), la négation est « nicht » en fin de phrase.",
       "errorCategory": "vocabulaire",
       "source": { "origin": "ai_unverified", "note": "Généré par IA, formes vérifiées dans noms.csv et verbes.csv" }
@@ -542,8 +542,8 @@
       },
       {
         "speaker": "Clara",
-        "de": "Guten Morgen! Ja, ich heiße Clara. Ich komme aus Lyon. Sprichst du langsam? Ich lerne erst seit einer Woche Deutsch.",
-        "fr": "Bonjour ! Oui, je m'appelle Clara. Je viens de Lyon. Est-ce que tu parles lentement ? J'apprends l'allemand depuis seulement une semaine."
+        "de": "Guten Morgen! Ja, ich heiße Clara. Ich komme aus Lyon. Kannst du bitte langsam sprechen? Ich lerne erst seit einer Woche Deutsch.",
+        "fr": "Bonjour ! Oui, je m'appelle Clara. Je viens de Lyon. Peux-tu parler lentement s'il te plaît ? J'apprends l'allemand depuis seulement une semaine."
       },
       {
         "speaker": "Lukas",

@@ -90,19 +90,16 @@ describe('Révision espacée FSRS', () => {
 });
 
 describe('Maîtrise honnête et indicateur Goethe', () => {
-  it('n’accorde « maîtrisé » qu’après >= 85 % sur 2 séances espacées de >= 7 jours', () => {
-    const day = 24 * 60 * 60 * 1000;
-    const t0 = 1_700_000_000_000;
-
+  it('n’accorde « maîtrisé » qu’après >= 85 % sur les 2 dernières séances valides (>= 5 réponses) espacées de >= 7 jours', () => {
     // 2 séances espacées de 2 jours seulement -> encore en_cours
     expect(
       computeMasteryStatus({
         conceptId: 'g1',
-        sessions: [
-          { timestamp: t0, scorePercent: 90 },
-          { timestamp: t0 + 2 * day, scorePercent: 95 },
+        dailySessions: [
+          { date: '2026-12-01', correct: 5, total: 5 },
+          { date: '2026-12-03', correct: 5, total: 5 },
         ],
-        lastUpdated: t0 + 2 * day,
+        lastUpdated: Date.now(),
       })
     ).toBe('en_cours');
 
@@ -110,11 +107,11 @@ describe('Maîtrise honnête et indicateur Goethe', () => {
     expect(
       computeMasteryStatus({
         conceptId: 'g1',
-        sessions: [
-          { timestamp: t0, scorePercent: 85 },
-          { timestamp: t0 + 8 * day, scorePercent: 90 },
+        dailySessions: [
+          { date: '2026-12-01', correct: 5, total: 5 },
+          { date: '2026-12-09', correct: 6, total: 7 },
         ],
-        lastUpdated: t0 + 8 * day,
+        lastUpdated: Date.now(),
       })
     ).toBe('maitrise');
   });

@@ -1,8 +1,15 @@
 import Dexie, { type Table } from 'dexie';
 import type { FsrsCard } from '../domain/fsrs';
-import type { ConceptMasteryRecord, GoetheMockRecord } from '../domain/mastery';
+import {
+  migrateLegacyMasteryRecord,
+  recordMasteryAttempt,
+  type ConceptMasteryRecord,
+  type GoetheMockRecord,
+  type LegacyMasteryRecord,
+} from '../domain/mastery';
 import type { CapitalizationMode } from '../domain/answerChecker';
 import type { ErrorCategory, Level } from '../domain/schemas';
+import { isErrorResolved, recordErrorSuccess, toLocalDateIso } from './helpers';
 
 export interface UserProfileRecord {
   id: 'default';
@@ -14,11 +21,12 @@ export interface UserProfileRecord {
   darkMode: boolean;
   uiLanguage: 'fr' | 'de';
   speechRate: number;
+  autoPlayAudio: boolean;
   targetExamLevel: Level;
-  targetExamDate: string; // YYYY-MM-DD ou ''
+  targetExamDate: string;
   streakDays: number;
   jokersRemaining: number;
-  lastActiveDate: string | null; // YYYY-MM-DD
+  lastActiveDate: string | null; // YYYY-MM-DD (heure locale)
   points: number;
   badges: string[];
   declensionHeatmap: Record<string, { attempts: number; errors: number }>;
@@ -33,6 +41,8 @@ export interface ErrorLogRecord {
   actual: string;
   explanation: string;
   resolved: boolean;
+  /** Jours locaux distincts où l'utilisateur a réussi l'exercice en mode « Refaire mes erreurs ». */
+  successDates?: string[];
 }
 
 export interface SpeakingRecordingRecord {
@@ -41,30 +51,47 @@ export interface SpeakingRecordingRecord {
   promptId: string;
   promptTitle: string;
   durationSec: number;
-  audioDataUrl: string; // base64 pour export/import portable
+  audioDataUrl: string;
 }
 
 export interface JournalEntryRecord {
   id: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD local
   textDe: string;
   taskTitle?: string;
   wordCount: number;
 }
 
 export interface DailyActivityRecord {
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD local
   speakingSeconds: number;
   exercisesCompleted: number;
   reviewsCompleted: number;
   writingCompleted: boolean;
   sessionCompleted: boolean;
+  /** Mots nouveaux découverts aujourd'hui (limite stricte de 10 mots/jour). */
+  newLexemeIdsToday?: string[];
+  /** Étapes réellement accomplies dans la séance du jour. */
+  completedSteps?: {
+    vocab?: boolean;
+    grammar?: boolean;
+    declension?: boolean;
+    reading?: boolean;
+    speaking?: boolean;
+    writing?: boolean;
+  };
 }
 
 export interface StoryChoiceRecord {
   episodeId: string;
   choiceId: string;
   date: number;
+}
+
+export interface ReadingSummaryRecord {
+  readingId: string;
+  textDe: string;
+  updatedAt: number;
 }
 
 export class DeutschMeisterDB extends Dexie {
@@ -77,6 +104,7 @@ export class DeutschMeisterDB extends Dexie {
   goetheAttempts!: Table<GoetheMockRecord, string>;
   dailyLogs!: Table<DailyActivityRecord, string>;
   storyChoices!: Table<StoryChoiceRecord, string>;
+  readingSummaries!: Table<ReadingSummaryRecord, string>;
 
   constructor() {
     super('DeutschMeisterDB');
@@ -91,6 +119,40 @@ export class DeutschMeisterDB extends Dexie {
       dailyLogs: 'date',
       storyChoices: 'episodeId',
     });
+
+    this.version(2)
+      .stores({
+        profile: 'id',
+        fsrsCards: 'id, lexemeId, due, state',
+        mastery: 'conceptId',
+        errors: 'id, date, category, resolved',
+        recordings: 'id, date, promptId',
+        journal: 'id, date',
+        goetheAttempts: 'id, level, module, date',
+        dailyLogs: 'date',
+        storyChoices: 'episodeId',
+        readingSummaries: 'readingId',
+      })
+      .upgrade(async (tx) => {
+        // Migration non destructive v1 -> v2 : regrouper mastery par jour local
+        const masteryTable = tx.table('mastery');
+        const allMastery = (await masteryTable.toArray()) as LegacyMasteryRecord[];
+        for (const rec of allMastery) {
+          await masteryTable.put(migrateLegacyMasteryRecord(rec));
+        }
+
+        // Initialiser successDates sur les erreurs existantes
+        const errorsTable = tx.table('errors');
+        const allErrors = (await errorsTable.toArray()) as ErrorLogRecord[];
+        for (const err of allErrors) {
+          if (!err.successDates) {
+            await errorsTable.put({
+              ...err,
+              successDates: err.resolved ? ['legacy-1', 'legacy-2'] : [],
+            });
+          }
+        }
+      });
   }
 }
 
@@ -106,6 +168,7 @@ export const DEFAULT_PROFILE: UserProfileRecord = {
   darkMode: false,
   uiLanguage: 'fr',
   speechRate: 0.9,
+  autoPlayAudio: true,
   targetExamLevel: 'B1',
   targetExamDate: '2027-12-01',
   streakDays: 0,
@@ -116,15 +179,61 @@ export const DEFAULT_PROFILE: UserProfileRecord = {
   declensionHeatmap: {},
 };
 
+export function todayIso(): string {
+  return toLocalDateIso(new Date());
+}
+
 export async function getOrCreateProfile(): Promise<UserProfileRecord> {
   const existing = await db.profile.get('default');
-  if (existing) return existing;
+  if (existing) return { ...DEFAULT_PROFILE, ...existing };
   await db.profile.put(DEFAULT_PROFILE);
   return DEFAULT_PROFILE;
 }
 
-export function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+/**
+ * Met à jour uniquement les champs demandés dans IndexedDB (évite d'écraser
+ * points, série ou heatmap avec une copie périmée en mémoire).
+ */
+export async function patchProfile(
+  patch: Partial<Omit<UserProfileRecord, 'id'>>
+): Promise<UserProfileRecord> {
+  return db.transaction('rw', db.profile, async () => {
+    const current = await getOrCreateProfile();
+    const updated: UserProfileRecord = { ...current, ...patch, id: 'default' };
+    await db.profile.put(updated);
+    return updated;
+  });
+}
+
+export async function getTodayLog(): Promise<DailyActivityRecord> {
+  const date = todayIso();
+  const existing = await db.dailyLogs.get(date);
+  return (
+    existing ?? {
+      date,
+      speakingSeconds: 0,
+      exercisesCompleted: 0,
+      reviewsCompleted: 0,
+      writingCompleted: false,
+      sessionCompleted: false,
+      newLexemeIdsToday: [],
+      completedSteps: {},
+    }
+  );
+}
+
+export async function markNewLexemeSeenToday(lexemeId: string): Promise<string[]> {
+  const date = todayIso();
+  const current = await getTodayLog();
+  const set = new Set(current.newLexemeIdsToday ?? []);
+  set.add(lexemeId);
+  const nextList = Array.from(set);
+  await db.dailyLogs.put({
+    ...current,
+    date,
+    newLexemeIdsToday: nextList,
+  });
+  return nextList;
 }
 
 export async function recordDailyActivity(partial: {
@@ -134,92 +243,118 @@ export async function recordDailyActivity(partial: {
   writingCompleted?: boolean;
   sessionCompleted?: boolean;
   pointsEarned?: number;
-}): Promise<void> {
+  completedStep?: keyof NonNullable<DailyActivityRecord['completedSteps']>;
+}): Promise<UserProfileRecord> {
   const date = todayIso();
-  const current = (await db.dailyLogs.get(date)) ?? {
-    date,
-    speakingSeconds: 0,
-    exercisesCompleted: 0,
-    reviewsCompleted: 0,
-    writingCompleted: false,
-    sessionCompleted: false,
-  };
+  const current = await getTodayLog();
+
+  const nextSteps = { ...(current.completedSteps ?? {}) };
+  if (partial.completedStep) {
+    nextSteps[partial.completedStep] = true;
+  }
+  if ((partial.reviewsCompleted ?? 0) > 0) nextSteps.vocab = true;
+  if ((partial.speakingSeconds ?? 0) > 0) nextSteps.speaking = true;
+  if (partial.writingCompleted) nextSteps.writing = true;
 
   await db.dailyLogs.put({
+    ...current,
     date,
     speakingSeconds: current.speakingSeconds + (partial.speakingSeconds ?? 0),
     exercisesCompleted: current.exercisesCompleted + (partial.exercisesCompleted ?? 0),
     reviewsCompleted: current.reviewsCompleted + (partial.reviewsCompleted ?? 0),
     writingCompleted: current.writingCompleted || Boolean(partial.writingCompleted),
     sessionCompleted: current.sessionCompleted || Boolean(partial.sessionCompleted),
+    completedSteps: nextSteps,
   });
 
-  const profile = await getOrCreateProfile();
-  let streakDays = profile.streakDays;
-  if (profile.lastActiveDate !== date) {
-    if (profile.lastActiveDate) {
-      const diff = Math.floor(
-        (new Date(date).getTime() - new Date(profile.lastActiveDate).getTime()) /
-          (24 * 60 * 60 * 1000)
-      );
-      if (diff === 1) {
-        streakDays += 1;
-      } else if (diff === 2 && profile.jokersRemaining > 0) {
-        streakDays += 1;
-        profile.jokersRemaining -= 1;
+  return db.transaction('rw', db.profile, async () => {
+    const profile = await getOrCreateProfile();
+    let streakDays = profile.streakDays;
+    let jokersRemaining = profile.jokersRemaining;
+
+    if (profile.lastActiveDate !== date) {
+      if (profile.lastActiveDate) {
+        const [y1, m1, d1] = profile.lastActiveDate.split('-').map(Number);
+        const [y2, m2, d2] = date.split('-').map(Number);
+        const diff = Math.round(
+          (Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / (24 * 60 * 60 * 1000)
+        );
+        if (diff === 1) {
+          streakDays += 1;
+        } else if (diff === 2 && jokersRemaining > 0) {
+          streakDays += 1;
+          jokersRemaining -= 1;
+        } else {
+          streakDays = 1;
+        }
       } else {
         streakDays = 1;
       }
-    } else {
-      streakDays = 1;
     }
-  }
 
-  await db.profile.put({
-    ...profile,
-    streakDays,
-    lastActiveDate: date,
-    points: profile.points + (partial.pointsEarned ?? 0),
+    const updated: UserProfileRecord = {
+      ...profile,
+      streakDays,
+      jokersRemaining,
+      lastActiveDate: date,
+      points: profile.points + (partial.pointsEarned ?? 0),
+    };
+    await db.profile.put(updated);
+    return updated;
   });
 }
 
-export async function logUserError(entry: Omit<ErrorLogRecord, 'id' | 'date' | 'resolved'>) {
+export async function logUserError(
+  entry: Omit<ErrorLogRecord, 'id' | 'date' | 'resolved' | 'successDates'>
+) {
   await db.errors.put({
     ...entry,
     id: `err-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     date: Date.now(),
     resolved: false,
+    successDates: [],
   });
 }
 
-export async function recordConceptScore(conceptId: string, scorePercent: number) {
-  const existing = (await db.mastery.get(conceptId)) ?? {
-    conceptId,
-    sessions: [],
-    lastUpdated: Date.now(),
+export async function recordErrorRetrySuccess(errorId: string): Promise<ErrorLogRecord | undefined> {
+  const err = await db.errors.get(errorId);
+  if (!err) return undefined;
+  const nextDates = recordErrorSuccess(err.successDates, todayIso());
+  const updated: ErrorLogRecord = {
+    ...err,
+    successDates: nextDates,
+    resolved: isErrorResolved(nextDates),
   };
-  existing.sessions.push({ timestamp: Date.now(), scorePercent });
-  existing.lastUpdated = Date.now();
-  await db.mastery.put(existing);
+  await db.errors.put(updated);
+  return updated;
+}
+
+export async function recordConceptScore(conceptId: string, isCorrectOrScore: boolean | number) {
+  const isCorrect =
+    typeof isCorrectOrScore === 'boolean' ? isCorrectOrScore : isCorrectOrScore >= 85;
+  const existing = await db.mastery.get(conceptId);
+  const updated = recordMasteryAttempt(existing, conceptId, isCorrect, todayIso());
+  await db.mastery.put(updated);
 }
 
 export interface ExportBundle {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   exportedAt: string;
   profile: UserProfileRecord;
   fsrsCards: FsrsCard[];
-  mastery: ConceptMasteryRecord[];
+  mastery: Array<ConceptMasteryRecord | LegacyMasteryRecord>;
   errors: ErrorLogRecord[];
   recordings: SpeakingRecordingRecord[];
   journal: JournalEntryRecord[];
   goetheAttempts: GoetheMockRecord[];
   dailyLogs: DailyActivityRecord[];
   storyChoices: StoryChoiceRecord[];
+  readingSummaries?: ReadingSummaryRecord[];
 }
 
 export async function exportAllProgress(): Promise<ExportBundle> {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     exportedAt: new Date().toISOString(),
     profile: await getOrCreateProfile(),
     fsrsCards: await db.fsrsCards.toArray(),
@@ -230,11 +365,12 @@ export async function exportAllProgress(): Promise<ExportBundle> {
     goetheAttempts: await db.goetheAttempts.toArray(),
     dailyLogs: await db.dailyLogs.toArray(),
     storyChoices: await db.storyChoices.toArray(),
+    readingSummaries: await db.readingSummaries.toArray(),
   };
 }
 
 export async function importAllProgress(bundle: ExportBundle): Promise<void> {
-  if (!bundle || bundle.schemaVersion !== 1 || !bundle.profile) {
+  if (!bundle || (bundle.schemaVersion !== 1 && bundle.schemaVersion !== 2) || !bundle.profile) {
     throw new Error('Fichier de sauvegarde invalide ou version non reconnue.');
   }
   await db.transaction(
@@ -249,17 +385,30 @@ export async function importAllProgress(bundle: ExportBundle): Promise<void> {
       db.goetheAttempts,
       db.dailyLogs,
       db.storyChoices,
+      db.readingSummaries,
     ],
     async () => {
       await db.profile.put({ ...DEFAULT_PROFILE, ...bundle.profile, id: 'default' });
       if (bundle.fsrsCards?.length) await db.fsrsCards.bulkPut(bundle.fsrsCards);
-      if (bundle.mastery?.length) await db.mastery.bulkPut(bundle.mastery);
-      if (bundle.errors?.length) await db.errors.bulkPut(bundle.errors);
+      if (bundle.mastery?.length) {
+        const migrated = bundle.mastery.map((m) => migrateLegacyMasteryRecord(m));
+        await db.mastery.bulkPut(migrated);
+      }
+      if (bundle.errors?.length) {
+        const normalizedErrors = bundle.errors.map((e) => ({
+          ...e,
+          successDates: e.successDates ?? (e.resolved ? ['legacy-1', 'legacy-2'] : []),
+        }));
+        await db.errors.bulkPut(normalizedErrors);
+      }
       if (bundle.recordings?.length) await db.recordings.bulkPut(bundle.recordings);
       if (bundle.journal?.length) await db.journal.bulkPut(bundle.journal);
       if (bundle.goetheAttempts?.length) await db.goetheAttempts.bulkPut(bundle.goetheAttempts);
       if (bundle.dailyLogs?.length) await db.dailyLogs.bulkPut(bundle.dailyLogs);
       if (bundle.storyChoices?.length) await db.storyChoices.bulkPut(bundle.storyChoices);
+      if (bundle.readingSummaries?.length) {
+        await db.readingSummaries.bulkPut(bundle.readingSummaries);
+      }
     }
   );
 }

@@ -30,7 +30,19 @@ export const ReadingAndWriting: React.FC<{ speechRate: number }> = ({ speechRate
 
   useEffect(() => {
     void db.journal.orderBy('date').reverse().toArray().then(setJournalEntries);
+    void db.readingSummaries.get(A1_UNIT1.readingText.id).then((rec) => {
+      if (rec) setSummaryText(rec.textDe);
+    });
   }, []);
+
+  const handleSummaryChange = (next: string) => {
+    setSummaryText(next);
+    void db.readingSummaries.put({
+      readingId: A1_UNIT1.readingText.id,
+      textDe: next,
+      updatedAt: Date.now(),
+    });
+  };
 
   const handleWordClick = (rawWord: string) => {
     const clean = rawWord.replace(/[.,!?;:«»"()]/g, '').toLowerCase();
@@ -216,7 +228,11 @@ export const ReadingAndWriting: React.FC<{ speechRate: number }> = ({ speechRate
                             type="button"
                             onClick={() => {
                               setAnswers((a) => ({ ...a, [q.id]: oi }));
-                              void recordDailyActivity({ exercisesCompleted: 1, pointsEarned: isRight ? 4 : 1 });
+                              void recordDailyActivity({
+                                exercisesCompleted: 1,
+                                pointsEarned: isRight ? 4 : 1,
+                                completedStep: 'reading',
+                              });
                             }}
                             className={`rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                               isPicked
@@ -245,10 +261,11 @@ export const ReadingAndWriting: React.FC<{ speechRate: number }> = ({ speechRate
               <p className="text-xs text-slate-500">{reading.summaryPrompt}</p>
               <GermanInputBar
                 value={summaryText}
-                onChange={setSummaryText}
+                onChange={handleSummaryChange}
                 multiline
                 placeholder="Lukas wohnt in München. Er trinkt…"
               />
+              <p className="text-[11px] text-slate-400">Sauvegardé automatiquement sur cet appareil.</p>
             </div>
           </div>
 

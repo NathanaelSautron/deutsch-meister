@@ -13,6 +13,8 @@ extracted/
 *.wav
 *.ogg
 *.m4a
+!public/audio/
+!public/audio/**
 
 # IDE & OS
 .vscode/

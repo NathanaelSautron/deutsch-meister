@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Play, CheckCircle2, Sparkles, Clock, HeartHandshake, ArrowRight } from 'lucide-react';
+import { Play, CheckCircle2, Sparkles, Clock, HeartHandshake, ArrowRight, Circle } from 'lucide-react';
 import { A1_UNIT1 } from '../content/loader';
 import { detectAbsenceDays } from '../domain/mastery';
-import { db, recordDailyActivity, type UserProfileRecord } from '../storage/db';
+import {
+  db,
+  getTodayLog,
+  type DailyActivityRecord,
+  type UserProfileRecord,
+} from '../storage/db';
 
 type TabKey =
   | 'daily'
@@ -26,8 +31,8 @@ export const DailySession: React.FC<DailySessionProps> = ({
   onChangeDuration,
   onNavigate,
 }) => {
-  const [started, setStarted] = useState(false);
-  const [completedSteps, setCompletedSteps] = useState<Record<number, boolean>>({});
+  const [started, setStarted] = useState(true);
+  const [todayLog, setTodayLog] = useState<DailyActivityRecord | null>(null);
   const [dueCount, setDueCount] = useState(0);
   const [openErrors, setOpenErrors] = useState(0);
   const [lightMode, setLightMode] = useState(false);
@@ -37,17 +42,23 @@ export const DailySession: React.FC<DailySessionProps> = ({
   useEffect(() => {
     void (async () => {
       const now = Date.now();
-      const cards = await db.fsrsCards.toArray();
+      const [log, cards, errs] = await Promise.all([
+        getTodayLog(),
+        db.fsrsCards.toArray(),
+        db.errors.toArray(),
+      ]);
+      setTodayLog(log);
       setDueCount(cards.filter((c) => c.state !== 'new' && c.due <= now).length);
-      const errs = await db.errors.toArray();
       setOpenErrors(errs.filter((e) => !e.resolved).length);
     })();
   }, []);
 
   const duration = lightMode ? 10 : profile.dailyMinutes;
+  const completedSteps = todayLog?.completedSteps ?? {};
 
   const steps: Array<{
     num: number;
+    key: keyof NonNullable<DailyActivityRecord['completedSteps']>;
     title: string;
     detail: string;
     minutes: number;
@@ -56,14 +67,16 @@ export const DailySession: React.FC<DailySessionProps> = ({
   }> = [
     {
       num: 1,
-      title: 'Révisions dues (FSRS)',
-      detail: `${dueCount} carte(s) dues + nouveaux mots plafonnés à 10/jour (rappel actif tapé/oral).`,
+      key: 'vocab',
+      title: 'Révisions du jour',
+      detail: `${dueCount} carte(s) dues · ${(todayLog?.newLexemeIdsToday ?? []).length}/10 mots nouveaux aujourd’hui.`,
       minutes: Math.max(2, Math.round(duration * 0.2)),
       targetTab: 'vocab',
       cta: 'Ouvrir Vocabulaire',
     },
     {
       num: 2,
+      key: 'grammar',
       title: 'Nouveauté en contexte (A1 Semaine 1)',
       detail: 'Place du verbe V2, présent (sein/haben/sprechen) et nominatif/accusatif.',
       minutes: Math.max(2, Math.round(duration * 0.18)),
@@ -72,25 +85,28 @@ export const DailySession: React.FC<DailySessionProps> = ({
     },
     {
       num: 3,
+      key: 'declension',
       title: 'Entraînement ciblé sur tes erreurs',
       detail:
         openErrors > 0
-          ? `${openErrors} erreur(s) récente(s) à corriger + atelier déclinaisons.`
+          ? `${openErrors} erreur(s) récente(s) à retravailler + atelier déclinaisons.`
           : 'Atelier des déclinaisons en 4 questions (Nominatif / Accusatif).',
       minutes: Math.max(2, Math.round(duration * 0.15)),
       targetTab: openErrors > 0 ? 'goethe' : 'declension',
-      cta: openErrors > 0 ? 'Voir Carnet d’erreurs' : 'Atelier Déclinaisons',
+      cta: openErrors > 0 ? 'Refaire mes erreurs' : 'Atelier Déclinaisons',
     },
     {
       num: 4,
+      key: 'reading',
       title: 'Écoute ou Lecture graduée',
-      detail: 'Texte « Ein Morgen in München » (mots cliquables) ou paires proches schon/schön.',
+      detail: 'Texte « Ein Morgen in München » (mots cliquables) + questions de compréhension.',
       minutes: Math.max(1, Math.round(duration * 0.15)),
       targetTab: 'reading',
       cta: 'Ouvrir Lecture',
     },
     {
       num: 5,
+      key: 'speaking',
       title: 'Oral actif (obligatoire dès la semaine 1)',
       detail: 'Réponse éclair 5 s, phrases réflexes au café ou shadowing + enregistrement vocal.',
       minutes: Math.max(2, Math.round(duration * 0.2)),
@@ -99,6 +115,7 @@ export const DailySession: React.FC<DailySessionProps> = ({
     },
     {
       num: 6,
+      key: 'writing',
       title: 'Production écrite (2 à 5 phrases)',
       detail: 'Message à Lukas ou 2 phrases dans ton journal quotidien en allemand.',
       minutes: Math.max(1, Math.round(duration * 0.12)),
@@ -107,30 +124,21 @@ export const DailySession: React.FC<DailySessionProps> = ({
     },
   ];
 
-  const doneCount = Object.values(completedSteps).filter(Boolean).length;
+  const doneCount = steps.filter((s) => Boolean(completedSteps[s.key])).length;
   const allDone = doneCount === steps.length;
-
-  const toggleStep = async (num: number) => {
-    const next = { ...completedSteps, [num]: !completedSteps[num] };
-    setCompletedSteps(next);
-    if (Object.values(next).filter(Boolean).length === steps.length) {
-      await recordDailyActivity({ sessionCompleted: true, pointsEarned: 20 });
-    }
-  };
 
   return (
     <div className="space-y-6">
-      {/* Reprise allégée après absence */}
       {absenceDays >= 3 && !lightMode && (
         <div className="rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-start gap-3">
             <HeartHandshake className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
             <div className="text-sm">
               <p className="font-bold text-sky-950 dark:text-sky-100">
-                Bon retour ! ({absenceDays} jours de pause — zéro punition)
+                Bon retour ! ({absenceDays} jours de pause — zéro reproche)
               </p>
               <p className="text-xs text-sky-800 dark:text-sky-300">
-                Je te propose une reprise douce de 10 min aujourd’hui pour relancer la machine sereinement.
+                On reprend en douceur avec une courte révision de 10 min aujourd’hui.
               </p>
             </div>
           </div>
@@ -144,7 +152,6 @@ export const DailySession: React.FC<DailySessionProps> = ({
         </div>
       )}
 
-      {/* Hero Ma séance du jour */}
       <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
@@ -182,23 +189,28 @@ export const DailySession: React.FC<DailySessionProps> = ({
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button
             type="button"
-            onClick={() => setStarted(true)}
+            onClick={() => {
+              setStarted(true);
+              const nextStep = steps.find((s) => !completedSteps[s.key]);
+              if (nextStep) onNavigate(nextStep.targetTab);
+            }}
             className="inline-flex items-center gap-2 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white px-6 py-3.5 text-base font-bold shadow-md cursor-pointer transition"
           >
             <Play className="w-5 h-5 fill-current" />
-            {started ? `Séance en cours (${doneCount}/${steps.length})` : `Ma séance du jour (${duration} min)`}
+            {allDone
+              ? 'Séance du jour terminée ✓'
+              : `Continuer ma séance (${doneCount}/${steps.length}) · ${duration} min`}
           </button>
           <span className="text-xs text-slate-300">
-            ≥ 50 % production active & rappel · Oral à chaque séance
+            Les étapes se valident automatiquement dès que tu les réalises
           </span>
         </div>
       </div>
 
-      {/* Parcours des 6 étapes + bilan en 3 lignes */}
       {started && (
         <div className="space-y-3">
           {steps.map((s) => {
-            const done = Boolean(completedSteps[s.num]);
+            const done = Boolean(completedSteps[s.key]);
             return (
               <div
                 key={s.num}
@@ -209,18 +221,14 @@ export const DailySession: React.FC<DailySessionProps> = ({
                 }`}
               >
                 <div className="flex items-start gap-3">
-                  <button
-                    type="button"
-                    onClick={() => toggleStep(s.num)}
-                    className={`mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center cursor-pointer ${
-                      done
-                        ? 'bg-emerald-600 border-emerald-600 text-white'
-                        : 'border-slate-300 dark:border-slate-600'
+                  <span
+                    className={`mt-0.5 inline-flex items-center justify-center ${
+                      done ? 'text-emerald-600' : 'text-slate-300 dark:text-slate-600'
                     }`}
-                    aria-label={`Valider l'étape ${s.num}`}
+                    aria-label={done ? 'Étape validée' : 'Étape à faire'}
                   >
-                    {done && <CheckCircle2 className="w-4 h-4" />}
-                  </button>
+                    {done ? <CheckCircle2 className="w-5 h-5" /> : <Circle className="w-5 h-5" />}
+                  </span>
                   <div>
                     <p className="font-bold text-sm text-slate-900 dark:text-white">
                       {s.num}. {s.title}{' '}
@@ -234,30 +242,29 @@ export const DailySession: React.FC<DailySessionProps> = ({
                   onClick={() => onNavigate(s.targetTab)}
                   className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-3.5 py-2 text-xs font-semibold hover:bg-indigo-100 cursor-pointer"
                 >
-                  {s.cta} <ArrowRight className="w-3.5 h-3.5" />
+                  {done ? 'Revoir' : s.cta} <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             );
           })}
 
-          {/* Étape 7 : Bilan en 3 lignes */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-2">
             <h3 className="font-bold text-sm">
-              7. Bilan du jour en 3 lignes {allDone ? '— Séance validée !' : '(à consulter en fin de séance)'}
+              7. Bilan du jour en 3 lignes {allDone ? '— Séance validée !' : '(mis à jour automatiquement)'}
             </h3>
             <ul className="text-sm space-y-1 text-slate-700 dark:text-slate-300">
               <li>
                 <strong className="text-emerald-700 dark:text-emerald-400">Acquis aujourd’hui :</strong>{' '}
-                {doneCount} étape(s) sur {steps.length} complétée(s), ancrage actif du vocabulaire A1 et du verbe en 2e position.
+                {doneCount} étape(s) sur {steps.length} réellement effectuée(s) et sauvegardée(s).
               </li>
               <li>
                 <strong className="text-amber-700 dark:text-amber-400">Point fragile à surveiller :</strong>{' '}
                 {openErrors > 0
-                  ? `${openErrors} erreur(s) ouverte(s) dans ton carnet (pense à l'accusatif masculin « einen »).`
+                  ? `${openErrors} erreur(s) ouverte(s) à retravailler dans « Refaire mes erreurs ».`
                   : 'Accusatif masculin (der → den / ein → einen) et majuscules des noms.'}
               </li>
               <li>
-                <strong className="text-indigo-700 dark:text-indigo-400">Demain :</strong> révisions FSRS dues + 2 minutes d’oral spontané (méthode 3-2-1) + épisode 1 à réécouter.
+                <strong className="text-indigo-700 dark:text-indigo-400">Demain :</strong> révisions dues + 2 minutes d’oral spontané + épisode 1 à réécouter.
               </li>
             </ul>
           </div>

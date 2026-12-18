@@ -60,6 +60,7 @@ export const LexemeSchema = z.object({
   translationsFr: z.array(z.string()).min(1),
   exampleDe: z.string(),
   exampleFr: z.string(),
+  clozeTarget: z.string(),
   audioFile: z.string().optional(),
   collocations: z.array(z.string()).default([]),
   wordFamily: z.array(z.string()).default([]),

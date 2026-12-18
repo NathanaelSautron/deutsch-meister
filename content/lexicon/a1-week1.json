@@ -5,11 +5,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["nom", "prénom (dans l'usage courant)"],
+    "translationsFr": [
+      "nom",
+      "prénom (dans l'usage courant)"
+    ],
     "exampleDe": "Mein Name ist Lukas.",
     "exampleFr": "Je m'appelle Lukas (mon nom est Lukas).",
-    "collocations": ["Wie ist Ihr Name?", "mit Namen"],
-    "wordFamily": ["der Vorname", "der Nachname", "nennen"],
+    "collocations": [
+      "Wie ist Ihr Name?",
+      "mit Namen"
+    ],
+    "wordFamily": [
+      "der Vorname",
+      "der Nachname",
+      "nennen"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -23,7 +33,8 @@
       "dativeSg": "Namen",
       "dativePl": "Namen",
       "nDeclension": true
-    }
+    },
+    "clozeTarget": "Name"
   },
   {
     "id": "lex-a1-tag",
@@ -31,11 +42,22 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["jour", "journée"],
+    "translationsFr": [
+      "jour",
+      "journée"
+    ],
     "exampleDe": "Guten Tag! Wie geht es Ihnen?",
     "exampleFr": "Bonjour ! Comment allez-vous ?",
-    "collocations": ["Guten Tag!", "jeden Tag", "einen schönen Tag"],
-    "wordFamily": ["täglich", "der Geburtstag", "der Alltag"],
+    "collocations": [
+      "Guten Tag!",
+      "jeden Tag",
+      "einen schönen Tag"
+    ],
+    "wordFamily": [
+      "täglich",
+      "der Geburtstag",
+      "der Alltag"
+    ],
     "regionalVariants": {
       "DE": "Guten Tag! / Hallo!",
       "AT": "Grüß Gott! / Servus!",
@@ -53,7 +75,8 @@
       "accusativeSg": "Tag",
       "dativeSg": "Tag",
       "dativePl": "Tagen"
-    }
+    },
+    "clozeTarget": "Tag"
   },
   {
     "id": "lex-a1-morgen",
@@ -61,11 +84,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["matin"],
+    "translationsFr": [
+      "matin"
+    ],
     "exampleDe": "Guten Morgen! Trinkst du Kaffee?",
     "exampleFr": "Bonjour (le matin) ! Tu bois du café ?",
-    "collocations": ["Guten Morgen!", "am Morgen", "heute Morgen"],
-    "wordFamily": ["morgen (demain)", "morgens"],
+    "collocations": [
+      "Guten Morgen!",
+      "am Morgen",
+      "heute Morgen"
+    ],
+    "wordFamily": [
+      "morgen (demain)",
+      "morgens"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -78,7 +110,8 @@
       "accusativeSg": "Morgen",
       "dativeSg": "Morgen",
       "dativePl": "Morgen"
-    }
+    },
+    "clozeTarget": "Morgen"
   },
   {
     "id": "lex-a1-abend",
@@ -86,11 +119,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["soir", "soirée"],
+    "translationsFr": [
+      "soir",
+      "soirée"
+    ],
     "exampleDe": "Guten Abend! Ich lerne heute Abend Deutsch.",
     "exampleFr": "Bonsoir ! J'apprends l'allemand ce soir.",
-    "collocations": ["Guten Abend!", "am Abend", "heute Abend"],
-    "wordFamily": ["abends", "das Abendessen"],
+    "collocations": [
+      "Guten Abend!",
+      "am Abend",
+      "heute Abend"
+    ],
+    "wordFamily": [
+      "abends",
+      "das Abendessen"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -103,7 +146,8 @@
       "accusativeSg": "Abend",
       "dativeSg": "Abend",
       "dativePl": "Abenden"
-    }
+    },
+    "clozeTarget": "Abend"
   },
   {
     "id": "lex-a1-woche",
@@ -111,11 +155,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["semaine"],
+    "translationsFr": [
+      "semaine"
+    ],
     "exampleDe": "Die Woche hat sieben Tage.",
     "exampleFr": "La semaine compte sept jours.",
-    "collocations": ["diese Woche", "nächste Woche", "pro Woche"],
-    "wordFamily": ["das Wochenende", "der Wochentag"],
+    "collocations": [
+      "diese Woche",
+      "nächste Woche",
+      "pro Woche"
+    ],
+    "wordFamily": [
+      "das Wochenende",
+      "der Wochentag"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -128,7 +181,8 @@
       "accusativeSg": "Woche",
       "dativeSg": "Woche",
       "dativePl": "Wochen"
-    }
+    },
+    "clozeTarget": "Woche"
   },
   {
     "id": "lex-a1-stadt",
@@ -136,11 +190,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["ville"],
+    "translationsFr": [
+      "ville"
+    ],
     "exampleDe": "Die Stadt ist groß und schön.",
     "exampleFr": "La ville est grande et belle.",
-    "collocations": ["in der Stadt", "eine große Stadt"],
-    "wordFamily": ["die Hauptstadt", "die Altstadt", "der Stadtplan"],
+    "collocations": [
+      "in der Stadt",
+      "eine große Stadt"
+    ],
+    "wordFamily": [
+      "die Hauptstadt",
+      "die Altstadt",
+      "der Stadtplan"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -153,7 +216,8 @@
       "accusativeSg": "Stadt",
       "dativeSg": "Stadt",
       "dativePl": "Städten"
-    }
+    },
+    "clozeTarget": "Stadt"
   },
   {
     "id": "lex-a1-land",
@@ -161,11 +225,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["pays", "campagne"],
+    "translationsFr": [
+      "pays",
+      "campagne"
+    ],
     "exampleDe": "Aus welchem Land kommst du?",
     "exampleFr": "De quel pays viens-tu ?",
-    "collocations": ["auf dem Land", "in einem anderen Land"],
-    "wordFamily": ["Deutschland", "das Ausland", "die Landschaft"],
+    "collocations": [
+      "auf dem Land",
+      "in einem anderen Land"
+    ],
+    "wordFamily": [
+      "Deutschland",
+      "das Ausland",
+      "die Landschaft"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -178,7 +252,8 @@
       "accusativeSg": "Land",
       "dativeSg": "Land",
       "dativePl": "Ländern"
-    }
+    },
+    "clozeTarget": "Land"
   },
   {
     "id": "lex-a1-sprache",
@@ -186,11 +261,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["langue"],
+    "translationsFr": [
+      "langue"
+    ],
     "exampleDe": "Ich lerne eine neue Sprache.",
     "exampleFr": "J'apprends une nouvelle langue.",
-    "collocations": ["eine Sprache sprechen", "die Muttersprache", "die Fremdsprache"],
-    "wordFamily": ["sprechen", "der Sprachkurs", "das Gespräch"],
+    "collocations": [
+      "eine Sprache sprechen",
+      "die Muttersprache",
+      "die Fremdsprache"
+    ],
+    "wordFamily": [
+      "sprechen",
+      "der Sprachkurs",
+      "das Gespräch"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -203,7 +288,8 @@
       "accusativeSg": "Sprache",
       "dativeSg": "Sprache",
       "dativePl": "Sprachen"
-    }
+    },
+    "clozeTarget": "Sprache"
   },
   {
     "id": "lex-a1-freund",
@@ -211,11 +297,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["ami", "petit ami"],
+    "translationsFr": [
+      "ami",
+      "petit ami"
+    ],
     "exampleDe": "Mein Freund wohnt in Hamburg.",
     "exampleFr": "Mon ami habite à Hambourg.",
-    "collocations": ["ein guter Freund", "Freunde treffen"],
-    "wordFamily": ["die Freundin", "die Freundschaft", "freundlich"],
+    "collocations": [
+      "ein guter Freund",
+      "Freunde treffen"
+    ],
+    "wordFamily": [
+      "die Freundin",
+      "die Freundschaft",
+      "freundlich"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -228,7 +324,8 @@
       "accusativeSg": "Freund",
       "dativeSg": "Freund",
       "dativePl": "Freunden"
-    }
+    },
+    "clozeTarget": "Freund"
   },
   {
     "id": "lex-a1-freundin",
@@ -236,11 +333,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["amie", "petite amie"],
+    "translationsFr": [
+      "amie",
+      "petite amie"
+    ],
     "exampleDe": "Meine Freundin spricht gut Deutsch.",
     "exampleFr": "Mon amie parle bien allemand.",
-    "collocations": ["eine gute Freundin", "meine beste Freundin"],
-    "wordFamily": ["der Freund", "die Freundschaft"],
+    "collocations": [
+      "eine gute Freundin",
+      "meine beste Freundin"
+    ],
+    "wordFamily": [
+      "der Freund",
+      "die Freundschaft"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -253,7 +359,8 @@
       "accusativeSg": "Freundin",
       "dativeSg": "Freundin",
       "dativePl": "Freundinnen"
-    }
+    },
+    "clozeTarget": "Freundin"
   },
   {
     "id": "lex-a1-haus",
@@ -261,11 +368,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["maison"],
+    "translationsFr": [
+      "maison"
+    ],
     "exampleDe": "Das Haus ist alt, aber hell.",
     "exampleFr": "La maison est vieille, mais lumineuse.",
-    "collocations": ["zu Hause (à la maison)", "nach Hause (vers la maison)"],
-    "wordFamily": ["die Haustür", "die Hausaufgabe", "der Haushalt"],
+    "collocations": [
+      "zu Hause (à la maison)",
+      "nach Hause (vers la maison)"
+    ],
+    "wordFamily": [
+      "die Haustür",
+      "die Hausaufgabe",
+      "der Haushalt"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -278,7 +394,8 @@
       "accusativeSg": "Haus",
       "dativeSg": "Haus",
       "dativePl": "Häusern"
-    }
+    },
+    "clozeTarget": "Haus"
   },
   {
     "id": "lex-a1-haustuer",
@@ -286,15 +403,29 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["porte d'entrée"],
+    "translationsFr": [
+      "porte d'entrée"
+    ],
     "exampleDe": "Die Haustür ist offen.",
     "exampleFr": "La porte d'entrée est ouverte.",
     "compoundParts": [
-      { "part": "Haus", "meaning": "maison (das Haus)" },
-      { "part": "Tür", "meaning": "porte (die Tür → donne le genre féminin)" }
+      {
+        "part": "Haus",
+        "meaning": "maison (das Haus)"
+      },
+      {
+        "part": "Tür",
+        "meaning": "porte (die Tür → donne le genre féminin)"
+      }
     ],
-    "collocations": ["an der Haustür", "die Haustür öffnen"],
-    "wordFamily": ["das Haus", "die Tür"],
+    "collocations": [
+      "an der Haustür",
+      "die Haustür öffnen"
+    ],
+    "wordFamily": [
+      "das Haus",
+      "die Tür"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -307,7 +438,8 @@
       "accusativeSg": "Haustür",
       "dativeSg": "Haustür",
       "dativePl": "Haustüren"
-    }
+    },
+    "clozeTarget": "Haustür"
   },
   {
     "id": "lex-a1-tisch",
@@ -315,11 +447,19 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["table"],
+    "translationsFr": [
+      "table"
+    ],
     "exampleDe": "Der Tisch ist groß.",
     "exampleFr": "La table est grande.",
-    "collocations": ["am Tisch", "einen Tisch reservieren"],
-    "wordFamily": ["der Schreibtisch", "der Esstisch"],
+    "collocations": [
+      "am Tisch",
+      "einen Tisch reservieren"
+    ],
+    "wordFamily": [
+      "der Schreibtisch",
+      "der Esstisch"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -332,7 +472,8 @@
       "accusativeSg": "Tisch",
       "dativeSg": "Tisch",
       "dativePl": "Tischen"
-    }
+    },
+    "clozeTarget": "Tisch"
   },
   {
     "id": "lex-a1-buch",
@@ -340,11 +481,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["livre"],
+    "translationsFr": [
+      "livre"
+    ],
     "exampleDe": "Ich kaufe ein Buch.",
     "exampleFr": "J'achète un livre.",
-    "collocations": ["ein Buch lesen", "das Wörterbuch"],
-    "wordFamily": ["das Wörterbuch", "die Buchhandlung", "das Lehrbuch"],
+    "collocations": [
+      "ein Buch lesen",
+      "das Wörterbuch"
+    ],
+    "wordFamily": [
+      "das Wörterbuch",
+      "die Buchhandlung",
+      "das Lehrbuch"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -357,7 +507,8 @@
       "accusativeSg": "Buch",
       "dativeSg": "Buch",
       "dativePl": "Büchern"
-    }
+    },
+    "clozeTarget": "Buch"
   },
   {
     "id": "lex-a1-wort",
@@ -365,11 +516,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["mot", "parole"],
+    "translationsFr": [
+      "mot",
+      "parole"
+    ],
     "exampleDe": "Ich verstehe das Wort nicht.",
     "exampleFr": "Je ne comprends pas le mot.",
-    "collocations": ["ein neues Wort", "Wörter lernen"],
-    "wordFamily": ["das Wörterbuch", "die Antwort", "antworten"],
+    "collocations": [
+      "ein neues Wort",
+      "Wörter lernen"
+    ],
+    "wordFamily": [
+      "das Wörterbuch",
+      "die Antwort",
+      "antworten"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -382,7 +543,8 @@
       "accusativeSg": "Wort",
       "dativeSg": "Wort",
       "dativePl": "Wörtern"
-    }
+    },
+    "clozeTarget": "Wort"
   },
   {
     "id": "lex-a1-kaffee",
@@ -390,11 +552,19 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["café"],
+    "translationsFr": [
+      "café"
+    ],
     "exampleDe": "Ich trinke einen Kaffee, bitte.",
     "exampleFr": "Je bois un café, s'il vous plaît.",
-    "collocations": ["einen Kaffee trinken", "Kaffee mit Milch"],
-    "wordFamily": ["die Kaffeemaschine", "das Café"],
+    "collocations": [
+      "einen Kaffee trinken",
+      "Kaffee mit Milch"
+    ],
+    "wordFamily": [
+      "die Kaffeemaschine",
+      "das Café"
+    ],
     "regionalVariants": {
       "DE": "der Kaffee (accent sur la 1re syllabe)",
       "AT": "der Kaffee (accent sur la 2e syllabe) ; parfois das Kaffee pour le lieu",
@@ -412,7 +582,8 @@
       "accusativeSg": "Kaffee",
       "dativeSg": "Kaffee",
       "dativePl": "Kaffees"
-    }
+    },
+    "clozeTarget": "Kaffee"
   },
   {
     "id": "lex-a1-wasser",
@@ -420,11 +591,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["eau"],
+    "translationsFr": [
+      "eau"
+    ],
     "exampleDe": "Ich möchte ein Wasser, bitte.",
     "exampleFr": "Je voudrais une eau, s'il vous plaît.",
-    "collocations": ["stilles Wasser", "Mineralwasser", "ein Glas Wasser"],
-    "wordFamily": ["das Mineralwasser", "das Trinkwasser"],
+    "collocations": [
+      "stilles Wasser",
+      "Mineralwasser",
+      "ein Glas Wasser"
+    ],
+    "wordFamily": [
+      "das Mineralwasser",
+      "das Trinkwasser"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -437,7 +617,8 @@
       "accusativeSg": "Wasser",
       "dativeSg": "Wasser",
       "dativePl": "Wassern"
-    }
+    },
+    "clozeTarget": "Wasser"
   },
   {
     "id": "lex-a1-brot",
@@ -445,11 +626,19 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["pain"],
+    "translationsFr": [
+      "pain"
+    ],
     "exampleDe": "Das Brot ist frisch.",
     "exampleFr": "Le pain est frais.",
-    "collocations": ["frisches Brot", "das Abendbrot"],
-    "wordFamily": ["das Brötchen", "das Butterbrot"],
+    "collocations": [
+      "frisches Brot",
+      "das Abendbrot"
+    ],
+    "wordFamily": [
+      "das Brötchen",
+      "das Butterbrot"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -462,7 +651,8 @@
       "accusativeSg": "Brot",
       "dativeSg": "Brot",
       "dativePl": "Broten"
-    }
+    },
+    "clozeTarget": "Brot"
   },
   {
     "id": "lex-a1-broetchen",
@@ -470,11 +660,18 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["petit pain"],
+    "translationsFr": [
+      "petit pain"
+    ],
     "exampleDe": "Ich nehme zwei Brötchen.",
     "exampleFr": "Je prends deux petits pains.",
-    "collocations": ["frische Brötchen", "ein Käsebrötchen"],
-    "wordFamily": ["das Brot"],
+    "collocations": [
+      "frische Brötchen",
+      "ein Käsebrötchen"
+    ],
+    "wordFamily": [
+      "das Brot"
+    ],
     "regionalVariants": {
       "DE": "das Brötchen (Nord/Centre) / die Schrippe (Berlin)",
       "AT": "die Semmel (Autriche et Bavière)",
@@ -492,7 +689,8 @@
       "accusativeSg": "Brötchen",
       "dativeSg": "Brötchen",
       "dativePl": "Brötchen"
-    }
+    },
+    "clozeTarget": "Brötchen"
   },
   {
     "id": "lex-a1-arbeit",
@@ -500,11 +698,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["travail"],
+    "translationsFr": [
+      "travail"
+    ],
     "exampleDe": "Die Arbeit macht Spaß.",
     "exampleFr": "Le travail est plaisant.",
-    "collocations": ["zur Arbeit gehen", "bei der Arbeit"],
-    "wordFamily": ["arbeiten", "der Arbeitsplatz", "der Mitarbeiter"],
+    "collocations": [
+      "zur Arbeit gehen",
+      "bei der Arbeit"
+    ],
+    "wordFamily": [
+      "arbeiten",
+      "der Arbeitsplatz",
+      "der Mitarbeiter"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -517,7 +724,8 @@
       "accusativeSg": "Arbeit",
       "dativeSg": "Arbeit",
       "dativePl": "Arbeiten"
-    }
+    },
+    "clozeTarget": "Arbeit"
   },
   {
     "id": "lex-a1-zeit",
@@ -525,11 +733,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["temps"],
+    "translationsFr": [
+      "temps"
+    ],
     "exampleDe": "Hast du heute Zeit?",
     "exampleFr": "As-tu le temps aujourd'hui ?",
-    "collocations": ["Zeit haben", "keine Zeit haben", "die Freizeit"],
-    "wordFamily": ["die Freizeit", "die Uhrzeit", "die Zeitung"],
+    "collocations": [
+      "Zeit haben",
+      "keine Zeit haben",
+      "die Freizeit"
+    ],
+    "wordFamily": [
+      "die Freizeit",
+      "die Uhrzeit",
+      "die Zeitung"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -542,7 +760,8 @@
       "accusativeSg": "Zeit",
       "dativeSg": "Zeit",
       "dativePl": "Zeiten"
-    }
+    },
+    "clozeTarget": "Zeit"
   },
   {
     "id": "lex-a1-beruf",
@@ -550,11 +769,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["métier", "profession"],
+    "translationsFr": [
+      "métier",
+      "profession"
+    ],
     "exampleDe": "Was sind Sie von Beruf?",
     "exampleFr": "Quel est votre métier ?",
-    "collocations": ["von Beruf sein", "einen Beruf lernen"],
-    "wordFamily": ["beruflich", "die Berufsschule"],
+    "collocations": [
+      "von Beruf sein",
+      "einen Beruf lernen"
+    ],
+    "wordFamily": [
+      "beruflich",
+      "die Berufsschule"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -567,7 +795,8 @@
       "accusativeSg": "Beruf",
       "dativeSg": "Beruf",
       "dativePl": "Berufen"
-    }
+    },
+    "clozeTarget": "Beruf"
   },
   {
     "id": "lex-a1-telefonnummer",
@@ -575,15 +804,29 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "noun",
-    "translationsFr": ["numéro de téléphone"],
+    "translationsFr": [
+      "numéro de téléphone"
+    ],
     "exampleDe": "Wie ist deine Telefonnummer?",
     "exampleFr": "Quel est ton numéro de téléphone ?",
     "compoundParts": [
-      { "part": "Telefon", "meaning": "téléphone (das Telefon)" },
-      { "part": "Nummer", "meaning": "numéro (die Nummer → donne le genre féminin)" }
+      {
+        "part": "Telefon",
+        "meaning": "téléphone (das Telefon)"
+      },
+      {
+        "part": "Nummer",
+        "meaning": "numéro (die Nummer → donne le genre féminin)"
+      }
     ],
-    "collocations": ["die Telefonnummer aufschreiben"],
-    "wordFamily": ["das Telefon", "telefonieren", "die Nummer"],
+    "collocations": [
+      "die Telefonnummer aufschreiben"
+    ],
+    "wordFamily": [
+      "das Telefon",
+      "telefonieren",
+      "die Nummer"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
@@ -596,7 +839,8 @@
       "accusativeSg": "Telefonnummer",
       "dativeSg": "Telefonnummer",
       "dativePl": "Telefonnummern"
-    }
+    },
+    "clozeTarget": "Telefonnummer"
   },
   {
     "id": "lex-a1-sein",
@@ -604,11 +848,19 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["être"],
+    "translationsFr": [
+      "être"
+    ],
     "exampleDe": "Ich bin aus Frankreich.",
     "exampleFr": "Je suis de France.",
-    "collocations": ["müde sein", "zu Hause sein", "von Beruf sein"],
-    "wordFamily": ["das Dasein"],
+    "collocations": [
+      "müde sein",
+      "zu Hause sein",
+      "von Beruf sein"
+    ],
+    "wordFamily": [
+      "das Dasein"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -624,7 +876,8 @@
       "auxiliary": "sein",
       "governedCase": "Nominativ",
       "irregular": true
-    }
+    },
+    "clozeTarget": "bin"
   },
   {
     "id": "lex-a1-haben",
@@ -632,11 +885,19 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["avoir"],
+    "translationsFr": [
+      "avoir"
+    ],
     "exampleDe": "Ich habe einen Bruder und eine Schwester.",
     "exampleFr": "J'ai un frère et une sœur.",
-    "collocations": ["Zeit haben", "Hunger haben", "eine Frage haben"],
-    "wordFamily": ["vorhaben"],
+    "collocations": [
+      "Zeit haben",
+      "Hunger haben",
+      "eine Frage haben"
+    ],
+    "wordFamily": [
+      "vorhaben"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -652,7 +913,8 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    }
+    },
+    "clozeTarget": "habe"
   },
   {
     "id": "lex-a1-heissen",
@@ -660,10 +922,15 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["s'appeler", "signifier"],
+    "translationsFr": [
+      "s'appeler",
+      "signifier"
+    ],
     "exampleDe": "Wie heißen Sie? — Ich heiße Clara.",
     "exampleFr": "Comment vous appelez-vous ? — Je m'appelle Clara.",
-    "collocations": ["Wie heißt das auf Deutsch?"],
+    "collocations": [
+      "Wie heißt das auf Deutsch?"
+    ],
     "wordFamily": [],
     "regionalVariants": {
       "DE": "heißen (avec ß)",
@@ -685,7 +952,8 @@
       "auxiliary": "haben",
       "governedCase": "Nominativ",
       "irregular": true
-    }
+    },
+    "clozeTarget": "heiße"
   },
   {
     "id": "lex-a1-kommen",
@@ -693,11 +961,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["venir", "arriver"],
+    "translationsFr": [
+      "venir",
+      "arriver"
+    ],
     "exampleDe": "Woher kommst du? — Ich komme aus Lyon.",
     "exampleFr": "D'où viens-tu ? — Je viens de Lyon.",
-    "collocations": ["aus + ville/pays kommen", "nach Hause kommen"],
-    "wordFamily": ["ankommen", "willkommen", "bekommen"],
+    "collocations": [
+      "aus + ville/pays kommen",
+      "nach Hause kommen"
+    ],
+    "wordFamily": [
+      "ankommen",
+      "willkommen",
+      "bekommen"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -713,7 +991,8 @@
       "auxiliary": "sein",
       "fixedPreposition": "aus + Dativ (origine)",
       "irregular": true
-    }
+    },
+    "clozeTarget": "komme"
   },
   {
     "id": "lex-a1-wohnen",
@@ -721,11 +1000,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["habiter"],
+    "translationsFr": [
+      "habiter"
+    ],
     "exampleDe": "Ich wohne in München.",
     "exampleFr": "J'habite à Munich.",
-    "collocations": ["in + ville wohnen", "allein wohnen"],
-    "wordFamily": ["die Wohnung", "der Bewohner", "das Wohnzimmer"],
+    "collocations": [
+      "in + ville wohnen",
+      "allein wohnen"
+    ],
+    "wordFamily": [
+      "die Wohnung",
+      "der Bewohner",
+      "das Wohnzimmer"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -741,7 +1029,8 @@
       "auxiliary": "haben",
       "fixedPreposition": "in + Dativ",
       "irregular": false
-    }
+    },
+    "clozeTarget": "wohne"
   },
   {
     "id": "lex-a1-sprechen",
@@ -749,11 +1038,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["parler"],
+    "translationsFr": [
+      "parler"
+    ],
     "exampleDe": "Er spricht Deutsch und Französisch.",
     "exampleFr": "Il parle allemand et français.",
-    "collocations": ["Deutsch sprechen", "mit jemandem sprechen"],
-    "wordFamily": ["die Sprache", "das Gespräch", "aussprechen"],
+    "collocations": [
+      "Deutsch sprechen",
+      "mit jemandem sprechen"
+    ],
+    "wordFamily": [
+      "die Sprache",
+      "das Gespräch",
+      "aussprechen"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -769,7 +1067,8 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    }
+    },
+    "clozeTarget": "spricht"
   },
   {
     "id": "lex-a1-lernen",
@@ -777,11 +1076,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["apprendre"],
+    "translationsFr": [
+      "apprendre"
+    ],
     "exampleDe": "Wir lernen jeden Tag Deutsch.",
     "exampleFr": "Nous apprenons l'allemand chaque jour.",
-    "collocations": ["Deutsch lernen", "neue Wörter lernen", "kennenlernen"],
-    "wordFamily": ["kennenlernen", "der Lerner"],
+    "collocations": [
+      "Deutsch lernen",
+      "neue Wörter lernen",
+      "kennenlernen"
+    ],
+    "wordFamily": [
+      "kennenlernen",
+      "der Lerner"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -797,7 +1105,8 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": false
-    }
+    },
+    "clozeTarget": "lernen"
   },
   {
     "id": "lex-a1-trinken",
@@ -805,11 +1114,19 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["boire"],
+    "translationsFr": [
+      "boire"
+    ],
     "exampleDe": "Trinkst du lieber Kaffee oder Wasser?",
     "exampleFr": "Tu préfères boire du café ou de l'eau ?",
-    "collocations": ["einen Kaffee trinken", "Wasser trinken"],
-    "wordFamily": ["das Getränk", "das Trinkwasser"],
+    "collocations": [
+      "einen Kaffee trinken",
+      "Wasser trinken"
+    ],
+    "wordFamily": [
+      "das Getränk",
+      "das Trinkwasser"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -825,7 +1142,8 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    }
+    },
+    "clozeTarget": "Trinkst"
   },
   {
     "id": "lex-a1-machen",
@@ -833,11 +1151,21 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["faire"],
+    "translationsFr": [
+      "faire"
+    ],
     "exampleDe": "Was machst du am Wochenende?",
     "exampleFr": "Que fais-tu ce week-end ?",
-    "collocations": ["Sport machen", "Pause machen", "Spaß machen"],
-    "wordFamily": ["aufmachen", "zumachen", "mitmachen"],
+    "collocations": [
+      "Sport machen",
+      "Pause machen",
+      "Spaß machen"
+    ],
+    "wordFamily": [
+      "aufmachen",
+      "zumachen",
+      "mitmachen"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -853,7 +1181,8 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": false
-    }
+    },
+    "clozeTarget": "machst"
   },
   {
     "id": "lex-a1-gehen",
@@ -861,11 +1190,22 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["aller (à pied)", "marcher"],
+    "translationsFr": [
+      "aller (à pied)",
+      "marcher"
+    ],
     "exampleDe": "Heute gehe ich ins Café.",
     "exampleFr": "Aujourd'hui je vais au café.",
-    "collocations": ["Wie geht es dir?", "nach Hause gehen", "spazieren gehen"],
-    "wordFamily": ["ausgehen", "weggehen", "der Ausgang"],
+    "collocations": [
+      "Wie geht es dir?",
+      "nach Hause gehen",
+      "spazieren gehen"
+    ],
+    "wordFamily": [
+      "ausgehen",
+      "weggehen",
+      "der Ausgang"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -880,7 +1220,8 @@
       "konjunktivII": "ginge",
       "auxiliary": "sein",
       "irregular": true
-    }
+    },
+    "clozeTarget": "gehe"
   },
   {
     "id": "lex-a1-arbeiten",
@@ -888,11 +1229,19 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["travailler"],
+    "translationsFr": [
+      "travailler"
+    ],
     "exampleDe": "Sie arbeitet in Berlin.",
     "exampleFr": "Elle travaille à Berlin.",
-    "collocations": ["als ... arbeiten", "viel arbeiten"],
-    "wordFamily": ["die Arbeit", "der Arbeitsplatz"],
+    "collocations": [
+      "als ... arbeiten",
+      "viel arbeiten"
+    ],
+    "wordFamily": [
+      "die Arbeit",
+      "der Arbeitsplatz"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -907,7 +1256,8 @@
       "konjunktivII": "arbeitete",
       "auxiliary": "haben",
       "irregular": false
-    }
+    },
+    "clozeTarget": "arbeitet"
   },
   {
     "id": "lex-a1-bekommen",
@@ -915,12 +1265,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["recevoir", "obtenir"],
+    "translationsFr": [
+      "recevoir",
+      "obtenir"
+    ],
     "exampleDe": "Ich bekomme einen Kaffee und ein Brötchen.",
     "exampleFr": "Je prends / reçois un café et un petit pain.",
     "falseFriendNote": "Faux ami ! « bekommen » signifie « recevoir » (et non « devenir » comme l'anglais « become »). Pour dire « devenir », on utilise « werden ».",
-    "collocations": ["eine Nachricht bekommen", "einen Kaffee bekommen"],
-    "wordFamily": ["kommen"],
+    "collocations": [
+      "eine Nachricht bekommen",
+      "einen Kaffee bekommen"
+    ],
+    "wordFamily": [
+      "kommen"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -936,7 +1294,8 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    }
+    },
+    "clozeTarget": "bekomme"
   },
   {
     "id": "lex-a1-verstehen",
@@ -944,11 +1303,19 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["comprendre"],
+    "translationsFr": [
+      "comprendre"
+    ],
     "exampleDe": "Entschuldigung, ich verstehe das nicht.",
     "exampleFr": "Excusez-moi, je ne comprends pas cela.",
-    "collocations": ["gut verstehen", "etwas nicht verstehen"],
-    "wordFamily": ["das Verständnis", "verständlich"],
+    "collocations": [
+      "gut verstehen",
+      "etwas nicht verstehen"
+    ],
+    "wordFamily": [
+      "das Verständnis",
+      "verständlich"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -964,7 +1331,8 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    }
+    },
+    "clozeTarget": "verstehe"
   },
   {
     "id": "lex-a1-fragen",
@@ -972,11 +1340,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["demander", "poser une question"],
+    "translationsFr": [
+      "demander",
+      "poser une question"
+    ],
     "exampleDe": "Darf ich dich etwas fragen?",
     "exampleFr": "Puis-je te demander quelque chose ?",
-    "collocations": ["eine Frage stellen", "jemanden nach dem Weg fragen"],
-    "wordFamily": ["die Frage", "nachfragen"],
+    "collocations": [
+      "eine Frage stellen",
+      "jemanden nach dem Weg fragen"
+    ],
+    "wordFamily": [
+      "die Frage",
+      "nachfragen"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -992,7 +1369,8 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": false
-    }
+    },
+    "clozeTarget": "fragen"
   },
   {
     "id": "lex-a1-antworten",
@@ -1000,11 +1378,20 @@
     "level": "A1",
     "unit": "a1-u1",
     "pos": "verb",
-    "translationsFr": ["répondre"],
+    "translationsFr": [
+      "répondre"
+    ],
     "exampleDe": "Ich antworte schnell.",
     "exampleFr": "Je réponds vite.",
-    "collocations": ["auf eine Frage antworten", "jemandem antworten"],
-    "wordFamily": ["die Antwort", "das Wort", "beantworten"],
+    "collocations": [
+      "auf eine Frage antworten",
+      "jemandem antworten"
+    ],
+    "wordFamily": [
+      "die Antwort",
+      "das Wort",
+      "beantworten"
+    ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
@@ -1020,6 +1407,7 @@
       "auxiliary": "haben",
       "governedCase": "Dativ",
       "irregular": false
-    }
+    },
+    "clozeTarget": "antworte"
   }
 ]

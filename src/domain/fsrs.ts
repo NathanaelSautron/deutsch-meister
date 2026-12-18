@@ -1,15 +1,17 @@
 /**
  * Moteur de révision espacée inspiré de FSRS-4.5 (Free Spaced Repetition Scheduler).
- * Calcule stabilité (S), difficulté (D), probabilité de rappel (R) et prochaine échéance.
+ * Calcule stabilité (S), difficulté (D), probabilité de rappel (R), prochaine échéance,
+ * et construit une file ordonnée et mélangée sans doublon consécutif.
  */
 
 export type FsrsRating = 1 | 2 | 3 | 4; // 1=À revoir, 2=Difficile, 3=Bien, 4=Facile
 export type FsrsState = 'new' | 'learning' | 'review' | 'relearning';
+export type CardDirection = 'de_to_fr' | 'audio_to_de' | 'cloze' | 'fr_to_de';
 
 export interface FsrsCard {
   id: string;
   lexemeId: string;
-  direction: 'de_to_fr' | 'fr_to_de' | 'audio_to_de' | 'cloze';
+  direction: CardDirection;
   state: FsrsState;
   stability: number; // en jours
   difficulty: number; // 1 à 10
@@ -20,8 +22,10 @@ export interface FsrsCard {
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const DIRECTION_ORDER: CardDirection[] = ['de_to_fr', 'audio_to_de', 'cloze', 'fr_to_de'];
+
 const INITIAL_STABILITY: Record<FsrsRating, number> = {
-  1: 0.25, // 6 heures
+  1: 0.25,
   2: 1.0,
   3: 2.5,
   4: 5.5,
@@ -37,7 +41,7 @@ const INITIAL_DIFFICULTY: Record<FsrsRating, number> = {
 export function createNewFsrsCard(
   id: string,
   lexemeId: string,
-  direction: FsrsCard['direction'],
+  direction: CardDirection,
   now = Date.now()
 ): FsrsCard {
   return {
@@ -87,7 +91,6 @@ export function reviewFsrsCard(
   const elapsedDays = Math.max(0.01, (now - card.lastReview) / DAY_MS);
   const retrievability = computeRetrievability(elapsedDays, card.stability);
 
-  // Mise à jour de la difficulté (mean reversion vers 5.0)
   const deltaD = -(rating - 3) * 0.7;
   const nextDifficulty = clamp(0.9 * (card.difficulty + deltaD) + 0.1 * 5.0, 1.0, 10.0);
 
@@ -96,7 +99,6 @@ export function reviewFsrsCard(
   let nextLapses = card.lapses;
 
   if (rating === 1) {
-    // Oubli : la stabilité baisse fortement mais garde une trace de l'historique
     nextStability = Math.max(0.4, 0.35 * Math.pow(card.stability, 0.5));
     nextState = 'relearning';
     nextLapses += 1;
@@ -115,14 +117,10 @@ export function reviewFsrsCard(
     nextState = 'review';
   }
 
-  // Intervalle pour atteindre la rétention cible (0.9 par défaut)
   const intervalDays =
     rating === 1
-      ? 0.01 // ~15 minutes
-      : Math.max(
-          1,
-          Math.round(nextStability * 9 * (1 / desiredRetention - 1))
-        );
+      ? 0.01
+      : Math.max(1, Math.round(nextStability * 9 * (1 / desiredRetention - 1)));
 
   return {
     ...card,
@@ -148,4 +146,88 @@ export function computeDailyNewCardLimit(
   if (dueReviewsCount >= 25) return Math.min(3, baseLimit);
   if (dueReviewsCount >= 15) return Math.min(5, baseLimit);
   return baseLimit;
+}
+
+/**
+ * Construit la file du jour en respectant :
+ * - limite stricte sur les nouveaux MOTS (pas les cartes), persistée par jour
+ * - ouverture progressive des types : reconnaître (de_to_fr) -> écouter -> trous -> produire
+ * - espacement d'au moins 5 cartes entre deux cartes du même mot quand c'est possible
+ */
+export function buildReviewQueue(
+  allCards: FsrsCard[],
+  newLexemeIdsToday: string[],
+  dailyNewWordsLimit: number,
+  now = Date.now()
+): FsrsCard[] {
+  const dueReviews = allCards
+    .filter((c) => c.state !== 'new' && c.due <= now)
+    .sort((a, b) => a.due - b.due);
+
+  const remainingNewWords = Math.max(0, dailyNewWordsLimit - new Set(newLexemeIdsToday).size);
+  const newCardsToAdd: FsrsCard[] = [];
+
+  if (remainingNewWords > 0) {
+    // Regrouper par lexemeId
+    const byLexeme = new Map<string, FsrsCard[]>();
+    for (const c of allCards) {
+      if (!byLexeme.has(c.lexemeId)) byLexeme.set(c.lexemeId, []);
+      byLexeme.get(c.lexemeId)!.push(c);
+    }
+
+    const alreadyStartedToday = new Set(newLexemeIdsToday);
+    let addedLexemes = 0;
+
+    for (const [lexemeId, lexCards] of byLexeme.entries()) {
+      if (addedLexemes >= remainingNewWords) break;
+      if (alreadyStartedToday.has(lexemeId)) continue;
+
+      // Trouver la première étape non encore ouverte dans l'ordre progressif
+      const ordered = [...lexCards].sort(
+        (a, b) => DIRECTION_ORDER.indexOf(a.direction) - DIRECTION_ORDER.indexOf(b.direction)
+      );
+      const nextNew = ordered.find((c) => c.state === 'new');
+      if (!nextNew) continue;
+
+      // N'ouvrir une étape avancée que si l'étape précédente a déjà été vue au moins une fois
+      const nextIdx = DIRECTION_ORDER.indexOf(nextNew.direction);
+      const prevCleared =
+        nextIdx === 0 ||
+        ordered
+          .slice(0, nextIdx)
+          .every((prev) => prev.reps >= 1);
+
+      if (prevCleared) {
+        newCardsToAdd.push(nextNew);
+        addedLexemes++;
+      }
+    }
+  }
+
+  return interleaveByLexeme([...dueReviews, ...newCardsToAdd], 5);
+}
+
+/**
+ * Réordonne une liste de cartes pour éviter deux fois le même mot à la suite
+ * (vise un écart minimal de `minGap` cartes quand le nombre de mots le permet).
+ */
+export function interleaveByLexeme(cards: FsrsCard[], minGap = 5): FsrsCard[] {
+  const pool = [...cards];
+  const result: FsrsCard[] = [];
+
+  while (pool.length > 0) {
+    const recentLexemes = new Set(
+      result.slice(-minGap).map((c) => c.lexemeId)
+    );
+    let pickIdx = pool.findIndex((c) => !recentLexemes.has(c.lexemeId));
+    if (pickIdx === -1) {
+      // Si impossible avec minGap, éviter au moins le doublon immédiat
+      const lastLexeme = result[result.length - 1]?.lexemeId;
+      pickIdx = pool.findIndex((c) => c.lexemeId !== lastLexeme);
+      if (pickIdx === -1) pickIdx = 0;
+    }
+    result.push(pool.splice(pickIdx, 1)[0]);
+  }
+
+  return result;
 }

@@ -12,7 +12,12 @@ import {
   Moon,
   Sun,
 } from 'lucide-react';
-import { db, DEFAULT_PROFILE, getOrCreateProfile, type UserProfileRecord } from './storage/db';
+import {
+  DEFAULT_PROFILE,
+  getOrCreateProfile,
+  patchProfile,
+  type UserProfileRecord,
+} from './storage/db';
 import { DailySession } from './features/DailySession';
 import { VocabularyModule } from './features/VocabularyModule';
 import { DeclensionWorkshop } from './features/DeclensionWorkshop';
@@ -57,16 +62,16 @@ export function App() {
 
   useEffect(() => {
     void loadProfile();
-  }, []);
+  }, [tab]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', profile.darkMode);
   }, [profile.darkMode]);
 
   const updateProfile = async (patch: Partial<UserProfileRecord>) => {
-    const next = { ...profile, ...patch, id: 'default' as const };
-    setProfile(next);
-    await db.profile.put(next);
+    const { id: _ignored, ...safePatch } = patch;
+    const updated = await patchProfile(safePatch);
+    setProfile(updated);
   };
 
   return (
