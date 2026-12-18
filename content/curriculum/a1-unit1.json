@@ -1,0 +1,572 @@
+{
+  "id": "a1-u1",
+  "level": "A1",
+  "week": 1,
+  "title": "Semaine 1 — Premiers contacts, sons et structure de phrase",
+  "canDoGoal": "Je sais saluer, me présenter, commander un café ou un petit pain, poser des questions simples et placer le verbe en 2e position.",
+  "grammarTopics": [
+    {
+      "id": "gram-a1-prononciation",
+      "level": "A1",
+      "unit": "a1-u1",
+      "title": "Prononciation essentielle (ich/ach, ü/ö, h, voyelles)",
+      "shortRule": "L'allemand se prononce de façon très régulière : le « h » initial est expiré, le « ch » change selon la voyelle précédente (doux après i/e/ä/ö/ü, guttural après a/o/u/au), et la longueur des voyelles change parfois le sens.",
+      "schema": [
+        "ich-Laut (doux, langue vers le palais) : ich, nicht, sprechen, Brötchen",
+        "ach-Laut (guttural, fond de gorge) : machen, Buch, Sprache, Woche",
+        "h initial expiré : Haus, haben, heißen (≠ h muet après voyelle qui allonge : wohnen, gehen)",
+        "Paires proches : schon (déjà) ≠ schön (beau) · Stadt (ville) ≠ Staat (État)"
+      ],
+      "examples": [
+        { "de": "Ich spreche nicht so schnell.", "fr": "Je ne parle pas si vite.", "highlight": "ich / spreche / nicht" },
+        { "de": "Das Buch ist für die Woche.", "fr": "Le livre est pour la semaine.", "highlight": "Buch / Woche" },
+        { "de": "Ich wohne in einem Haus.", "fr": "J'habite dans une maison.", "highlight": "wohne / Haus" }
+      ],
+      "frenchTrap": "Ne confonds pas « schon » (déjà, o fermé) et « schön » (beau, eu arrondi), et n'oublie pas d'expirer le « h » au début des mots comme « Haus » ou « haben ».",
+      "prerequisites": [],
+      "source": {
+        "origin": "ai_unverified",
+        "note": "Généré par IA, à vérifier avec un manuel A1"
+      }
+    },
+    {
+      "id": "gram-a1-present",
+      "level": "A1",
+      "unit": "a1-u1",
+      "title": "Le présent : verbes réguliers, sein, haben et e→i",
+      "shortRule": "On enlève -en de l'infinitif et on ajoute -e, -st, -t, -en, -t, -en. Attention aux verbes très fréquents (sein, haben) et aux verbes forts qui changent de voyelle avec du et er/sie/es (sprechen → du sprichst).",
+      "schema": [
+        "Radical + -e (ich), -st (du), -t (er/sie/es), -en (wir), -t (ihr), -en (sie/Sie)",
+        "sein : ich bin, du bist, er ist, wir sind, ihr seid, sie/Sie sind",
+        "haben : ich habe, du hast, er hat, wir haben, ihr habt, sie/Sie haben",
+        "Radical en -t/-d (arbeiten, antworten) : ajout d'un -e- → du arbeitest, er arbeitet"
+      ],
+      "examples": [
+        { "de": "Ich wohne in Lyon, aber mein Freund wohnt in Berlin.", "fr": "J'habite à Lyon, mais mon ami habite à Berlin.", "highlight": "wohne / wohnt" },
+        { "de": "Du sprichst schon gut Deutsch!", "fr": "Tu parles déjà bien allemand !", "highlight": "sprichst" },
+        { "de": "Er arbeitet heute zu Hause.", "fr": "Il travaille à la maison aujourd'hui.", "highlight": "arbeitet" }
+      ],
+      "frenchTrap": "Avec « heißen », le radical finit déjà par ß : on écrit « du heißt » (pas « heißst »). Et attention à « bekommen » = recevoir, jamais « devenir » !",
+      "prerequisites": ["gram-a1-prononciation"],
+      "source": {
+        "origin": "file",
+        "file": "sources/grammaire/memo_grammaire_A1_B1.md",
+        "note": "Section 9 (Temps) + formes vérifiées dans sources/donnees/verbes.csv"
+      }
+    },
+    {
+      "id": "gram-a1-articles",
+      "level": "A1",
+      "unit": "a1-u1",
+      "title": "Articles (der/die/das, ein/kein), Nominatif et Accusatif",
+      "shortRule": "Chaque nom a un genre (der ▲, die ●, das ■) et prend toujours une majuscule. Le Nominatif sert pour le sujet (et après sein). L'Accusatif sert pour le COD : seul le masculin change (der → den, ein → einen, kein → keinen).",
+      "schema": [
+        "Nominatif (sujet / après sein) : der ▲ · die ● · das ■ · die ◆◆",
+        "Accusatif (COD : haben, trinken, lernen, verstehen) : den ▲ · die ● · das ■ · die ◆◆",
+        "Indéfini / Négation : ein/einen (M) · eine (F) · ein (N) · keine (Pl.)"
+      ],
+      "examples": [
+        { "de": "Der Kaffee ist heiß.", "fr": "Le café est chaud. (sujet = Nominatif)", "highlight": "Der" },
+        { "de": "Ich trinke einen Kaffee.", "fr": "Je bois un café. (COD = Accusatif masculin)", "highlight": "einen" },
+        { "de": "Ich habe keine Zeit.", "fr": "Je n'ai pas le temps. (négation devant nom sans article défini)", "highlight": "keine" }
+      ],
+      "frenchTrap": "En français « la table » est féminin, mais en allemand « der Tisch » est masculin ! Apprends toujours le nom avec son article et son pluriel. Et devant un nom sans article défini, la négation est « kein », pas « nicht ».",
+      "prerequisites": ["gram-a1-present"],
+      "source": {
+        "origin": "file",
+        "file": "sources/grammaire/memo_grammaire_A1_B1.md",
+        "note": "Sections 1, 2, 3 et 12 + genres vérifiés dans sources/donnees/noms.csv"
+      }
+    },
+    {
+      "id": "gram-a1-v2",
+      "level": "A1",
+      "unit": "a1-u1",
+      "title": "La place du verbe : règle V2 et question fermée",
+      "shortRule": "Dans une phrase déclarative simple, le verbe conjugué occupe toujours la 2e position (pas forcément le 2e mot, mais le 2e groupe). Si un complément de temps (Heute…) ouvre la phrase, le sujet passe juste après le verbe. Dans une question fermée (oui/non), le verbe passe en 1re position.",
+      "schema": [
+        "Déclarative standard : [Ich] [lerne] [heute Deutsch].",
+        "Inversion V2 : [Heute] [lerne] [ich] [Deutsch].",
+        "Question ouverte (W-Frage) : [Woher] [kommst] [du]?",
+        "Question fermée (Ja/Nein) : [Trinkst] [du] [Kaffee]?"
+      ],
+      "examples": [
+        { "de": "Heute gehe ich ins Café.", "fr": "Aujourd'hui je vais au café.", "highlight": "gehe ich" },
+        { "de": "Kommst du aus Frankreich?", "fr": "Viens-tu de France ?", "highlight": "Kommst du" },
+        { "de": "Wo wohnen Sie?", "fr": "Où habitez-vous ?", "highlight": "wohnen Sie" }
+      ],
+      "frenchTrap": "Ne traduis pas mot à mot « Aujourd'hui je vais… » par *« Heute ich gehe… »* ! Le verbe doit rester collé en 2e position : « Heute gehe ich… ».",
+      "prerequisites": ["gram-a1-present"],
+      "source": {
+        "origin": "file",
+        "file": "sources/grammaire/memo_grammaire_A1_B1.md",
+        "note": "Section 8 (Place du verbe)"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-a1-01",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-present",
+      "skill": "conjugation",
+      "type": "cloze",
+      "prompt": "Complète avec le verbe « sein » au présent : Ich ___ aus Frankreich.",
+      "contextDe": "Ich ___ aus Frankreich.",
+      "acceptedAnswers": ["bin"],
+      "explanation": "Avec « ich », « sein » donne « bin » (verbes.csv).",
+      "errorCategory": "verbe",
+      "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
+    },
+    {
+      "id": "ex-a1-02",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-present",
+      "skill": "conjugation",
+      "type": "cloze",
+      "prompt": "Complète avec « sprechen » : Du ___ schon gut Deutsch!",
+      "contextDe": "Du ___ schon gut Deutsch!",
+      "acceptedAnswers": ["sprichst"],
+      "explanation": "« sprechen » est un verbe fort avec changement e→i à la 2e et 3e personne du singulier : du sprichst (verbes.csv).",
+      "errorCategory": "verbe",
+      "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
+    },
+    {
+      "id": "ex-a1-03",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-present",
+      "skill": "conjugation",
+      "type": "cloze",
+      "prompt": "Complète avec « arbeiten » : Er ___ in Berlin.",
+      "contextDe": "Er ___ in Berlin.",
+      "acceptedAnswers": ["arbeitet"],
+      "explanation": "Le radical « arbeit- » se termine par -t : on intercale un -e- → er arbeitet (verbes.csv).",
+      "errorCategory": "verbe",
+      "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
+    },
+    {
+      "id": "ex-a1-04",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-present",
+      "skill": "conjugation",
+      "type": "cloze",
+      "prompt": "Complète avec « heißen » : Wie ___ du?",
+      "contextDe": "Wie ___ du?",
+      "acceptedAnswers": ["heißt"],
+      "explanation": "Le radical finit par ß, on ajoute seulement -t : du heißt (verbes.csv).",
+      "errorCategory": "verbe",
+      "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
+    },
+    {
+      "id": "ex-a1-05",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-articles",
+      "skill": "declension",
+      "type": "mcq",
+      "prompt": "Quel est le bon article ? ___ Tisch ist groß.",
+      "contextDe": "___ Tisch ist groß.",
+      "options": ["Der", "Die", "Das", "Den"],
+      "acceptedAnswers": ["Der"],
+      "explanation": "« Tisch » est masculin (der, noms.csv) et sujet de la phrase → Nominatif : Der.",
+      "errorCategory": "genre",
+      "source": { "origin": "file", "file": "sources/donnees/noms.csv" }
+    },
+    {
+      "id": "ex-a1-06",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-articles",
+      "skill": "declension",
+      "type": "cloze",
+      "prompt": "Complète avec l'article indéfini (ein/eine/einen) : Ich trinke ___ Kaffee.",
+      "contextDe": "Ich trinke ___ Kaffee.",
+      "acceptedAnswers": ["einen"],
+      "explanation": "« Kaffee » est masculin (der) et COD de « trinken » → Accusatif masculin : einen.",
+      "errorCategory": "cas",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    },
+    {
+      "id": "ex-a1-07",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-articles",
+      "skill": "declension",
+      "type": "cloze",
+      "prompt": "Complète avec la négation (kein/keine/keinen) : Ich habe ___ Zeit.",
+      "contextDe": "Ich habe ___ Zeit.",
+      "acceptedAnswers": ["keine"],
+      "explanation": "« Zeit » est féminin (die, noms.csv) et COD → Accusatif féminin négatif : keine.",
+      "errorCategory": "cas",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    },
+    {
+      "id": "ex-a1-08",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-articles",
+      "skill": "declension",
+      "type": "mcq",
+      "prompt": "Quel est le genre du mot composé « Haustür » ?",
+      "options": ["der Haustür", "die Haustür", "das Haustür"],
+      "acceptedAnswers": ["die Haustür"],
+      "explanation": "Dans un nom composé, le dernier élément donne le genre : die Tür → die Haustür (noms.csv).",
+      "errorCategory": "genre",
+      "source": { "origin": "file", "file": "sources/donnees/noms.csv" }
+    },
+    {
+      "id": "ex-a1-09",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-v2",
+      "skill": "grammar",
+      "type": "reorder",
+      "prompt": "Remets la phrase dans l'ordre en respectant le verbe en 2e position (V2) :",
+      "tokens": ["Heute", "gehe", "ich", "ins", "Café"],
+      "acceptedAnswers": ["Heute gehe ich ins Café", "Ich gehe heute ins Café"],
+      "explanation": "Le verbe conjugué « gehe » est toujours en 2e position : « Heute gehe ich ins Café » (ou « Ich gehe heute ins Café »).",
+      "errorCategory": "ordre_mots",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    },
+    {
+      "id": "ex-a1-10",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-v2",
+      "skill": "grammar",
+      "type": "reorder",
+      "prompt": "Construis une question fermée (oui/non) correcte :",
+      "tokens": ["Trinkst", "du", "gern", "Kaffee"],
+      "acceptedAnswers": ["Trinkst du gern Kaffee"],
+      "explanation": "Dans une question fermée (sans mot interrogatif), le verbe conjugué se place en 1re position : « Trinkst du gern Kaffee? ».",
+      "errorCategory": "ordre_mots",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    },
+    {
+      "id": "ex-a1-11",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-v2",
+      "skill": "grammar",
+      "type": "error_fix",
+      "prompt": "Corrige l'erreur d'ordre des mots : « Heute ich lerne Deutsch. »",
+      "contextDe": "Heute ich lerne Deutsch.",
+      "acceptedAnswers": ["Heute lerne ich Deutsch", "Ich lerne heute Deutsch"],
+      "explanation": "En allemand, le verbe conjugué reste en 2e position : si « Heute » est en 1re position, « lerne » vient immédiatement après.",
+      "errorCategory": "ordre_mots",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    },
+    {
+      "id": "ex-a1-12",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-articles",
+      "skill": "grammar",
+      "type": "error_fix",
+      "prompt": "Corrige l'erreur de négation : « Ich habe nicht Zeit. »",
+      "contextDe": "Ich habe nicht Zeit.",
+      "acceptedAnswers": ["Ich habe keine Zeit"],
+      "explanation": "Devant un nom sans article défini, on utilise « kein/keine » (pas « nicht ») : « Ich habe keine Zeit ».",
+      "errorCategory": "cas",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    },
+    {
+      "id": "ex-a1-13",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-present",
+      "skill": "vocabulary",
+      "type": "mcq",
+      "prompt": "Que signifie « Ich bekomme einen Kaffee » ?",
+      "options": [
+        "Je deviens un café",
+        "Je prends / reçois un café",
+        "Je viens avec un café",
+        "Je prépare un café"
+      ],
+      "acceptedAnswers": ["Je prends / reçois un café"],
+      "explanation": "Piège classique ! « bekommen » signifie « recevoir / obtenir » (et s'utilise au café/boulangerie pour commander). « Devenir » se dit « werden ».",
+      "errorCategory": "vocabulaire",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    },
+    {
+      "id": "ex-a1-14",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-v2",
+      "skill": "grammar",
+      "type": "transform",
+      "prompt": "Transforme en question fermée : « Du kommst aus Frankreich. »",
+      "contextDe": "Du kommst aus Frankreich.",
+      "acceptedAnswers": ["Kommst du aus Frankreich"],
+      "explanation": "Pour former une question fermée, place le verbe en tête : « Kommst du aus Frankreich? ».",
+      "errorCategory": "ordre_mots",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    },
+    {
+      "id": "ex-a1-15",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-articles",
+      "skill": "vocabulary",
+      "type": "translate",
+      "prompt": "Traduis en allemand : « J'ai un ami à Hambourg. »",
+      "acceptedAnswers": ["Ich habe einen Freund in Hamburg", "In Hamburg habe ich einen Freund"],
+      "explanation": "« Freund » est masculin (der) et COD de « haben » → « einen Freund ». Attention à la majuscule sur Freund et Hamburg.",
+      "errorCategory": "cas",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, formes vérifiées dans noms.csv et verbes.csv" }
+    },
+    {
+      "id": "ex-a1-16",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-present",
+      "skill": "vocabulary",
+      "type": "translate",
+      "prompt": "Traduis en allemand : « Je ne comprends pas le mot. »",
+      "acceptedAnswers": ["Ich verstehe das Wort nicht"],
+      "explanation": "« Wort » est neutre (das, noms.csv). Avec un article défini (das), la négation est « nicht » en fin de phrase.",
+      "errorCategory": "vocabulaire",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, formes vérifiées dans noms.csv et verbes.csv" }
+    },
+    {
+      "id": "ex-a1-17",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-prononciation",
+      "skill": "listening",
+      "type": "minimal_pair",
+      "prompt": "Écoute bien la voyelle (o vs ö) et choisis le mot prononcé :",
+      "contextDe": "schön",
+      "options": ["schon (déjà)", "schön (beau)"],
+      "acceptedAnswers": ["schön (beau)"],
+      "explanation": "« schön » se prononce avec un ö arrondi (comme « feu » en français), tandis que « schon » a un o fermé.",
+      "errorCategory": "vocabulaire",
+      "source": { "origin": "ai_unverified", "note": "Paire minimale standard DaF A1" }
+    },
+    {
+      "id": "ex-a1-18",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-prononciation",
+      "skill": "listening",
+      "type": "dictation",
+      "prompt": "Dictée audio : écoute la phrase et écris-la exactement en allemand.",
+      "contextDe": "Guten Morgen! Ich wohne in München.",
+      "acceptedAnswers": ["Guten Morgen! Ich wohne in München", "Guten Morgen, ich wohne in München"],
+      "explanation": "Attention aux majuscules (Morgen, München) et au ü de München.",
+      "errorCategory": "vocabulaire",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, à vérifier" }
+    },
+    {
+      "id": "ex-a1-19",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-articles",
+      "skill": "declension",
+      "type": "cloze",
+      "prompt": "Complète avec « ein / eine / einen » : Das ist ___ Buch.",
+      "contextDe": "Das ist ___ Buch.",
+      "acceptedAnswers": ["ein"],
+      "explanation": "Après « sein » (ist), c'est toujours le Nominatif ! « Buch » est neutre (das) → ein.",
+      "errorCategory": "cas",
+      "source": { "origin": "file", "file": "sources/donnees/noms.csv" }
+    },
+    {
+      "id": "ex-a1-20",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-present",
+      "skill": "conjugation",
+      "type": "cloze",
+      "prompt": "Complète avec « haben » : ___ du heute Zeit?",
+      "contextDe": "___ du heute Zeit?",
+      "acceptedAnswers": ["Hast"],
+      "explanation": "Avec « du », « haben » perd le b : du hast (verbes.csv). En début de phrase, majuscule : Hast.",
+      "errorCategory": "verbe",
+      "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
+    },
+    {
+      "id": "ex-a1-21",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-articles",
+      "skill": "vocabulary",
+      "type": "mcq",
+      "prompt": "En Autriche et en Bavière, comment appelle-t-on souvent « das Brötchen » ?",
+      "options": ["die Semmel", "das Brot", "der Kaffee", "die Sprache"],
+      "acceptedAnswers": ["die Semmel"],
+      "explanation": "En Autriche et dans le sud de l'Allemagne, on dit « die Semmel » (noms.csv) ; en Suisse alémanique, « das Brötli » ou « das Weggli ».",
+      "errorCategory": "vocabulaire",
+      "source": { "origin": "file", "file": "sources/donnees/noms.csv" }
+    },
+    {
+      "id": "ex-a1-22",
+      "unitId": "a1-u1",
+      "conceptId": "gram-a1-v2",
+      "skill": "grammar",
+      "type": "transform",
+      "prompt": "Commence la phrase par « Morgen » (demain) en gardant le verbe en 2e position : « Ich arbeite morgen zu Hause. »",
+      "contextDe": "Ich arbeite morgen zu Hause.",
+      "acceptedAnswers": ["Morgen arbeite ich zu Hause"],
+      "explanation": "En mettant « Morgen » en position 1, « arbeite » reste en position 2 et le sujet « ich » passe en position 3.",
+      "errorCategory": "ordre_mots",
+      "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
+    }
+  ],
+  "readingText": {
+    "id": "read-a1-u1",
+    "unitId": "a1-u1",
+    "title": "Ein Morgen in München",
+    "level": "A1",
+    "paragraphs": [
+      "Guten Morgen! Mein Name ist Lukas. Ich wohne in München und arbeite hier. Jeden Morgen gehe ich in ein kleines Café.",
+      "Im Café trinke ich einen Kaffee und nehme ein Brötchen. Manchmal spreche ich mit meiner Freundin Clara. Clara kommt aus Frankreich, aus Lyon.",
+      "Sie lernt jeden Tag Deutsch. Heute hat sie Zeit. Wir sitzen am Tisch, trinken Kaffee und sprechen Deutsch. Manchmal versteht Clara ein Wort nicht, aber sie fragt sofort. Das ist sehr gut!"
+    ],
+    "questions": [
+      {
+        "id": "rq-1",
+        "question": "Où habite Lukas ?",
+        "options": ["À Lyon", "À Munich", "À Berlin"],
+        "correctIndex": 1,
+        "explanation": "Le texte dit : « Ich wohne in München »."
+      },
+      {
+        "id": "rq-2",
+        "question": "Que prend Lukas au café chaque matin ?",
+        "options": ["De l'eau et du pain", "Un café et un petit pain", "Deux cafés"],
+        "correctIndex": 1,
+        "explanation": "« Im Café trinke ich einen Kaffee und nehme ein Brötchen. »"
+      },
+      {
+        "id": "rq-3",
+        "question": "Que fait Clara quand elle ne comprend pas un mot ?",
+        "options": ["Elle ne dit rien", "Elle rentre à la maison", "Elle pose tout de suite une question"],
+        "correctIndex": 2,
+        "explanation": "« Manchmal versteht Clara ein Wort nicht, aber sie fragt sofort. »"
+      }
+    ],
+    "summaryPrompt": "Résume ce texte en 2 ou 3 phrases simples en allemand (qui sont Lukas et Clara, où ils sont, ce qu'ils font).",
+    "source": { "origin": "ai_unverified", "note": "Texte gradué A1 généré par IA, vocabulaire vérifié dans noms.csv et verbes.csv" }
+  },
+  "speakingPrompts": [
+    {
+      "id": "spk-a1-flash-1",
+      "unitId": "a1-u1",
+      "mode": "flash_5s",
+      "title": "Réponse éclair (5 s) — Se présenter",
+      "promptDe": "Hallo! Wie heißt du und woher kommst du?",
+      "promptFr": "Tu as 5 secondes après l'audio pour commencer à répondre à voix haute.",
+      "modelAnswerDe": "Hallo! Ich heiße ... und ich komme aus Frankreich.",
+      "tipsFr": "Pas besoin de phrase parfaite : démarre dans les 5 secondes avec « Ich heiße… ».",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, à vérifier" }
+    },
+    {
+      "id": "spk-a1-reflex-1",
+      "unitId": "a1-u1",
+      "mode": "reflex",
+      "title": "Phrase réflexe — Au café",
+      "promptDe": "Guten Tag! Ich bekomme einen Kaffee und ein Brötchen, bitte.",
+      "promptFr": "Répète cette phrase 3 fois, puis varie avec « ein Wasser », « ein Brot », « zwei Brötchen ».",
+      "modelAnswerDe": "Guten Tag! Ich bekomme ein Wasser und zwei Brötchen, bitte.",
+      "tipsFr": "Surveille l'accusatif masculin : « einen Kaffee », mais neutre : « ein Wasser / ein Brötchen ».",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, à vérifier" }
+    },
+    {
+      "id": "spk-a1-case-1",
+      "unitId": "a1-u1",
+      "mode": "case_drill",
+      "title": "Automatisme de cas à l'oral — Nominatif vs Accusatif",
+      "promptDe": "Trinkst du einen Kaffee oder ein Wasser?",
+      "promptFr": "Réponds à voix haute sans tableau en utilisant « Ich trinke einen Kaffee » ou « Ich habe keine Zeit ».",
+      "modelAnswerDe": "Ich trinke einen Kaffee, aber ich habe heute keine Zeit.",
+      "tipsFr": "Fais sonner clairement le « -en » de « einen Kaffee ».",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, à vérifier" }
+    },
+    {
+      "id": "spk-a1-321-1",
+      "unitId": "a1-u1",
+      "mode": "3_2_1",
+      "title": "Méthode 3-2-1 min — Ma présentation et ma journée",
+      "promptDe": "Stell dich vor: Name, Land, Stadt, Sprachen, Arbeit und was du heute machst.",
+      "promptFr": "Raconte le même sujet 3 fois de suite : d'abord sans pression (3 min), puis plus fluide (2 min), puis vif (1 min).",
+      "modelAnswerDe": "Hallo, mein Name ist ... Ich komme aus Frankreich und wohne in ... Ich spreche Französisch und ich lerne jeden Tag Deutsch. Heute arbeite ich und am Abend trinke ich einen Kaffee.",
+      "tipsFr": "Réutilise tes propres phrases d'un tour à l'autre pour gagner en fluidité sans traduire.",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, à vérifier" }
+    },
+    {
+      "id": "spk-a1-shadow-1",
+      "unitId": "a1-u1",
+      "mode": "shadowing",
+      "title": "Shadowing (répétition simultanée)",
+      "promptDe": "Guten Morgen! Mein Name ist Lukas. Ich wohne in München. Heute habe ich Zeit und ich trinke einen Kaffee.",
+      "promptFr": "Lance l'audio à 0.8× puis 1.0× et parle en même temps que la voix pour copier le rythme et l'intonation.",
+      "modelAnswerDe": "Guten Morgen! Mein Name ist Lukas. Ich wohne in München. Heute habe ich Zeit und ich trinke einen Kaffee.",
+      "tipsFr": "Concentre-toi sur la mélodie descendante des affirmations et les h expirés (habe, heute).",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, à vérifier" }
+    },
+    {
+      "id": "spk-a1-scenario-1",
+      "unitId": "a1-u1",
+      "mode": "scenario",
+      "title": "Scénario à jouer (partenaire / professeur)",
+      "promptDe": "Situation : Tu arrives dans un café à Vienne ou Munich. Salue, commande une boisson et un petit pain, puis fais connaissance avec la personne à la table voisine.",
+      "promptFr": "Consignes : 1) Saluer (Guten Tag / Grüß Gott), 2) Commander avec « Ich bekomme… », 3) Demander le prénom et la ville, 4) Demander de répéter (« Entschuldigung, ich verstehe das Wort nicht »).",
+      "modelAnswerDe": "Grüß Gott! Ich bekomme einen Kaffee und eine Semmel, bitte. — Entschuldigung, wie heißen Sie? Ich komme aus Frankreich und lerne Deutsch.",
+      "tipsFr": "Note la stratégie de survie : « Noch einmal, bitte! » ou « Langsamer, bitte! » pour garder le contrôle de la conversation.",
+      "source": { "origin": "ai_unverified", "note": "Généré par IA, à vérifier" }
+    }
+  ],
+  "writingTask": {
+    "id": "write-a1-u1",
+    "unitId": "a1-u1",
+    "level": "A1",
+    "title": "Premier message à un correspondant allemand",
+    "instructionsFr": "Écris un court message (3 à 5 phrases) pour te présenter à Lukas : dis ton prénom, d'où tu viens, où tu habites, quelles langues tu parles/apprends, et pose-lui une question.",
+    "minSentences": 3,
+    "checklist": [
+      "Salutation adaptée (Hallo Lukas, / Guten Tag,)",
+      "Verbe conjugué en 2e position dans chaque phrase déclarative",
+      "Majuscule sur tous les noms (Name, Land, Stadt, Deutsch…)",
+      "Au moins une question posée à Lukas",
+      "Formule de fin (Viele Grüße,)"
+    ],
+    "modelAnswerDe": "Hallo Lukas!\nMein Name ist Claire. Ich komme aus Frankreich und wohne in Lyon. Ich spreche Französisch und Englisch, und heute lerne ich Deutsch. Wo wohnst du und was machst du von Beruf?\nViele Grüße,\nClaire",
+    "criteria": [
+      "Accomplissement de la tâche (tous les points demandés sont présents)",
+      "Correction grammaticale A1 (conjugaison au présent, place du verbe V2)",
+      "Orthographe et majuscules des noms"
+    ],
+    "source": { "origin": "ai_unverified", "note": "Sujet original A1 généré par IA, à vérifier" }
+  },
+  "storyEpisode": {
+    "id": "story-ep-1",
+    "unitId": "a1-u1",
+    "episodeNumber": 1,
+    "titleDe": "Folge 1: Ankunft in Freiburg",
+    "titleFr": "Épisode 1 : Arrivée à Fribourg",
+    "location": "Freiburg im Breisgau, 08:30",
+    "paragraphs": [
+      {
+        "de": "Es ist Montagmorgen. Clara steht vor einer alten Haustür in Freiburg. Sie hat ein Buch, einen Koffer und eine Adresse.",
+        "fr": "C'est lundi matin. Clara est devant une vieille porte d'entrée à Fribourg. Elle a un livre, une valise et une adresse."
+      },
+      {
+        "speaker": "Lukas",
+        "de": "Guten Morgen! Bist du Clara? Willkommen in Freiburg!",
+        "fr": "Bonjour ! Tu es Clara ? Bienvenue à Fribourg !"
+      },
+      {
+        "speaker": "Clara",
+        "de": "Guten Morgen! Ja, ich heiße Clara. Ich komme aus Lyon. Sprichst du langsam? Ich lerne erst seit einer Woche Deutsch.",
+        "fr": "Bonjour ! Oui, je m'appelle Clara. Je viens de Lyon. Est-ce que tu parles lentement ? J'apprends l'allemand depuis seulement une semaine."
+      },
+      {
+        "speaker": "Lukas",
+        "de": "Kein Problem! Komm rein. Trinkst du einen Kaffee oder ein Wasser?",
+        "fr": "Pas de problème ! Entre. Tu bois un café ou de l'eau ?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "choice-kaffee",
+        "labelDe": "Ich trinke gern einen Kaffee, danke!",
+        "labelFr": "Je bois volontiers un café, merci !",
+        "outcomeDe": "Lukas lächelt: «Perfekt! Und hier sind zwei frische Brötchen. Am Tisch haben wir Zeit für ein Gespräch.»",
+        "outcomeFr": "Lukas sourit : « Parfait ! Et voici deux petits pains frais. À table nous avons le temps de discuter. »"
+      },
+      {
+        "id": "choice-wasser",
+        "labelDe": "Ich nehme ein Wasser, bitte. Und danach gehen wir in die Stadt?",
+        "labelFr": "Je prends de l'eau, s'il te plaît. Et ensuite on va en ville ?",
+        "outcomeDe": "Lukas nickt: «Gute Idee! Heute habe ich Zeit. Ich zeige dir meine Stadt.»",
+        "outcomeFr": "Lukas hoche la tête : « Bonne idée ! Aujourd'hui j'ai le temps. Je te montre ma ville. »"
+      }
+    ],
+    "source": { "origin": "ai_unverified", "note": "Histoire originale générée par IA, vocabulaire vérifié dans noms.csv et verbes.csv" }
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="42" fill="#0f172a"/>
+  <rect x="30" y="38" width="132" height="16" rx="8" fill="#1e293b"/>
+  <rect x="30" y="38" width="44" height="16" rx="8" fill="#334155"/>
+  <rect x="74" y="38" width="44" height="16" fill="#dc2626"/>
+  <rect x="118" y="38" width="44" height="16" rx="8" fill="#f59e0b"/>
+  <text x="96" y="132" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="72" fill="#f8fafc">DE</text>
+</svg>

@@ -1,0 +1,21 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Sources privées et extractions brutes (ne jamais publier)
+sources/
+extracted/
+*.pdf
+*.mp3
+*.wav
+*.ogg
+*.m4a
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.log
