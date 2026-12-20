@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   Play,
   CheckCircle2,
-  Lock,
   Clock,
   HeartHandshake,
   ArrowLeft,
@@ -14,11 +13,13 @@ import {
 } from 'lucide-react';
 import {
   ALL_LESSONS,
-  COURSE_WEEKS,
+  LEVEL_CATALOG,
   findLessonById,
   getLessonLexemes,
+  getLessonsForLevel,
   type LessonData,
 } from '../content/lessons';
+import type { Level } from '../domain/schemas';
 import { detectAbsenceDays } from '../domain/mastery';
 import {
   db,
@@ -36,6 +37,8 @@ interface LearnHomeProps {
   onGoToReview: () => void;
 }
 
+const ALL_LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
 export const LearnHome: React.FC<LearnHomeProps> = ({
   profile,
   autoLaunchLessonId,
@@ -44,9 +47,7 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
   onGoToReview,
 }) => {
   const completedIds = profile.completedLessonIds ?? [];
-  const nextLesson =
-    ALL_LESSONS.find((l) => !completedIds.includes(l.id)) ?? ALL_LESSONS[0];
-
+  const [selectedLevel, setSelectedLevel] = useState<Level>(profile.estimatedLevel || 'A1');
   const [previewLesson, setPreviewLesson] = useState<LessonData | null>(null);
   const [activeLesson, setActiveLesson] = useState<LessonData | null>(null);
   const [inProgressMap, setInProgressMap] = useState<Record<string, LessonProgressRecord>>({});
@@ -61,7 +62,6 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
     void loadProgress();
   }, [activeLesson]);
 
-  // Démarrage direct de la Leçon 1 juste après l'onboarding
   useEffect(() => {
     if (autoLaunchLessonId) {
       const target = findLessonById(autoLaunchLessonId);
@@ -71,6 +71,12 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
       onAutoLaunchConsumed?.();
     }
   }, [autoLaunchLessonId, onAutoLaunchConsumed]);
+
+  const currentLevelSection =
+    LEVEL_CATALOG.find((s) => s.level === selectedLevel) ?? LEVEL_CATALOG[0];
+  const levelLessons = getLessonsForLevel(selectedLevel);
+  const nextLevelLesson =
+    levelLessons.find((l) => !completedIds.includes(l.id)) ?? levelLessons[0];
 
   const absenceDays = detectAbsenceDays(profile.lastActiveDate);
   const effectiveDuration = lightMode ? 10 : profile.dailyMinutes;
@@ -95,7 +101,6 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
     }
   };
 
-  // Lecteur de leçon 7 étapes
   if (activeLesson) {
     return (
       <LessonPlayer
@@ -113,7 +118,6 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
     );
   }
 
-  // Carte d'annonce avant de démarrer (ou reprendre) une leçon
   if (previewLesson) {
     const isDone = completedIds.includes(previewLesson.id);
     const saved = inProgressMap[previewLesson.id];
@@ -166,7 +170,7 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
                 <BookOpen className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold">
-                    {previewLesson.isWeekReview ? 'Mots révisés :' : 'Mots nouveaux :'}
+                    {previewLesson.isWeekReview ? 'Mots & phrases révisés :' : 'Mots & phrases en contexte :'}
                   </span>{' '}
                   {lexemes.length} (<em className="text-slate-600 dark:text-slate-300">{previewWords}…</em>)
                 </div>
@@ -209,16 +213,41 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
     );
   }
 
-  // Détecter s'il y a une leçon interrompue à reprendre en priorité
-  const resumedLesson = Object.values(inProgressMap)
-    .sort((a, b) => b.updatedAt - a.updatedAt)
-    .map((p) => findLessonById(p.lessonId))
-    .find(Boolean);
-  const heroLesson = resumedLesson ?? nextLesson;
-  const heroProgress = inProgressMap[heroLesson.id];
+  // Leçon en cours dans le niveau sélectionné (ou globalement)
+  const resumedInLevel = levelLessons
+    .filter((l) => Boolean(inProgressMap[l.id]))
+    .sort((a, b) => (inProgressMap[b.id]?.updatedAt ?? 0) - (inProgressMap[a.id]?.updatedAt ?? 0))[0];
+  const heroLesson = resumedInLevel ?? nextLevelLesson;
+  const heroProgress = heroLesson ? inProgressMap[heroLesson.id] : undefined;
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
+    <div className="space-y-5 max-w-3xl mx-auto">
+      {/* Sélecteur direct de niveau A1 → C2 */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        {ALL_LEVELS.map((lvl) => {
+          const lvlLessons = getLessonsForLevel(lvl);
+          const doneInLvl = lvlLessons.filter((l) => completedIds.includes(l.id)).length;
+          const active = selectedLevel === lvl;
+          return (
+            <button
+              key={lvl}
+              type="button"
+              onClick={() => setSelectedLevel(lvl)}
+              className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold border min-h-[40px] cursor-pointer transition ${
+                active
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
+              }`}
+            >
+              {lvl}{' '}
+              <span className={`font-semibold ${active ? 'text-indigo-200' : 'text-slate-400'}`}>
+                ({doneInLvl}/{lvlLessons.length})
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       {absenceDays >= 3 && !lightMode && (
         <div className="rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-start gap-3">
@@ -244,71 +273,73 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
       )}
 
       {/* Carte principale : un seul bouton « Continuer » */}
-      <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-7 shadow-lg space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Débutant A1 · {completedIds.length}/{ALL_LESSONS.length} leçons
-          </span>
-          <div className="flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5 text-slate-300 mr-0.5" />
-            {([10, 20, 45, 60] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setLightMode(false);
-                  void onUpdateProfile({ dailyMinutes: m });
-                }}
-                className={`rounded-lg px-2 py-1 text-xs font-bold min-h-[32px] cursor-pointer transition ${
-                  effectiveDuration === m
-                    ? 'bg-white text-slate-900'
-                    : 'bg-white/10 text-slate-200 hover:bg-white/20'
-                }`}
-              >
-                {m} min
-              </button>
-            ))}
+      {heroLesson && (
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-7 shadow-lg space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" /> {selectedLevel} · {completedIds.length}/{ALL_LESSONS.length} leçons au total
+            </span>
+            <div className="flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5 text-slate-300 mr-0.5" />
+              {([10, 20, 45, 60] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    setLightMode(false);
+                    void onUpdateProfile({ dailyMinutes: m });
+                  }}
+                  className={`rounded-lg px-2 py-1 text-xs font-bold min-h-[32px] cursor-pointer transition ${
+                    effectiveDuration === m
+                      ? 'bg-white text-slate-900'
+                      : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                  }`}
+                >
+                  {m} min
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-xs uppercase tracking-wide text-indigo-300 font-semibold">
+              {heroProgress
+                ? `En cours · Reprendre à l’étape ${heroProgress.stepIndex + 1}/7`
+                : `${currentLevelSection.title} · Leçon ${heroLesson.globalNumber}`}
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              {heroLesson.title}
+            </h1>
+            <p className="text-sm text-slate-200">
+              À la fin, tu sauras {heroLesson.canDo}.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                heroProgress ? setActiveLesson(heroLesson) : setPreviewLesson(heroLesson)
+              }
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white px-6 py-3.5 text-base font-bold min-h-[48px] shadow-md cursor-pointer transition"
+            >
+              <Play className="w-5 h-5 fill-current" />
+              {heroProgress
+                ? 'Reprendre la leçon'
+                : completedIds.length === 0
+                ? 'Commencer'
+                : 'Continuer'}
+            </button>
+            <span className="text-xs text-slate-300">
+              Objectif du jour ({effectiveDuration} min) : {suggestedLessonsToday} leçon(s) + ~{suggestedReviewsToday} cartes
+            </span>
           </div>
         </div>
+      )}
 
-        <div className="space-y-1.5">
-          <p className="text-xs uppercase tracking-wide text-indigo-300 font-semibold">
-            {heroProgress
-              ? `En cours · Reprendre à l’étape ${heroProgress.stepIndex + 1}/7`
-              : `Prochaine étape · Semaine ${heroLesson.week} · Leçon ${heroLesson.globalNumber}`}
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            {heroLesson.title}
-          </h1>
-          <p className="text-sm text-slate-200">
-            À la fin, tu sauras {heroLesson.canDo}.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() =>
-              heroProgress ? setActiveLesson(heroLesson) : setPreviewLesson(heroLesson)
-            }
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white px-6 py-3.5 text-base font-bold min-h-[48px] shadow-md cursor-pointer transition"
-          >
-            <Play className="w-5 h-5 fill-current" />
-            {heroProgress
-              ? 'Reprendre la leçon'
-              : completedIds.length === 0
-              ? 'Commencer'
-              : 'Continuer'}
-          </button>
-          <span className="text-xs text-slate-300">
-            Objectif du jour ({effectiveDuration} min) : {suggestedLessonsToday} leçon(s) + ~{suggestedReviewsToday} cartes
-          </span>
-        </div>
-      </div>
-
-      {/* Chemin vertical des 4 premières semaines */}
+      {/* Chemin vertical du niveau sélectionné */}
       <div className="space-y-6">
-        {COURSE_WEEKS.map((week) => (
+        {currentLevelSection.weeks.map((week) => (
           <section key={week.week} className="space-y-3">
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">{week.title}</h2>
@@ -319,7 +350,7 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
               {week.lessons.map((lesson) => {
                 const done = completedIds.includes(lesson.id);
                 const saved = inProgressMap[lesson.id];
-                const isCurrent = lesson.id === heroLesson.id;
+                const isCurrent = heroLesson && lesson.id === heroLesson.id;
                 return (
                   <button
                     key={lesson.id}
@@ -380,17 +411,6 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
             </div>
           </section>
         ))}
-
-        {/* Semaines suivantes */}
-        <section className="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between gap-3 text-xs text-slate-500">
-          <div className="flex items-center gap-2.5">
-            <Lock className="w-4 h-4 shrink-0" />
-            <span>Semaines 5 à 12 (A1) puis A2 → C2</span>
-          </div>
-          <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-semibold shrink-0">
-            En préparation
-          </span>
-        </section>
       </div>
     </div>
   );

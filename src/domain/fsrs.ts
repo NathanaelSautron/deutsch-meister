@@ -231,3 +231,31 @@ export function interleaveByLexeme(cards: FsrsCard[], minGap = 5): FsrsCard[] {
 
   return result;
 }
+
+export function formatIntervalFr(msFromNow: number): string {
+  const minutes = Math.max(1, Math.round(msFromNow / (60 * 1000)));
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} h`;
+  const days = Math.max(1, Math.round(msFromNow / DAY_MS));
+  if (days < 30) return `${days} j`;
+  const months = Math.round(days / 30);
+  return `${months} mois`;
+}
+
+/**
+ * Calcule l'intervalle réel de prochaine révision pour chaque note FSRS (1..4)
+ * afin d'afficher concrètement le fonctionnement de la répétition espacée.
+ */
+export function previewNextIntervals(
+  card: FsrsCard,
+  now = Date.now()
+): Record<FsrsRating, string> {
+  return {
+    1: formatIntervalFr(reviewFsrsCard(card, 1, now).due - now),
+    2: formatIntervalFr(reviewFsrsCard(card, 2, now).due - now),
+    3: formatIntervalFr(reviewFsrsCard(card, 3, now).due - now),
+    4: formatIntervalFr(reviewFsrsCard(card, 4, now).due - now),
+  };
+}
+

@@ -1,0 +1,5788 @@
+[
+  {
+    "id": "lex-a2-urlaub",
+    "lemma": "Urlaub",
+    "level": "A2",
+    "unit": "a2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "vacances",
+      "congés"
+    ],
+    "exampleDe": "Im Sommer haben wir Urlaub am Meer gemacht.",
+    "exampleFr": "En été, nous avons pris des vacances à la mer.",
+    "clozeTarget": "Urlaub",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Urlaube",
+      "genitiveSg": "Urlaubes",
+      "accusativeSg": "Urlaub",
+      "dativeSg": "Urlaub",
+      "dativePl": "Urlauben"
+    }
+  },
+  {
+    "id": "lex-a2-reise",
+    "lemma": "Reise",
+    "level": "A2",
+    "unit": "a2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "voyage"
+    ],
+    "exampleDe": "Die Reise nach Wien war wunderbar.",
+    "exampleFr": "Le voyage à Vienne était merveilleux.",
+    "clozeTarget": "Reise",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Reisen",
+      "genitiveSg": "Reise",
+      "accusativeSg": "Reise",
+      "dativeSg": "Reise",
+      "dativePl": "Reisen"
+    }
+  },
+  {
+    "id": "lex-a2-flugzeug",
+    "lemma": "Flugzeug",
+    "level": "A2",
+    "unit": "a2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "avion"
+    ],
+    "exampleDe": "Wir sind mit dem Flugzeug nach Berlin geflogen.",
+    "exampleFr": "Nous sommes allés à Berlin en avion.",
+    "clozeTarget": "Flugzeug",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Flugzeuge",
+      "genitiveSg": "Flugzeuges",
+      "accusativeSg": "Flugzeug",
+      "dativeSg": "Flugzeug",
+      "dativePl": "Flugzeugen"
+    }
+  },
+  {
+    "id": "lex-a2-koffer",
+    "lemma": "Koffer",
+    "level": "A2",
+    "unit": "a2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "valise"
+    ],
+    "exampleDe": "Ich habe meinen Koffer schon gepackt.",
+    "exampleFr": "J’ai déjà fait ma valise.",
+    "clozeTarget": "Koffer",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Koffer",
+      "genitiveSg": "Koffers",
+      "accusativeSg": "Koffer",
+      "dativeSg": "Koffer",
+      "dativePl": "Koffern"
+    }
+  },
+  {
+    "id": "lex-a2-fliegen",
+    "lemma": "fliegen",
+    "level": "A2",
+    "unit": "a2-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "voler",
+      "aller en avion"
+    ],
+    "exampleDe": "Letztes Jahr sind wir nach München geflogen.",
+    "exampleFr": "L’an dernier, nous avons pris l’avion pour Munich.",
+    "clozeTarget": "geflogen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "fliege",
+      "praesensDu": "fliegst",
+      "praesensEr": "fliegt",
+      "praeteritumIch": "flog",
+      "partizipII": "geflogen",
+      "konjunktivII": "flöge",
+      "auxiliary": "sein",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-a2-bleiben",
+    "lemma": "bleiben",
+    "level": "A2",
+    "unit": "a2-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "rester"
+    ],
+    "exampleDe": "Wir sind fünf Tage in Hamburg geblieben.",
+    "exampleFr": "Nous sommes restés cinq jours à Hambourg.",
+    "clozeTarget": "geblieben",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "bleibe",
+      "praesensDu": "bleibst",
+      "praesensEr": "bleibt",
+      "praeteritumIch": "blieb",
+      "partizipII": "geblieben",
+      "konjunktivII": "bliebe",
+      "auxiliary": "sein",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-a2-erzaehlen",
+    "lemma": "erzählen",
+    "level": "A2",
+    "unit": "a2-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "raconter"
+    ],
+    "exampleDe": "Sie hat uns von ihrer Reise erzählt.",
+    "exampleFr": "Elle nous a raconté son voyage.",
+    "clozeTarget": "erzählt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "erzähle",
+      "praesensDu": "erzählst",
+      "praesensEr": "erzählt",
+      "praeteritumIch": "erzählte",
+      "partizipII": "erzählt",
+      "konjunktivII": "erzählte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-besuchen",
+    "lemma": "besuchen",
+    "level": "A2",
+    "unit": "a2-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "rendre visite à",
+      "visiter"
+    ],
+    "exampleDe": "Gestern habe ich meine Großeltern besucht.",
+    "exampleFr": "Hier, j’ai rendu visite à mes grands-parents.",
+    "clozeTarget": "besucht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "besuche",
+      "praesensDu": "besuchst",
+      "praesensEr": "besucht",
+      "praeteritumIch": "besuchte",
+      "partizipII": "besucht",
+      "konjunktivII": "besuchte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-nachbar",
+    "lemma": "Nachbar",
+    "level": "A2",
+    "unit": "a2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "voisin"
+    ],
+    "exampleDe": "Ich helfe meinem Nachbarn beim Umzug.",
+    "exampleFr": "J’aide mon voisin pour le déménagement.",
+    "clozeTarget": "Nachbarn",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Nachbarn",
+      "genitiveSg": "Nachbarn",
+      "accusativeSg": "Nachbarn",
+      "dativeSg": "Nachbarn",
+      "dativePl": "Nachbarn",
+      "nDeclension": true
+    }
+  },
+  {
+    "id": "lex-a2-geschenk",
+    "lemma": "Geschenk",
+    "level": "A2",
+    "unit": "a2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "cadeau"
+    ],
+    "exampleDe": "Ich schenke meiner Freundin ein schönes Geschenk.",
+    "exampleFr": "J’offre un beau cadeau à mon amie.",
+    "clozeTarget": "Geschenk",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Geschenke",
+      "genitiveSg": "Geschenkes",
+      "accusativeSg": "Geschenk",
+      "dativeSg": "Geschenk",
+      "dativePl": "Geschenken"
+    }
+  },
+  {
+    "id": "lex-a2-geburtstag",
+    "lemma": "Geburtstag",
+    "level": "A2",
+    "unit": "a2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "anniversaire"
+    ],
+    "exampleDe": "Zum Geburtstag gratuliere ich dir herzlich!",
+    "exampleFr": "Je te souhaite un joyeux anniversaire !",
+    "clozeTarget": "Geburtstag",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Geburtstage",
+      "genitiveSg": "Geburtstags",
+      "accusativeSg": "Geburtstag",
+      "dativeSg": "Geburtstag",
+      "dativePl": "Geburtstagen"
+    }
+  },
+  {
+    "id": "lex-a2-kleidung",
+    "lemma": "Kleidung",
+    "level": "A2",
+    "unit": "a2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "vêtements",
+      "habillement"
+    ],
+    "exampleDe": "Diese Kleidung passt dir wirklich gut.",
+    "exampleFr": "Ces vêtements te vont vraiment bien.",
+    "clozeTarget": "Kleidung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Kleidungen",
+      "genitiveSg": "Kleidung",
+      "accusativeSg": "Kleidung",
+      "dativeSg": "Kleidung",
+      "dativePl": "Kleidungen"
+    }
+  },
+  {
+    "id": "lex-a2-danken",
+    "lemma": "danken",
+    "level": "A2",
+    "unit": "a2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "remercier"
+    ],
+    "exampleDe": "Ich danke dir für deine schnelle Hilfe.",
+    "exampleFr": "Je te remercie pour ton aide rapide.",
+    "clozeTarget": "danke",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "danke",
+      "praesensDu": "dankst",
+      "praesensEr": "dankt",
+      "praeteritumIch": "dankte",
+      "partizipII": "gedankt",
+      "konjunktivII": "dankte",
+      "auxiliary": "haben",
+      "governedCase": "Dativ",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-gefallen",
+    "lemma": "gefallen",
+    "level": "A2",
+    "unit": "a2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "plaire"
+    ],
+    "exampleDe": "Die neue Wohnung gefällt mir sehr gut.",
+    "exampleFr": "Le nouvel appartement me plaît beaucoup.",
+    "clozeTarget": "gefällt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "gefalle",
+      "praesensDu": "gefällst",
+      "praesensEr": "gefällt",
+      "praeteritumIch": "gefiel",
+      "partizipII": "gefallen",
+      "konjunktivII": "gefiele",
+      "auxiliary": "haben",
+      "governedCase": "Dativ",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-a2-gehoeren",
+    "lemma": "gehören",
+    "level": "A2",
+    "unit": "a2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "appartenir à"
+    ],
+    "exampleDe": "Gehört dieser Schlüssel dir?",
+    "exampleFr": "Cette clé t’appartient-elle ?",
+    "clozeTarget": "Gehört",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "gehöre",
+      "praesensDu": "gehörst",
+      "praesensEr": "gehört",
+      "praeteritumIch": "gehörte",
+      "partizipII": "gehört",
+      "konjunktivII": "gehörte",
+      "auxiliary": "haben",
+      "governedCase": "Dativ",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-schmecken",
+    "lemma": "schmecken",
+    "level": "A2",
+    "unit": "a2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "avoir bon goût",
+      "plaire (nourriture)"
+    ],
+    "exampleDe": "Die Suppe schmeckt den Kindern ausgezeichnet.",
+    "exampleFr": "Les enfants trouvent la soupe excellente.",
+    "clozeTarget": "schmeckt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "schmecke",
+      "praesensDu": "schmeckst",
+      "praesensEr": "schmeckt",
+      "praeteritumIch": "schmeckte",
+      "partizipII": "geschmeckt",
+      "konjunktivII": "schmeckte",
+      "auxiliary": "haben",
+      "governedCase": "Dativ",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-wohnung",
+    "lemma": "Wohnung",
+    "level": "A2",
+    "unit": "a2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "appartement"
+    ],
+    "exampleDe": "In der Wohnung gibt es ein helles Wohnzimmer.",
+    "exampleFr": "Dans l’appartement, il y a un salon lumineux.",
+    "clozeTarget": "Wohnung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Wohnungen",
+      "genitiveSg": "Wohnung",
+      "accusativeSg": "Wohnung",
+      "dativeSg": "Wohnung",
+      "dativePl": "Wohnungen"
+    }
+  },
+  {
+    "id": "lex-a2-kueche",
+    "lemma": "Küche",
+    "level": "A2",
+    "unit": "a2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "cuisine"
+    ],
+    "exampleDe": "Ich gehe jetzt in die Küche und koche Tee.",
+    "exampleFr": "Je vais maintenant dans la cuisine préparer du thé.",
+    "clozeTarget": "Küche",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Küchen",
+      "genitiveSg": "Küche",
+      "accusativeSg": "Küche",
+      "dativeSg": "Küche",
+      "dativePl": "Küchen"
+    }
+  },
+  {
+    "id": "lex-a2-schrank",
+    "lemma": "Schrank",
+    "level": "A2",
+    "unit": "a2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "armoire",
+      "placard"
+    ],
+    "exampleDe": "Die Teller stehen im Schrank.",
+    "exampleFr": "Les assiettes sont dans le placard.",
+    "clozeTarget": "Schrank",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Schränke",
+      "genitiveSg": "Schranks",
+      "accusativeSg": "Schrank",
+      "dativeSg": "Schrank",
+      "dativePl": "Schränken"
+    }
+  },
+  {
+    "id": "lex-a2-fenster",
+    "lemma": "Fenster",
+    "level": "A2",
+    "unit": "a2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "fenêtre"
+    ],
+    "exampleDe": "Der Schreibtisch steht neben dem Fenster.",
+    "exampleFr": "Le bureau se trouve à côté de la fenêtre.",
+    "clozeTarget": "Fenster",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Fenster",
+      "genitiveSg": "Fensters",
+      "accusativeSg": "Fenster",
+      "dativeSg": "Fenster",
+      "dativePl": "Fenstern"
+    }
+  },
+  {
+    "id": "lex-a2-stellen",
+    "lemma": "stellen",
+    "level": "A2",
+    "unit": "a2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "poser debout",
+      "mettre"
+    ],
+    "exampleDe": "Ich stelle die Flasche auf den Tisch.",
+    "exampleFr": "Je pose la bouteille sur la table.",
+    "clozeTarget": "stelle",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "stelle",
+      "praesensDu": "stellst",
+      "praesensEr": "stellt",
+      "praeteritumIch": "stellte",
+      "partizipII": "gestellt",
+      "konjunktivII": "stellte",
+      "auxiliary": "haben",
+      "governedCase": "Akkusativ (wohin?)",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-stehen",
+    "lemma": "stehen",
+    "level": "A2",
+    "unit": "a2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "être debout",
+      "se trouver"
+    ],
+    "exampleDe": "Die Flasche steht auf dem Tisch.",
+    "exampleFr": "La bouteille est posée sur la table.",
+    "clozeTarget": "steht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "stehe",
+      "praesensDu": "stehst",
+      "praesensEr": "steht",
+      "praeteritumIch": "stand",
+      "partizipII": "gestanden",
+      "konjunktivII": "stünde",
+      "auxiliary": "haben",
+      "governedCase": "Dativ (wo?)",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-a2-legen",
+    "lemma": "legen",
+    "level": "A2",
+    "unit": "a2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "poser à plat",
+      "allonger"
+    ],
+    "exampleDe": "Er legt das Buch aufs Bett.",
+    "exampleFr": "Il pose le livre sur le lit.",
+    "clozeTarget": "legt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "lege",
+      "praesensDu": "legst",
+      "praesensEr": "legt",
+      "praeteritumIch": "legte",
+      "partizipII": "gelegt",
+      "konjunktivII": "legte",
+      "auxiliary": "haben",
+      "governedCase": "Akkusativ (wohin?)",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-liegen",
+    "lemma": "liegen",
+    "level": "A2",
+    "unit": "a2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "être couché",
+      "se trouver à plat"
+    ],
+    "exampleDe": "Das Buch liegt auf dem Bett.",
+    "exampleFr": "Le livre est posé sur le lit.",
+    "clozeTarget": "liegt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "liege",
+      "praesensDu": "liegst",
+      "praesensEr": "liegt",
+      "praeteritumIch": "lag",
+      "partizipII": "gelegen",
+      "konjunktivII": "läge",
+      "auxiliary": "haben",
+      "governedCase": "Dativ (wo?)",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-a2-weil",
+    "lemma": "weil",
+    "level": "A2",
+    "unit": "a2-l4",
+    "pos": "adv",
+    "translationsFr": [
+      "parce que"
+    ],
+    "exampleDe": "Ich bleibe heute zu Hause, weil ich krank bin.",
+    "exampleFr": "Je reste à la maison aujourd’hui parce que je suis malade.",
+    "clozeTarget": "weil",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-a2-dass",
+    "lemma": "dass",
+    "level": "A2",
+    "unit": "a2-l4",
+    "pos": "adv",
+    "translationsFr": [
+      "que (conjonction)"
+    ],
+    "exampleDe": "Ich finde es toll, dass du jeden Tag übst.",
+    "exampleFr": "Je trouve super que tu t’entraînes chaque jour.",
+    "clozeTarget": "dass",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-a2-wenn",
+    "lemma": "wenn",
+    "level": "A2",
+    "unit": "a2-l4",
+    "pos": "adv",
+    "translationsFr": [
+      "quand",
+      "si"
+    ],
+    "exampleDe": "Wenn ich Zeit habe, gehe ich im Park laufen.",
+    "exampleFr": "Quand j’ai le temps, je vais courir au parc.",
+    "clozeTarget": "Wenn",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-a2-grund",
+    "lemma": "Grund",
+    "level": "A2",
+    "unit": "a2-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "raison",
+      "motif"
+    ],
+    "exampleDe": "Es gibt einen guten Grund für diese Entscheidung.",
+    "exampleFr": "Il y a une bonne raison à cette décision.",
+    "clozeTarget": "Grund",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Gründe",
+      "genitiveSg": "Grunds",
+      "accusativeSg": "Grund",
+      "dativeSg": "Grund",
+      "dativePl": "Gründen"
+    }
+  },
+  {
+    "id": "lex-a2-meinung",
+    "lemma": "Meinung",
+    "level": "A2",
+    "unit": "a2-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "avis",
+      "opinion"
+    ],
+    "exampleDe": "Meiner Meinung nach ist Übung der Schlüssel.",
+    "exampleFr": "À mon avis, la pratique est la clé.",
+    "clozeTarget": "Meinung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Meinungen",
+      "genitiveSg": "Meinung",
+      "accusativeSg": "Meinung",
+      "dativeSg": "Meinung",
+      "dativePl": "Meinungen"
+    }
+  },
+  {
+    "id": "lex-a2-gesundheit",
+    "lemma": "Gesundheit",
+    "level": "A2",
+    "unit": "a2-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "santé"
+    ],
+    "exampleDe": "Gesundheit ist wichtiger als Geld.",
+    "exampleFr": "La santé est plus importante que l’argent.",
+    "clozeTarget": "Gesundheit",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "?",
+      "genitiveSg": "Gesundheit",
+      "accusativeSg": "Gesundheit",
+      "dativeSg": "Gesundheit",
+      "dativePl": "?"
+    }
+  },
+  {
+    "id": "lex-a2-glauben",
+    "lemma": "glauben",
+    "level": "A2",
+    "unit": "a2-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "croire",
+      "penser"
+    ],
+    "exampleDe": "Ich glaube, dass dieser Film dir gefällt.",
+    "exampleFr": "Je crois que ce film te plaît.",
+    "clozeTarget": "glaube",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "glaube",
+      "praesensDu": "glaubst",
+      "praesensEr": "glaubt",
+      "praeteritumIch": "glaubte",
+      "partizipII": "geglaubt",
+      "konjunktivII": "glaubte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-hoffen",
+    "lemma": "hoffen",
+    "level": "A2",
+    "unit": "a2-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "espérer"
+    ],
+    "exampleDe": "Wir hoffen, dass das Wetter morgen besser wird.",
+    "exampleFr": "Nous espérons que le temps sera meilleur demain.",
+    "clozeTarget": "hoffen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "hoffe",
+      "praesensDu": "hoffst",
+      "praesensEr": "hofft",
+      "praeteritumIch": "hoffte",
+      "partizipII": "gehofft",
+      "konjunktivII": "hoffte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-wetter",
+    "lemma": "Wetter",
+    "level": "A2",
+    "unit": "a2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "météo",
+      "temps qu’il fait"
+    ],
+    "exampleDe": "Das Wetter ist heute viel wärmer als gestern.",
+    "exampleFr": "Le temps est beaucoup plus chaud aujourd’hui qu’hier.",
+    "clozeTarget": "Wetter",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Wetter",
+      "genitiveSg": "Wetters",
+      "accusativeSg": "Wetter",
+      "dativeSg": "Wetter",
+      "dativePl": "Wettern"
+    }
+  },
+  {
+    "id": "lex-a2-verkehr",
+    "lemma": "Verkehr",
+    "level": "A2",
+    "unit": "a2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "circulation",
+      "trafic"
+    ],
+    "exampleDe": "Mit dem Zug bin ich schneller als im Verkehr.",
+    "exampleFr": "En train je suis plus rapide que dans la circulation.",
+    "clozeTarget": "Verkehr",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Verkehre",
+      "genitiveSg": "Verkehres",
+      "accusativeSg": "Verkehr",
+      "dativeSg": "Verkehr",
+      "dativePl": "Verkehren"
+    }
+  },
+  {
+    "id": "lex-a2-unterschied",
+    "lemma": "Unterschied",
+    "level": "A2",
+    "unit": "a2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "différence"
+    ],
+    "exampleDe": "Der Unterschied zwischen beiden Städten ist groß.",
+    "exampleFr": "La différence entre les deux villes est grande.",
+    "clozeTarget": "Unterschied",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Unterschiede",
+      "genitiveSg": "Unterschiedes",
+      "accusativeSg": "Unterschied",
+      "dativeSg": "Unterschied",
+      "dativePl": "Unterschieden"
+    }
+  },
+  {
+    "id": "lex-a2-erfahrung",
+    "lemma": "Erfahrung",
+    "level": "A2",
+    "unit": "a2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "expérience"
+    ],
+    "exampleDe": "Diese Erfahrung war für mich besonders wertvoll.",
+    "exampleFr": "Cette expérience a été particulièrement précieuse pour moi.",
+    "clozeTarget": "Erfahrung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Erfahrungen",
+      "genitiveSg": "Erfahrung",
+      "accusativeSg": "Erfahrung",
+      "dativeSg": "Erfahrung",
+      "dativePl": "Erfahrungen"
+    }
+  },
+  {
+    "id": "lex-a2-besser",
+    "lemma": "besser",
+    "level": "A2",
+    "unit": "a2-l5",
+    "pos": "adj",
+    "translationsFr": [
+      "meilleur",
+      "mieux"
+    ],
+    "exampleDe": "Heute spreche ich schon besser als letzten Monat.",
+    "exampleFr": "Aujourd’hui je parle déjà mieux que le mois dernier.",
+    "clozeTarget": "besser",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-a2-lieber",
+    "lemma": "lieber",
+    "level": "A2",
+    "unit": "a2-l5",
+    "pos": "adv",
+    "translationsFr": [
+      "plutôt",
+      "préférer"
+    ],
+    "exampleDe": "Ich trinke lieber grünen Tee als Kaffee.",
+    "exampleFr": "Je préfère boire du thé vert plutôt que du café.",
+    "clozeTarget": "lieber",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-a2-vergleichen",
+    "lemma": "vergleichen",
+    "level": "A2",
+    "unit": "a2-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "comparer"
+    ],
+    "exampleDe": "Man sollte die Preise vor dem Kauf vergleichen.",
+    "exampleFr": "On devrait comparer les prix avant d’acheter.",
+    "clozeTarget": "vergleichen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "vergleiche",
+      "praesensDu": "vergleichst",
+      "praesensEr": "vergleicht",
+      "praeteritumIch": "verglich",
+      "partizipII": "verglichen",
+      "konjunktivII": "vergliche",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-a2-bevorzugen",
+    "lemma": "bevorzugen",
+    "level": "A2",
+    "unit": "a2-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "préférer",
+      "privilégier"
+    ],
+    "exampleDe": "Viele Pendler bevorzugen den Zug gegenüber dem Auto.",
+    "exampleFr": "Beaucoup de navetteurs préfèrent le train à la voiture.",
+    "clozeTarget": "bevorzugen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "bevorzuge",
+      "praesensDu": "bevorzugst",
+      "praesensEr": "bevorzugt",
+      "praeteritumIch": "bevorzugte",
+      "partizipII": "bevorzugt",
+      "konjunktivII": "bevorzugte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-terminkalender",
+    "lemma": "Kalender",
+    "level": "A2",
+    "unit": "a2-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "calendrier",
+      "agenda"
+    ],
+    "exampleDe": "Ich trage unseren Termin sofort in den Kalender ein.",
+    "exampleFr": "Je note tout de suite notre rendez-vous dans l’agenda.",
+    "clozeTarget": "Kalender",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Kalender",
+      "genitiveSg": "Kalenders",
+      "accusativeSg": "Kalender",
+      "dativeSg": "Kalender",
+      "dativePl": "Kalendern"
+    }
+  },
+  {
+    "id": "lex-a2-nachricht",
+    "lemma": "Nachricht",
+    "level": "A2",
+    "unit": "a2-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "message",
+      "nouvelle"
+    ],
+    "exampleDe": "Ich habe deine Nachricht erst heute Morgen gelesen.",
+    "exampleFr": "Je n’ai lu ton message que ce matin.",
+    "clozeTarget": "Nachricht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Nachrichten",
+      "genitiveSg": "Nachricht",
+      "accusativeSg": "Nachricht",
+      "dativeSg": "Nachricht",
+      "dativePl": "Nachrichten"
+    }
+  },
+  {
+    "id": "lex-a2-einladung",
+    "lemma": "Einladung",
+    "level": "A2",
+    "unit": "a2-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "invitation"
+    ],
+    "exampleDe": "Vielen Dank für die freundliche Einladung!",
+    "exampleFr": "Merci beaucoup pour l’aimable invitation !",
+    "clozeTarget": "Einladung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Einladungen",
+      "genitiveSg": "Einladung",
+      "accusativeSg": "Einladung",
+      "dativeSg": "Einladung",
+      "dativePl": "Einladungen"
+    }
+  },
+  {
+    "id": "lex-a2-vorschlag",
+    "lemma": "Vorschlag",
+    "level": "A2",
+    "unit": "a2-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "proposition",
+      "suggestion"
+    ],
+    "exampleDe": "Ich habe einen besseren Vorschlag für Samstag.",
+    "exampleFr": "J’ai une meilleure proposition pour samedi.",
+    "clozeTarget": "Vorschlag",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Vorschläge",
+      "genitiveSg": "Vorschlages",
+      "accusativeSg": "Vorschlag",
+      "dativeSg": "Vorschlag",
+      "dativePl": "Vorschlägen"
+    }
+  },
+  {
+    "id": "lex-a2-einladen",
+    "lemma": "einladen",
+    "level": "A2",
+    "unit": "a2-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "inviter"
+    ],
+    "exampleDe": "Ich lade dich herzlich zum Abendessen ein.",
+    "exampleFr": "Je t’invite chaleureusement à dîner.",
+    "clozeTarget": "lade",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "lade ein",
+      "praesensDu": "lädst ein",
+      "praesensEr": "lädt ein",
+      "praeteritumIch": "lud ein",
+      "partizipII": "eingeladen",
+      "konjunktivII": "lüde ein",
+      "auxiliary": "haben",
+      "separablePrefix": "ein",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-a2-absagen",
+    "lemma": "absagen",
+    "level": "A2",
+    "unit": "a2-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "annuler",
+      "décommander"
+    ],
+    "exampleDe": "Leider muss ich unseren Termin heute absagen.",
+    "exampleFr": "Malheureusement, je dois annuler notre rendez-vous aujourd’hui.",
+    "clozeTarget": "absagen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "sage ab",
+      "praesensDu": "sagst ab",
+      "praesensEr": "sagt ab",
+      "praeteritumIch": "sagte ab",
+      "partizipII": "abgesagt",
+      "konjunktivII": "sagte ab",
+      "auxiliary": "haben",
+      "separablePrefix": "ab",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-a2-verschieben",
+    "lemma": "verschieben",
+    "level": "A2",
+    "unit": "a2-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "reporter",
+      "décaler"
+    ],
+    "exampleDe": "Können wir das Treffen auf Freitag verschieben?",
+    "exampleFr": "Pouvons-nous reporter la rencontre à vendredi ?",
+    "clozeTarget": "verschieben",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "verschiebe",
+      "praesensDu": "verschiebst",
+      "praesensEr": "verschiebt",
+      "praeteritumIch": "verschob",
+      "partizipII": "verschoben",
+      "konjunktivII": "verschöbe",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-a2-empfehlen",
+    "lemma": "empfehlen",
+    "level": "A2",
+    "unit": "a2-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "recommander",
+      "conseiller"
+    ],
+    "exampleDe": "Welches Restaurant kannst du mir empfehlen?",
+    "exampleFr": "Quel restaurant peux-tu me recommander ?",
+    "clozeTarget": "empfehlen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "empfehle",
+      "praesensDu": "empfiehlst",
+      "praesensEr": "empfiehlt",
+      "praeteritumIch": "empfahl",
+      "partizipII": "empfohlen",
+      "konjunktivII": "empfähle",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b1-beziehung",
+    "lemma": "Beziehung",
+    "level": "B1",
+    "unit": "b1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "relation"
+    ],
+    "exampleDe": "Eine gute Beziehung braucht Vertrauen und Ehrlichkeit.",
+    "exampleFr": "Une bonne relation a besoin de confiance et d’honnêteté.",
+    "clozeTarget": "Beziehung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Beziehungen",
+      "genitiveSg": "Beziehung",
+      "accusativeSg": "Beziehung",
+      "dativeSg": "Beziehung",
+      "dativePl": "Beziehungen"
+    }
+  },
+  {
+    "id": "lex-b1-vertrauen",
+    "lemma": "Vertrauen",
+    "level": "B1",
+    "unit": "b1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "confiance"
+    ],
+    "exampleDe": "Das Vertrauen, das wir aufgebaut haben, ist mir wichtig.",
+    "exampleFr": "La confiance que nous avons bâtie est importante pour moi.",
+    "clozeTarget": "Vertrauen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "?",
+      "genitiveSg": "Vertrauens",
+      "accusativeSg": "Vertrauen",
+      "dativeSg": "Vertrauen",
+      "dativePl": "?"
+    }
+  },
+  {
+    "id": "lex-b1-eindruck",
+    "lemma": "Eindruck",
+    "level": "B1",
+    "unit": "b1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "impression"
+    ],
+    "exampleDe": "Der erste Eindruck, den man bekommt, täuscht manchmal.",
+    "exampleFr": "La première impression que l’on a est parfois trompeuse.",
+    "clozeTarget": "Eindruck",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Eindrücke",
+      "genitiveSg": "Eindrucks",
+      "accusativeSg": "Eindruck",
+      "dativeSg": "Eindruck",
+      "dativePl": "Eindrücken"
+    }
+  },
+  {
+    "id": "lex-b1-eigenschaft",
+    "lemma": "Eigenschaft",
+    "level": "B1",
+    "unit": "b1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "qualité",
+      "caractéristique"
+    ],
+    "exampleDe": "Geduld ist eine Eigenschaft, die beim Lernen hilft.",
+    "exampleFr": "La patience est une qualité qui aide pour apprendre.",
+    "clozeTarget": "Eigenschaft",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Eigenschaften",
+      "genitiveSg": "Eigenschaft",
+      "accusativeSg": "Eigenschaft",
+      "dativeSg": "Eigenschaft",
+      "dativePl": "Eigenschaften"
+    }
+  },
+  {
+    "id": "lex-b1-kennenlernen",
+    "lemma": "kennenlernen",
+    "level": "B1",
+    "unit": "b1-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "faire connaissance avec"
+    ],
+    "exampleDe": "Der Kollege, den ich gestern kennengelernt habe, kommt aus Graz.",
+    "exampleFr": "Le collègue dont j’ai fait la connaissance hier vient de Graz.",
+    "clozeTarget": "kennengelernt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "lerne kennen",
+      "praesensDu": "lernst kennen",
+      "praesensEr": "lernt kennen",
+      "praeteritumIch": "lernte kennen",
+      "partizipII": "kennengelernt",
+      "konjunktivII": "lernte kennen",
+      "auxiliary": "haben",
+      "separablePrefix": "kennen",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-unterstuetzen",
+    "lemma": "unterstützen",
+    "level": "B1",
+    "unit": "b1-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "soutenir",
+      "appuyer"
+    ],
+    "exampleDe": "Freunde, die einen in schwierigen Zeiten unterstützen, sind selten.",
+    "exampleFr": "Les amis qui nous soutiennent dans les moments difficiles sont rares.",
+    "clozeTarget": "unterstützen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "unterstütze",
+      "praesensDu": "unterstützt",
+      "praesensEr": "unterstützt",
+      "praeteritumIch": "unterstützte",
+      "partizipII": "unterstützt",
+      "konjunktivII": "unterstützte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-verlassen",
+    "lemma": "verlassen",
+    "level": "B1",
+    "unit": "b1-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "quitter",
+      "compter sur (sich verlassen auf)"
+    ],
+    "exampleDe": "Er ist jemand, auf den man sich immer verlassen kann.",
+    "exampleFr": "C’est quelqu’un sur qui l’on peut toujours compter.",
+    "clozeTarget": "verlassen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "verlasse",
+      "praesensDu": "verlässt",
+      "praesensEr": "verlässt",
+      "praeteritumIch": "verließ",
+      "partizipII": "verlassen",
+      "konjunktivII": "verließe",
+      "auxiliary": "haben",
+      "fixedPreposition": "sich verlassen auf + Akk",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b1-streiten",
+    "lemma": "streiten",
+    "level": "B1",
+    "unit": "b1-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "se disputer",
+      "débattre"
+    ],
+    "exampleDe": "Über Geschmack lässt sich bekanntlich nicht streiten.",
+    "exampleFr": "Des goûts et des couleurs, on ne discute pas.",
+    "clozeTarget": "streiten",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "streite",
+      "praesensDu": "streitest",
+      "praesensEr": "streitet",
+      "praeteritumIch": "stritt",
+      "partizipII": "gestritten",
+      "konjunktivII": "stritte",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b1-wunsch",
+    "lemma": "Wunsch",
+    "level": "B1",
+    "unit": "b1-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "souhait",
+      "vœu"
+    ],
+    "exampleDe": "Wenn ich einen Wunsch frei hätte, würde ich ein Jahr reisen.",
+    "exampleFr": "Si j’avais un vœu, je voyagerais pendant un an.",
+    "clozeTarget": "Wunsch",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Wünsche",
+      "genitiveSg": "Wunsches",
+      "accusativeSg": "Wunsch",
+      "dativeSg": "Wunsch",
+      "dativePl": "Wünschen"
+    }
+  },
+  {
+    "id": "lex-b1-rat",
+    "lemma": "Rat",
+    "level": "B1",
+    "unit": "b1-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "conseil"
+    ],
+    "exampleDe": "An deiner Stelle würde ich seinen Rat annehmen.",
+    "exampleFr": "À ta place, j’accepterais son conseil.",
+    "clozeTarget": "Rat",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Räte",
+      "genitiveSg": "Rates",
+      "accusativeSg": "Rat",
+      "dativeSg": "Rat",
+      "dativePl": "Räten"
+    }
+  },
+  {
+    "id": "lex-b1-moeglichkeit",
+    "lemma": "Möglichkeit",
+    "level": "B1",
+    "unit": "b1-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "possibilité",
+      "opportunité"
+    ],
+    "exampleDe": "Hätte ich die Möglichkeit, würde ich sofort in Wien arbeiten.",
+    "exampleFr": "Si j’en avais la possibilité, je travaillerais aussitôt à Vienne.",
+    "clozeTarget": "Möglichkeit",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Möglichkeiten",
+      "genitiveSg": "Möglichkeit",
+      "accusativeSg": "Möglichkeit",
+      "dativeSg": "Möglichkeit",
+      "dativePl": "Möglichkeiten"
+    }
+  },
+  {
+    "id": "lex-b1-geduld",
+    "lemma": "Geduld",
+    "level": "B1",
+    "unit": "b1-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "patience"
+    ],
+    "exampleDe": "Mit etwas mehr Geduld wäre das Ergebnis noch besser.",
+    "exampleFr": "Avec un peu plus de patience, le résultat serait encore meilleur.",
+    "clozeTarget": "Geduld",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "?",
+      "genitiveSg": "Geduld",
+      "accusativeSg": "Geduld",
+      "dativeSg": "Geduld",
+      "dativePl": "?"
+    }
+  },
+  {
+    "id": "lex-b1-wuerden",
+    "lemma": "werden",
+    "level": "B1",
+    "unit": "b1-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "devenir / auxiliaire conditionnel (würde)"
+    ],
+    "exampleDe": "Ich würde mich sehr über eine schnelle Antwort freuen.",
+    "exampleFr": "Je serais ravi d’une réponse rapide.",
+    "clozeTarget": "würde",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "werde",
+      "praesensDu": "wirst",
+      "praesensEr": "wird",
+      "praeteritumIch": "wurde",
+      "partizipII": "geworden",
+      "konjunktivII": "würde",
+      "auxiliary": "sein",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b1-raten",
+    "lemma": "raten",
+    "level": "B1",
+    "unit": "b1-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "conseiller",
+      "deviner"
+    ],
+    "exampleDe": "Ich würde dir raten, jeden Tag zehn Minuten laut zu sprechen.",
+    "exampleFr": "Je te conseillerais de parler dix minutes à voix haute chaque jour.",
+    "clozeTarget": "raten",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "rate",
+      "praesensDu": "rätst",
+      "praesensEr": "rät",
+      "praeteritumIch": "riet",
+      "partizipII": "geraten",
+      "konjunktivII": "riete",
+      "auxiliary": "haben",
+      "governedCase": "Dativ",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b1-aendern",
+    "lemma": "ändern",
+    "level": "B1",
+    "unit": "b1-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "changer",
+      "modifier"
+    ],
+    "exampleDe": "Wenn ich mehr Zeit hätte, würde ich meinen Tagesablauf ändern.",
+    "exampleFr": "Si j’avais plus de temps, je changerais mon emploi du temps.",
+    "clozeTarget": "ändern",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "ändere",
+      "praesensDu": "änderst",
+      "praesensEr": "ändert",
+      "praeteritumIch": "änderte",
+      "partizipII": "geändert",
+      "konjunktivII": "änderte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-ueberlegen",
+    "lemma": "überlegen",
+    "level": "B1",
+    "unit": "b1-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "réfléchir"
+    ],
+    "exampleDe": "Das solltest du dir wirklich gut überlegen.",
+    "exampleFr": "Tu devrais vraiment bien y réfléchir.",
+    "clozeTarget": "überlegen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "überlege",
+      "praesensDu": "überlegst",
+      "praesensEr": "überlegt",
+      "praeteritumIch": "überlegte",
+      "partizipII": "überlegt",
+      "konjunktivII": "überlegte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-umwelt",
+    "lemma": "Umwelt",
+    "level": "B1",
+    "unit": "b1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "environnement"
+    ],
+    "exampleDe": "Unsere Umwelt muss besser geschützt werden.",
+    "exampleFr": "Notre environnement doit être mieux protégé.",
+    "clozeTarget": "Umwelt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Umwelten",
+      "genitiveSg": "Umwelt",
+      "accusativeSg": "Umwelt",
+      "dativeSg": "Umwelt",
+      "dativePl": "Umwelten"
+    }
+  },
+  {
+    "id": "lex-b1-energie",
+    "lemma": "Energie",
+    "level": "B1",
+    "unit": "b1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "énergie"
+    ],
+    "exampleDe": "Immer mehr Energie wird aus Wind und Sonne gewonnen.",
+    "exampleFr": "De plus en plus d’énergie est produite à partir du vent et du soleil.",
+    "clozeTarget": "Energie",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Energien",
+      "genitiveSg": "Energie",
+      "accusativeSg": "Energie",
+      "dativeSg": "Energie",
+      "dativePl": "Energien"
+    }
+  },
+  {
+    "id": "lex-b1-gesetz",
+    "lemma": "Gesetz",
+    "level": "B1",
+    "unit": "b1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "loi"
+    ],
+    "exampleDe": "Das neue Gesetz wurde gestern im Parlament beschlossen.",
+    "exampleFr": "La nouvelle loi a été adoptée hier au parlement.",
+    "clozeTarget": "Gesetz",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Gesetze",
+      "genitiveSg": "Gesetzes",
+      "accusativeSg": "Gesetz",
+      "dativeSg": "Gesetz",
+      "dativePl": "Gesetzen"
+    }
+  },
+  {
+    "id": "lex-b1-verkehrsmittel",
+    "lemma": "Verkehrsmittel",
+    "level": "B1",
+    "unit": "b1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "moyen de transport"
+    ],
+    "exampleDe": "Öffentliche Verkehrsmittel werden in Großstädten stark genutzt.",
+    "exampleFr": "Les transports en commun sont très utilisés dans les grandes villes.",
+    "clozeTarget": "Verkehrsmittel",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Verkehrsmittel",
+      "genitiveSg": "Verkehrsmittels",
+      "accusativeSg": "Verkehrsmittel",
+      "dativeSg": "Verkehrsmittel",
+      "dativePl": "Verkehrsmitteln"
+    }
+  },
+  {
+    "id": "lex-b1-schuetzen",
+    "lemma": "schützen",
+    "level": "B1",
+    "unit": "b1-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "protéger"
+    ],
+    "exampleDe": "Die Natur wird durch strenge Regeln geschützt.",
+    "exampleFr": "La nature est protégée par des règles strictes.",
+    "clozeTarget": "geschützt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "schütze",
+      "praesensDu": "schützt",
+      "praesensEr": "schützt",
+      "praeteritumIch": "schützte",
+      "partizipII": "geschützt",
+      "konjunktivII": "schützte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-herstellen",
+    "lemma": "herstellen",
+    "level": "B1",
+    "unit": "b1-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "fabriquer",
+      "produire"
+    ],
+    "exampleDe": "Diese Produkte werden regional hergestellt.",
+    "exampleFr": "Ces produits sont fabriqués localement.",
+    "clozeTarget": "hergestellt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "stelle her",
+      "praesensDu": "stellst her",
+      "praesensEr": "stellt her",
+      "praeteritumIch": "stellte her",
+      "partizipII": "hergestellt",
+      "konjunktivII": "stellte her",
+      "auxiliary": "haben",
+      "separablePrefix": "her",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-bauen",
+    "lemma": "bauen",
+    "level": "B1",
+    "unit": "b1-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "construire"
+    ],
+    "exampleDe": "In unserer Straße wird gerade ein neuer Radweg gebaut.",
+    "exampleFr": "Une nouvelle piste cyclable est en train d’être construite dans notre rue.",
+    "clozeTarget": "gebaut",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "baue",
+      "praesensDu": "baust",
+      "praesensEr": "baut",
+      "praeteritumIch": "baute",
+      "partizipII": "gebaut",
+      "konjunktivII": "baute",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-sparen",
+    "lemma": "sparen",
+    "level": "B1",
+    "unit": "b1-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "économiser"
+    ],
+    "exampleDe": "Durch einfache Maßnahmen kann viel Strom gespart werden.",
+    "exampleFr": "Grâce à des mesures simples, on peut économiser beaucoup d’électricité.",
+    "clozeTarget": "gespart",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "spare",
+      "praesensDu": "sparst",
+      "praesensEr": "spart",
+      "praeteritumIch": "sparte",
+      "partizipII": "gespart",
+      "konjunktivII": "sparte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-bewerbung",
+    "lemma": "Bewerbung",
+    "level": "B1",
+    "unit": "b1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "candidature"
+    ],
+    "exampleDe": "Ich warte noch auf eine Rückmeldung zu meiner Bewerbung.",
+    "exampleFr": "J’attends encore un retour sur ma candidature.",
+    "clozeTarget": "Bewerbung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Bewerbungen",
+      "genitiveSg": "Bewerbung",
+      "accusativeSg": "Bewerbung",
+      "dativeSg": "Bewerbung",
+      "dativePl": "Bewerbungen"
+    }
+  },
+  {
+    "id": "lex-b1-vorbereitung",
+    "lemma": "Vorbereitung",
+    "level": "B1",
+    "unit": "b1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "préparation"
+    ],
+    "exampleDe": "Eine gründliche Vorbereitung entscheidet über den Erfolg.",
+    "exampleFr": "Une préparation approfondie décide du succès.",
+    "clozeTarget": "Vorbereitung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Vorbereitungen",
+      "genitiveSg": "Vorbereitung",
+      "accusativeSg": "Vorbereitung",
+      "dativeSg": "Vorbereitung",
+      "dativePl": "Vorbereitungen"
+    }
+  },
+  {
+    "id": "lex-b1-pruefung",
+    "lemma": "Prüfung",
+    "level": "B1",
+    "unit": "b1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "examen"
+    ],
+    "exampleDe": "Ich bereite mich intensiv auf die Goethe-Prüfung vor.",
+    "exampleFr": "Je me prépare intensivement à l’examen Goethe.",
+    "clozeTarget": "Prüfung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Prüfungen",
+      "genitiveSg": "Prüfung",
+      "accusativeSg": "Prüfung",
+      "dativeSg": "Prüfung",
+      "dativePl": "Prüfungen"
+    }
+  },
+  {
+    "id": "lex-b1-erfolg",
+    "lemma": "Erfolg",
+    "level": "B1",
+    "unit": "b1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "succès",
+      "réussite"
+    ],
+    "exampleDe": "Ich freue mich riesig über deinen Erfolg!",
+    "exampleFr": "Je me réjouis énormément de ta réussite !",
+    "clozeTarget": "Erfolg",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Erfolge",
+      "genitiveSg": "Erfolges",
+      "accusativeSg": "Erfolg",
+      "dativeSg": "Erfolg",
+      "dativePl": "Erfolgen"
+    }
+  },
+  {
+    "id": "lex-b1-interessieren",
+    "lemma": "interessieren",
+    "level": "B1",
+    "unit": "b1-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "s'intéresser à"
+    ],
+    "exampleDe": "Wofür interessierst du dich besonders?",
+    "exampleFr": "À quoi t’intéresses-tu particulièrement ?",
+    "clozeTarget": "interessierst",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "interessiere",
+      "praesensDu": "interessierst",
+      "praesensEr": "interessiert",
+      "praeteritumIch": "interessierte",
+      "partizipII": "interessiert",
+      "konjunktivII": "interessierte",
+      "auxiliary": "haben",
+      "fixedPreposition": "sich interessieren für + Akk",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-erinnern",
+    "lemma": "erinnern",
+    "level": "B1",
+    "unit": "b1-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "se souvenir de",
+      "rappeler"
+    ],
+    "exampleDe": "Ich erinnere mich noch gut an unseren ersten Kurs.",
+    "exampleFr": "Je me souviens encore bien de notre premier cours.",
+    "clozeTarget": "erinnere",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "erinnere",
+      "praesensDu": "erinnerst",
+      "praesensEr": "erinnert",
+      "praeteritumIch": "erinnerte",
+      "partizipII": "erinnert",
+      "konjunktivII": "erinnerte",
+      "auxiliary": "haben",
+      "fixedPreposition": "sich erinnern an + Akk",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-kuemmern",
+    "lemma": "kümmern",
+    "level": "B1",
+    "unit": "b1-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "s'occuper de"
+    ],
+    "exampleDe": "Wer kümmert sich um die Organisation?",
+    "exampleFr": "Qui s’occupe de l’organisation ?",
+    "clozeTarget": "kümmert",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "kümmere",
+      "praesensDu": "kümmerst",
+      "praesensEr": "kümmert",
+      "praeteritumIch": "kümmerte",
+      "partizipII": "gekümmert",
+      "konjunktivII": "kümmerte",
+      "auxiliary": "haben",
+      "fixedPreposition": "sich kümmern um + Akk",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-freuen",
+    "lemma": "freuen",
+    "level": "B1",
+    "unit": "b1-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "se réjouir de",
+      "avoir hâte de"
+    ],
+    "exampleDe": "Ich freue mich schon auf das nächste Wochenende.",
+    "exampleFr": "J’ai déjà hâte d’être au week-end prochain.",
+    "clozeTarget": "freue",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "freue",
+      "praesensDu": "freust",
+      "praesensEr": "freut",
+      "praeteritumIch": "freute",
+      "partizipII": "gefreut",
+      "konjunktivII": "freute",
+      "auxiliary": "haben",
+      "fixedPreposition": "sich freuen auf/über + Akk",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-entwicklung",
+    "lemma": "Entwicklung",
+    "level": "B1",
+    "unit": "b1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "développement",
+      "évolution"
+    ],
+    "exampleDe": "Trotz der schnellen Entwicklung gibt es noch offene Fragen.",
+    "exampleFr": "Malgré l’évolution rapide, il reste des questions ouvertes.",
+    "clozeTarget": "Entwicklung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Entwicklungen",
+      "genitiveSg": "Entwicklung",
+      "accusativeSg": "Entwicklung",
+      "dativeSg": "Entwicklung",
+      "dativePl": "Entwicklungen"
+    }
+  },
+  {
+    "id": "lex-b1-stau",
+    "lemma": "Stau",
+    "level": "B1",
+    "unit": "b1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "embouteillage",
+      "bouchon"
+    ],
+    "exampleDe": "Wegen des langen Staus kamen wir zu spät an.",
+    "exampleFr": "À cause du long embouteillage, nous sommes arrivés en retard.",
+    "clozeTarget": "Staus",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Staus",
+      "genitiveSg": "Staus",
+      "accusativeSg": "Stau",
+      "dativeSg": "Stau",
+      "dativePl": "Staus"
+    }
+  },
+  {
+    "id": "lex-b1-ziel",
+    "lemma": "Ziel",
+    "level": "B1",
+    "unit": "b1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "objectif",
+      "but"
+    ],
+    "exampleDe": "Ich lerne täglich, um mein Ziel sicher zu erreichen.",
+    "exampleFr": "J’apprends chaque jour pour atteindre sûrement mon objectif.",
+    "clozeTarget": "Ziel",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Ziele",
+      "genitiveSg": "Zieles",
+      "accusativeSg": "Ziel",
+      "dativeSg": "Ziel",
+      "dativePl": "Zielen"
+    }
+  },
+  {
+    "id": "lex-b1-gewohnheit",
+    "lemma": "Gewohnheit",
+    "level": "B1",
+    "unit": "b1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "habitude"
+    ],
+    "exampleDe": "Es ist hilfreich, eine feste Gewohnheit aufzubauen.",
+    "exampleFr": "Il est utile de construire une habitude solide.",
+    "clozeTarget": "Gewohnheit",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Gewohnheiten",
+      "genitiveSg": "Gewohnheit",
+      "accusativeSg": "Gewohnheit",
+      "dativeSg": "Gewohnheit",
+      "dativePl": "Gewohnheiten"
+    }
+  },
+  {
+    "id": "lex-b1-versuchen",
+    "lemma": "versuchen",
+    "level": "B1",
+    "unit": "b1-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "essayer"
+    ],
+    "exampleDe": "Ich versuche, ohne Wörterbuch flüssig zu sprechen.",
+    "exampleFr": "J’essaie de parler couramment sans dictionnaire.",
+    "clozeTarget": "versuche",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "versuche",
+      "praesensDu": "versuchst",
+      "praesensEr": "versucht",
+      "praeteritumIch": "versuchte",
+      "partizipII": "versucht",
+      "konjunktivII": "versuchte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-erreichen",
+    "lemma": "erreichen",
+    "level": "B1",
+    "unit": "b1-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "atteindre",
+      "joindre"
+    ],
+    "exampleDe": "Um 90 Punkte zu erreichen, trainiere ich alle vier Fertigkeiten.",
+    "exampleFr": "Pour atteindre 90 points, j’entraîne les quatre compétences.",
+    "clozeTarget": "erreichen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "erreiche",
+      "praesensDu": "erreichst",
+      "praesensEr": "erreicht",
+      "praeteritumIch": "erreichte",
+      "partizipII": "erreicht",
+      "konjunktivII": "erreichte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b1-entscheiden",
+    "lemma": "entscheiden",
+    "level": "B1",
+    "unit": "b1-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "décider"
+    ],
+    "exampleDe": "Sie hat sich entschieden, eine neue Stelle anzunehmen.",
+    "exampleFr": "Elle a décidé d’accepter un nouveau poste.",
+    "clozeTarget": "entschieden",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "entscheide",
+      "praesensDu": "entscheidest",
+      "praesensEr": "entscheidet",
+      "praeteritumIch": "entschied",
+      "partizipII": "entschieden",
+      "konjunktivII": "entschiede",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b1-vergessen",
+    "lemma": "vergessen",
+    "level": "B1",
+    "unit": "b1-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "oublier"
+    ],
+    "exampleDe": "Vergiss nicht, das Fenster vor der Abreise zu schließen!",
+    "exampleFr": "N’oublie pas de fermer la fenêtre avant le départ !",
+    "clozeTarget": "Vergiss",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "vergesse",
+      "praesensDu": "vergisst",
+      "praesensEr": "vergisst",
+      "praeteritumIch": "vergaß",
+      "partizipII": "vergessen",
+      "konjunktivII": "vergäße",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b1-doch",
+    "lemma": "doch",
+    "level": "B1",
+    "unit": "b1-l6",
+    "pos": "adv",
+    "translationsFr": [
+      "si (réponse), donc, voyons (particule)"
+    ],
+    "exampleDe": "Komm doch einfach mal vorbei!",
+    "exampleFr": "Passe donc tout simplement nous voir !",
+    "clozeTarget": "doch",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-b1-halt",
+    "lemma": "halt",
+    "level": "B1",
+    "unit": "b1-l6",
+    "pos": "adv",
+    "translationsFr": [
+      "ben / c’est comme ça (oral)"
+    ],
+    "exampleDe": "Das dauert halt ein bisschen länger.",
+    "exampleFr": "Eh bien, ça prend un peu plus de temps.",
+    "clozeTarget": "halt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-b1-eben",
+    "lemma": "eben",
+    "level": "B1",
+    "unit": "b1-l6",
+    "pos": "adv",
+    "translationsFr": [
+      "justement / tout simplement"
+    ],
+    "exampleDe": "Übung macht eben den Meister.",
+    "exampleFr": "C’est justement en forgeant qu’on devient forgeron.",
+    "clozeTarget": "eben",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-b1-eigentlich",
+    "lemma": "eigentlich",
+    "level": "B1",
+    "unit": "b1-l6",
+    "pos": "adv",
+    "translationsFr": [
+      "en fait",
+      "à vrai dire"
+    ],
+    "exampleDe": "Was machst du eigentlich am Sonntag?",
+    "exampleFr": "Au fait, que fais-tu dimanche ?",
+    "clozeTarget": "eigentlich",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-b1-alltag",
+    "lemma": "Alltag",
+    "level": "B1",
+    "unit": "b1-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "quotidien"
+    ],
+    "exampleDe": "Im Alltag klingt Deutsch oft lockerer als im Lehrbuch.",
+    "exampleFr": "Au quotidien, l’allemand sonne souvent plus décontracté que dans les manuels.",
+    "clozeTarget": "Alltag",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Alltage",
+      "genitiveSg": "Alltags",
+      "accusativeSg": "Alltag",
+      "dativeSg": "Alltag",
+      "dativePl": "Alltagen"
+    }
+  },
+  {
+    "id": "lex-b1-gespraech",
+    "lemma": "Gespräch",
+    "level": "B1",
+    "unit": "b1-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "conversation",
+      "entretien"
+    ],
+    "exampleDe": "Ein lockeres Gespräch hilft enorm beim Sprechen.",
+    "exampleFr": "Une conversation détendue aide énormément pour parler.",
+    "clozeTarget": "Gespräch",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Gespräche",
+      "genitiveSg": "Gespräches",
+      "accusativeSg": "Gespräch",
+      "dativeSg": "Gespräch",
+      "dativePl": "Gesprächen"
+    }
+  },
+  {
+    "id": "lex-b1-klingen",
+    "lemma": "klingen",
+    "level": "B1",
+    "unit": "b1-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "sonner",
+      "sembler"
+    ],
+    "exampleDe": "Das klingt nach einem wirklich guten Plan!",
+    "exampleFr": "Cela ressemble à un vraiment bon plan !",
+    "clozeTarget": "klingt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "klinge",
+      "praesensDu": "klingst",
+      "praesensEr": "klingt",
+      "praeteritumIch": "klang",
+      "partizipII": "geklungen",
+      "konjunktivII": "klänge",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b1-meinen",
+    "lemma": "meinen",
+    "level": "B1",
+    "unit": "b1-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "vouloir dire",
+      "penser"
+    ],
+    "exampleDe": "Wie meinst du das genau?",
+    "exampleFr": "Qu’est-ce que tu veux dire exactement ?",
+    "clozeTarget": "meinst",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "meine",
+      "praesensDu": "meinst",
+      "praesensEr": "meint",
+      "praeteritumIch": "meinte",
+      "partizipII": "gemeint",
+      "konjunktivII": "meinte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-obwohl",
+    "lemma": "obwohl",
+    "level": "B2",
+    "unit": "b2-l1",
+    "pos": "adv",
+    "translationsFr": [
+      "bien que",
+      "quoique"
+    ],
+    "exampleDe": "Obwohl das Thema komplex ist, erklärt sie es sehr anschaulich.",
+    "exampleFr": "Bien que le sujet soit complexe, elle l’explique très clairement.",
+    "clozeTarget": "Obwohl",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-b2-trotzdem",
+    "lemma": "trotzdem",
+    "level": "B2",
+    "unit": "b2-l1",
+    "pos": "adv",
+    "translationsFr": [
+      "pourtant",
+      "malgré tout"
+    ],
+    "exampleDe": "Die Prüfung war anspruchsvoll; trotzdem hat er 94 Punkte erreicht.",
+    "exampleFr": "L’examen était exigeant ; pourtant il a obtenu 94 points.",
+    "clozeTarget": "trotzdem",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-b2-waehrend",
+    "lemma": "während",
+    "level": "B2",
+    "unit": "b2-l1",
+    "pos": "adv",
+    "translationsFr": [
+      "tandis que",
+      "pendant que"
+    ],
+    "exampleDe": "Während viele im Homeoffice arbeiten, ziehen andere das Büro vor.",
+    "exampleFr": "Tandis que beaucoup travaillent en télétravail, d’autres préfèrent le bureau.",
+    "clozeTarget": "Während",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-b2-stattdessen",
+    "lemma": "stattdessen",
+    "level": "B2",
+    "unit": "b2-l1",
+    "pos": "adv",
+    "translationsFr": [
+      "au lieu de cela"
+    ],
+    "exampleDe": "Er hat nicht aufgegeben, stattdessen hat er seine Methode angepasst.",
+    "exampleFr": "Il n’a pas abandonné ; au lieu de cela, il a adapté sa méthode.",
+    "clozeTarget": "stattdessen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Expression / connecteur vérifié en contexte, généré par IA"
+    }
+  },
+  {
+    "id": "lex-b2-argument",
+    "lemma": "Argument",
+    "level": "B2",
+    "unit": "b2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "argument"
+    ],
+    "exampleDe": "Dein Argument überzeugt mich in diesem Punkt vollkommen.",
+    "exampleFr": "Ton argument me convainc entièrement sur ce point.",
+    "clozeTarget": "Argument",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Argumente",
+      "genitiveSg": "Argumentes",
+      "accusativeSg": "Argument",
+      "dativeSg": "Argument",
+      "dativePl": "Argumenten"
+    }
+  },
+  {
+    "id": "lex-b2-vorteil",
+    "lemma": "Vorteil",
+    "level": "B2",
+    "unit": "b2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "avantage"
+    ],
+    "exampleDe": "Ein wesentlicher Vorteil dieser Lösung ist die Flexibilität.",
+    "exampleFr": "Un avantage essentiel de cette solution est la flexibilité.",
+    "clozeTarget": "Vorteil",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Vorteile",
+      "genitiveSg": "Vorteils",
+      "accusativeSg": "Vorteil",
+      "dativeSg": "Vorteil",
+      "dativePl": "Vorteilen"
+    }
+  },
+  {
+    "id": "lex-b2-nachteil",
+    "lemma": "Nachteil",
+    "level": "B2",
+    "unit": "b2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "inconvénient"
+    ],
+    "exampleDe": "Man darf jedoch die möglichen Nachteile nicht übersehen.",
+    "exampleFr": "On ne doit cependant pas négliger les inconvénients possibles.",
+    "clozeTarget": "Nachteile",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Nachteile",
+      "genitiveSg": "Nachteils",
+      "accusativeSg": "Nachteil",
+      "dativeSg": "Nachteil",
+      "dativePl": "Nachteilen"
+    }
+  },
+  {
+    "id": "lex-b2-ueberzeugen",
+    "lemma": "überzeugen",
+    "level": "B2",
+    "unit": "b2-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "convaincre"
+    ],
+    "exampleDe": "Mit konkreten Beispielen kannst du die Prüfer überzeugen.",
+    "exampleFr": "Avec des exemples concrets, tu peux convaincre les examinateurs.",
+    "clozeTarget": "überzeugen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "überzeuge",
+      "praesensDu": "überzeugst",
+      "praesensEr": "überzeugt",
+      "praeteritumIch": "überzeugte",
+      "partizipII": "überzeugt",
+      "konjunktivII": "überzeugte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-studie",
+    "lemma": "Studie",
+    "level": "B2",
+    "unit": "b2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "étude"
+    ],
+    "exampleDe": "Laut einer aktuellen Studie steige die Nachfrage weiter an.",
+    "exampleFr": "Selon une étude récente, la demande continuerait d’augmenter.",
+    "clozeTarget": "Studie",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Studien",
+      "genitiveSg": "Studie",
+      "accusativeSg": "Studie",
+      "dativeSg": "Studie",
+      "dativePl": "Studien"
+    }
+  },
+  {
+    "id": "lex-b2-bericht",
+    "lemma": "Bericht",
+    "level": "B2",
+    "unit": "b2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "rapport",
+      "reportage"
+    ],
+    "exampleDe": "Im Bericht heißt es, die Reform sei dringend notwendig.",
+    "exampleFr": "Dans le rapport, il est dit que la réforme est urgente.",
+    "clozeTarget": "Bericht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Berichte",
+      "genitiveSg": "Berichtes",
+      "accusativeSg": "Bericht",
+      "dativeSg": "Bericht",
+      "dativePl": "Berichten"
+    }
+  },
+  {
+    "id": "lex-b2-quelle",
+    "lemma": "Quelle",
+    "level": "B2",
+    "unit": "b2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "source"
+    ],
+    "exampleDe": "Man sollte immer prüfen, ob eine Quelle zuverlässig ist.",
+    "exampleFr": "Il faut toujours vérifier si une source est fiable.",
+    "clozeTarget": "Quelle",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Quellen",
+      "genitiveSg": "Quelle",
+      "accusativeSg": "Quelle",
+      "dativeSg": "Quelle",
+      "dativePl": "Quellen"
+    }
+  },
+  {
+    "id": "lex-b2-forderung",
+    "lemma": "Forderung",
+    "level": "B2",
+    "unit": "b2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "exigence",
+      "revendication"
+    ],
+    "exampleDe": "Die Ministerin betonte, diese Forderung lasse sich umsetzen.",
+    "exampleFr": "La ministre a souligné que cette exigence pouvait être mise en œuvre.",
+    "clozeTarget": "Forderung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Forderungen",
+      "genitiveSg": "Forderung",
+      "accusativeSg": "Forderung",
+      "dativeSg": "Forderung",
+      "dativePl": "Forderungen"
+    }
+  },
+  {
+    "id": "lex-b2-behaupten",
+    "lemma": "behaupten",
+    "level": "B2",
+    "unit": "b2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "affirmer",
+      "prétendre"
+    ],
+    "exampleDe": "Der Autor behauptet, das Problem habe tiefere Ursachen.",
+    "exampleFr": "L’auteur affirme que le problème a des causes plus profondes.",
+    "clozeTarget": "behauptet",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "behaupte",
+      "praesensDu": "behauptest",
+      "praesensEr": "behauptet",
+      "praeteritumIch": "behauptete",
+      "partizipII": "behauptet",
+      "konjunktivII": "behauptete",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-betonen",
+    "lemma": "betonen",
+    "level": "B2",
+    "unit": "b2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "souligner",
+      "insister sur"
+    ],
+    "exampleDe": "Die Expertin betonte, Sprachpraxis sei entscheidend.",
+    "exampleFr": "L’experte a souligné que la pratique orale était décisive.",
+    "clozeTarget": "betonte",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "betone",
+      "praesensDu": "betonst",
+      "praesensEr": "betont",
+      "praeteritumIch": "betonte",
+      "partizipII": "betont",
+      "konjunktivII": "betonte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-berichten",
+    "lemma": "berichten",
+    "level": "B2",
+    "unit": "b2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "rapporter",
+      "rendre compte de"
+    ],
+    "exampleDe": "Die Zeitung berichtet, dass neue Maßnahmen geplant seien.",
+    "exampleFr": "Le journal rapporte que de nouvelles mesures seraient prévues.",
+    "clozeTarget": "berichtet",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "berichte",
+      "praesensDu": "berichtest",
+      "praesensEr": "berichtet",
+      "praeteritumIch": "berichtete",
+      "partizipII": "berichtet",
+      "konjunktivII": "berichtete",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-kritisieren",
+    "lemma": "kritisieren",
+    "level": "B2",
+    "unit": "b2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "critiquer"
+    ],
+    "exampleDe": "Viele Fachleute kritisieren den Mangel an Transparenz.",
+    "exampleFr": "De nombreux spécialistes critiquent le manque de transparence.",
+    "clozeTarget": "kritisieren",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "kritisiere",
+      "praesensDu": "kritisierst",
+      "praesensEr": "kritisiert",
+      "praeteritumIch": "kritisierte",
+      "partizipII": "kritisiert",
+      "konjunktivII": "kritisierte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-entscheidung",
+    "lemma": "Entscheidung",
+    "level": "B2",
+    "unit": "b2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "décision"
+    ],
+    "exampleDe": "Wir müssen bis Freitag eine klare Entscheidung treffen.",
+    "exampleFr": "Nous devons prendre une décision claire d’ici vendredi.",
+    "clozeTarget": "Entscheidung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Entscheidungen",
+      "genitiveSg": "Entscheidung",
+      "accusativeSg": "Entscheidung",
+      "dativeSg": "Entscheidung",
+      "dativePl": "Entscheidungen"
+    }
+  },
+  {
+    "id": "lex-b2-verantwortung",
+    "lemma": "Verantwortung",
+    "level": "B2",
+    "unit": "b2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "responsabilité"
+    ],
+    "exampleDe": "Jedes Teammitglied übernimmt Verantwortung für das Projekt.",
+    "exampleFr": "Chaque membre de l’équipe assume la responsabilité du projet.",
+    "clozeTarget": "Verantwortung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Verantwortungen",
+      "genitiveSg": "Verantwortung",
+      "accusativeSg": "Verantwortung",
+      "dativeSg": "Verantwortung",
+      "dativePl": "Verantwortungen"
+    }
+  },
+  {
+    "id": "lex-b2-ruecksicht",
+    "lemma": "Rücksicht",
+    "level": "B2",
+    "unit": "b2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "égard",
+      "considération"
+    ],
+    "exampleDe": "Im Straßenverkehr muss man auf andere Rücksicht nehmen.",
+    "exampleFr": "Sur la route, il faut tenir compte des autres.",
+    "clozeTarget": "Rücksicht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Rücksichten",
+      "genitiveSg": "Rücksicht",
+      "accusativeSg": "Rücksicht",
+      "dativeSg": "Rücksicht",
+      "dativePl": "Rücksichten"
+    }
+  },
+  {
+    "id": "lex-b2-einfluss",
+    "lemma": "Einfluss",
+    "level": "B2",
+    "unit": "b2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "influence"
+    ],
+    "exampleDe": "Soziale Medien üben einen starken Einfluss auf Jugendliche aus.",
+    "exampleFr": "Les réseaux sociaux exercent une forte influence sur les jeunes.",
+    "clozeTarget": "Einfluss",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Einflüsse",
+      "genitiveSg": "Einflusses",
+      "accusativeSg": "Einfluss",
+      "dativeSg": "Einfluss",
+      "dativePl": "Einflüssen"
+    }
+  },
+  {
+    "id": "lex-b2-rolle",
+    "lemma": "Rolle",
+    "level": "B2",
+    "unit": "b2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "rôle"
+    ],
+    "exampleDe": "Regelmäßiges Hören spielt eine entscheidende Rolle.",
+    "exampleFr": "L’écoute régulière joue un rôle décisif.",
+    "clozeTarget": "Rolle",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Rollen",
+      "genitiveSg": "Rolle",
+      "accusativeSg": "Rolle",
+      "dativeSg": "Rolle",
+      "dativePl": "Rollen"
+    }
+  },
+  {
+    "id": "lex-b2-frage",
+    "lemma": "Frage",
+    "level": "B2",
+    "unit": "b2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "question"
+    ],
+    "exampleDe": "Diese veraltete Methode kommt für uns nicht in Frage.",
+    "exampleFr": "Cette méthode dépassée n’entre pas en ligne de compte pour nous.",
+    "clozeTarget": "Frage",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Fragen",
+      "genitiveSg": "Frage",
+      "accusativeSg": "Frage",
+      "dativeSg": "Frage",
+      "dativePl": "Fragen"
+    }
+  },
+  {
+    "id": "lex-b2-treffen",
+    "lemma": "treffen",
+    "level": "B2",
+    "unit": "b2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "prendre (une décision), rencontrer"
+    ],
+    "exampleDe": "In Krisenzeiten muss man schnell Entscheidungen treffen.",
+    "exampleFr": "En temps de crise, il faut prendre des décisions rapidement.",
+    "clozeTarget": "treffen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "treffe",
+      "praesensDu": "triffst",
+      "praesensEr": "trifft",
+      "praeteritumIch": "traf",
+      "partizipII": "getroffen",
+      "konjunktivII": "träfe",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b2-uebernehmen",
+    "lemma": "übernehmen",
+    "level": "B2",
+    "unit": "b2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "assumer",
+      "reprendre"
+    ],
+    "exampleDe": "Sie übernimmt ab nächstem Monat die Leitung der Abteilung.",
+    "exampleFr": "Elle prend la direction du département à partir du mois prochain.",
+    "clozeTarget": "übernimmt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "übernehme",
+      "praesensDu": "übernimmst",
+      "praesensEr": "übernimmt",
+      "praeteritumIch": "übernahm",
+      "partizipII": "übernommen",
+      "konjunktivII": "übernähme",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b2-loesung",
+    "lemma": "Lösung",
+    "level": "B2",
+    "unit": "b2-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "solution"
+    ],
+    "exampleDe": "Für dieses Problem lässt sich sicher eine Lösung finden.",
+    "exampleFr": "On peut certainement trouver une solution à ce problème.",
+    "clozeTarget": "Lösung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Lösungen",
+      "genitiveSg": "Lösung",
+      "accusativeSg": "Lösung",
+      "dativeSg": "Lösung",
+      "dativePl": "Lösungen"
+    }
+  },
+  {
+    "id": "lex-b2-aufwand",
+    "lemma": "Aufwand",
+    "level": "B2",
+    "unit": "b2-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "effort",
+      "dépense"
+    ],
+    "exampleDe": "Mit geringem Aufwand lässt sich viel bewirken.",
+    "exampleFr": "Avec peu d’efforts, on peut accomplir beaucoup.",
+    "clozeTarget": "Aufwand",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Aufwände",
+      "genitiveSg": "Aufwands",
+      "accusativeSg": "Aufwand",
+      "dativeSg": "Aufwand",
+      "dativePl": "Aufwänden"
+    }
+  },
+  {
+    "id": "lex-b2-fehler",
+    "lemma": "Fehler",
+    "level": "B2",
+    "unit": "b2-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "erreur",
+      "faute"
+    ],
+    "exampleDe": "Solche typischen Fehler sind leicht vermeidbar.",
+    "exampleFr": "De telles erreurs typiques sont facilement évitables.",
+    "clozeTarget": "Fehler",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Fehler",
+      "genitiveSg": "Fehlers",
+      "accusativeSg": "Fehler",
+      "dativeSg": "Fehler",
+      "dativePl": "Fehlern"
+    }
+  },
+  {
+    "id": "lex-b2-bedingung",
+    "lemma": "Bedingung",
+    "level": "B2",
+    "unit": "b2-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "condition"
+    ],
+    "exampleDe": "Unter diesen Bedingungen ist der Vertrag nicht akzeptabel.",
+    "exampleFr": "Dans ces conditions, le contrat n’est pas acceptable.",
+    "clozeTarget": "Bedingungen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Bedingungen",
+      "genitiveSg": "Bedingung",
+      "accusativeSg": "Bedingung",
+      "dativeSg": "Bedingung",
+      "dativePl": "Bedingungen"
+    }
+  },
+  {
+    "id": "lex-b2-lassen",
+    "lemma": "lassen",
+    "level": "B2",
+    "unit": "b2-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "laisser / se pouvoir (sich lassen)"
+    ],
+    "exampleDe": "Diese Regel lässt sich im Alltag leicht anwenden.",
+    "exampleFr": "Cette règle s’applique facilement au quotidien.",
+    "clozeTarget": "lässt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "lasse",
+      "praesensDu": "lässt",
+      "praesensEr": "lässt",
+      "praeteritumIch": "ließ",
+      "partizipII": "gelassen",
+      "konjunktivII": "ließe",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b2-vermeiden",
+    "lemma": "vermeiden",
+    "level": "B2",
+    "unit": "b2-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "éviter"
+    ],
+    "exampleDe": "Missverständnisse lassen sich durch klares Nachfragen vermeiden.",
+    "exampleFr": "Les malentendus peuvent être évités en posant des questions claires.",
+    "clozeTarget": "vermeiden",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "vermeide",
+      "praesensDu": "vermeidest",
+      "praesensEr": "vermeidet",
+      "praeteritumIch": "vermied",
+      "partizipII": "vermieden",
+      "konjunktivII": "vermiede",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b2-umsetzen",
+    "lemma": "umsetzen",
+    "level": "B2",
+    "unit": "b2-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "mettre en œuvre",
+      "appliquer"
+    ],
+    "exampleDe": "Gute Ideen sind nur wertvoll, wenn sie umgesetzt werden.",
+    "exampleFr": "Les bonnes idées n’ont de valeur que si elles sont mises en œuvre.",
+    "clozeTarget": "umgesetzt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "setze um",
+      "praesensDu": "setzt um",
+      "praesensEr": "setzt um",
+      "praeteritumIch": "setzte um",
+      "partizipII": "umgesetzt",
+      "konjunktivII": "setzte um",
+      "auxiliary": "haben",
+      "separablePrefix": "um",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-bewirken",
+    "lemma": "bewirken",
+    "level": "B2",
+    "unit": "b2-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "provoquer",
+      "produire un effet"
+    ],
+    "exampleDe": "Konsequentes Üben kann innerhalb weniger Monate Erstaunliches bewirken.",
+    "exampleFr": "Une pratique régulière peut accomplir des merveilles en quelques mois.",
+    "clozeTarget": "bewirken",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "bewirke",
+      "praesensDu": "bewirkst",
+      "praesensEr": "bewirkt",
+      "praeteritumIch": "bewirkte",
+      "partizipII": "bewirkt",
+      "konjunktivII": "bewirkte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-mensch",
+    "lemma": "Mensch",
+    "level": "B2",
+    "unit": "b2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "être humain",
+      "personne"
+    ],
+    "exampleDe": "Wir müssen den Menschen in den Mittelpunkt stellen.",
+    "exampleFr": "Nous devons placer l’humain au centre.",
+    "clozeTarget": "Menschen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Menschen",
+      "genitiveSg": "Menschen",
+      "accusativeSg": "Menschen",
+      "dativeSg": "Menschen",
+      "dativePl": "Menschen",
+      "nDeclension": true
+    }
+  },
+  {
+    "id": "lex-b2-kunde",
+    "lemma": "Kunde",
+    "level": "B2",
+    "unit": "b2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "client"
+    ],
+    "exampleDe": "Ich habe dem Kunden das überarbeitete Angebot geschickt.",
+    "exampleFr": "J’ai envoyé l’offre révisée au client.",
+    "clozeTarget": "Kunden",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Kunden",
+      "genitiveSg": "Kunden",
+      "accusativeSg": "Kunden",
+      "dativeSg": "Kunden",
+      "dativePl": "Kunden",
+      "nDeclension": true
+    }
+  },
+  {
+    "id": "lex-b2-experte",
+    "lemma": "Experte",
+    "level": "B2",
+    "unit": "b2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "expert"
+    ],
+    "exampleDe": "Wir haben einen erfahrenen Experten um Rat gebeten.",
+    "exampleFr": "Nous avons demandé conseil à un expert expérimenté.",
+    "clozeTarget": "Experten",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Experten",
+      "genitiveSg": "Experten",
+      "accusativeSg": "Experten",
+      "dativeSg": "Experten",
+      "dativePl": "Experten",
+      "nDeclension": true
+    }
+  },
+  {
+    "id": "lex-b2-herausforderung",
+    "lemma": "Herausforderung",
+    "level": "B2",
+    "unit": "b2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "défi"
+    ],
+    "exampleDe": "Die wachsende Nachfrage stellt eine große Herausforderung dar.",
+    "exampleFr": "La demande croissante représente un grand défi.",
+    "clozeTarget": "Herausforderung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Herausforderungen",
+      "genitiveSg": "Herausforderung",
+      "accusativeSg": "Herausforderung",
+      "dativeSg": "Herausforderung",
+      "dativePl": "Herausforderungen"
+    }
+  },
+  {
+    "id": "lex-b2-angebot",
+    "lemma": "Angebot",
+    "level": "B2",
+    "unit": "b2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "offre"
+    ],
+    "exampleDe": "Das vorliegende Angebot entspricht genau unseren Erwartungen.",
+    "exampleFr": "La présente offre correspond exactement à nos attentes.",
+    "clozeTarget": "Angebot",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Angebote",
+      "genitiveSg": "Angebots",
+      "accusativeSg": "Angebot",
+      "dativeSg": "Angebot",
+      "dativePl": "Angeboten"
+    }
+  },
+  {
+    "id": "lex-b2-ergebnis",
+    "lemma": "Ergebnis",
+    "level": "B2",
+    "unit": "b2-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "résultat"
+    ],
+    "exampleDe": "Das veröffentlichte Ergebnis hat viele überrascht.",
+    "exampleFr": "Le résultat publié en a surpris plus d’un.",
+    "clozeTarget": "Ergebnis",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Ergebnisse",
+      "genitiveSg": "Ergebnisses",
+      "accusativeSg": "Ergebnis",
+      "dativeSg": "Ergebnis",
+      "dativePl": "Ergebnissen"
+    }
+  },
+  {
+    "id": "lex-b2-wachsen",
+    "lemma": "wachsen",
+    "level": "B2",
+    "unit": "b2-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "croître",
+      "grandir"
+    ],
+    "exampleDe": "Die Zahl der Lernenden wächst kontinuierlich.",
+    "exampleFr": "Le nombre d’apprenants croît continuellement.",
+    "clozeTarget": "wächst",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "wachse",
+      "praesensDu": "wächst",
+      "praesensEr": "wächst",
+      "praeteritumIch": "wuchs",
+      "partizipII": "gewachsen",
+      "konjunktivII": "wüchse",
+      "auxiliary": "sein",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-b2-ueberraschen",
+    "lemma": "überraschen",
+    "level": "B2",
+    "unit": "b2-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "surprendre"
+    ],
+    "exampleDe": "Die unerwartete Reaktion hat alle überrascht.",
+    "exampleFr": "La réaction inattendue a surpris tout le monde.",
+    "clozeTarget": "überrascht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "überrasche",
+      "praesensDu": "überraschst",
+      "praesensEr": "überrascht",
+      "praeteritumIch": "überraschte",
+      "partizipII": "überrascht",
+      "konjunktivII": "überraschte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-arbeitsmarkt",
+    "lemma": "Arbeitsmarkt",
+    "level": "B2",
+    "unit": "b2-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "marché du travail"
+    ],
+    "exampleDe": "Auf dem Arbeitsmarkt sind Fremdsprachenkenntnisse stark gefragt.",
+    "exampleFr": "Sur le marché du travail, les compétences en langues étrangères sont très recherchées.",
+    "clozeTarget": "Arbeitsmarkt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Arbeitsmärkte",
+      "genitiveSg": "Arbeitsmarktes",
+      "accusativeSg": "Arbeitsmarkt",
+      "dativeSg": "Arbeitsmarkt",
+      "dativePl": "Arbeitsmärkten"
+    }
+  },
+  {
+    "id": "lex-b2-gleichgewicht",
+    "lemma": "Gleichgewicht",
+    "level": "B2",
+    "unit": "b2-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "équilibre"
+    ],
+    "exampleDe": "Ein gesundes Gleichgewicht zwischen Beruf und Freizeit ist entscheidend.",
+    "exampleFr": "Un équilibre sain entre travail et loisirs est décisif.",
+    "clozeTarget": "Gleichgewicht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Gleichgewichte",
+      "genitiveSg": "Gleichgewichts",
+      "accusativeSg": "Gleichgewicht",
+      "dativeSg": "Gleichgewicht",
+      "dativePl": "Gleichgewichten"
+    }
+  },
+  {
+    "id": "lex-b2-kompromiss",
+    "lemma": "Kompromiss",
+    "level": "B2",
+    "unit": "b2-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "compromis"
+    ],
+    "exampleDe": "Nach langen Verhandlungen haben beide Seiten einen Kompromiss gefunden.",
+    "exampleFr": "Après de longues négociations, les deux parties ont trouvé un compromis.",
+    "clozeTarget": "Kompromiss",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Kompromisse",
+      "genitiveSg": "Kompromisses",
+      "accusativeSg": "Kompromiss",
+      "dativeSg": "Kompromiss",
+      "dativePl": "Kompromissen"
+    }
+  },
+  {
+    "id": "lex-b2-wandel",
+    "lemma": "Wandel",
+    "level": "B2",
+    "unit": "b2-l6",
+    "pos": "noun",
+    "translationsFr": [
+      "changement",
+      "mutation"
+    ],
+    "exampleDe": "Der digitale Wandel verändert fast alle Branchen.",
+    "exampleFr": "La mutation numérique transforme presque tous les secteurs.",
+    "clozeTarget": "Wandel",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Wandel",
+      "genitiveSg": "Wandels",
+      "accusativeSg": "Wandel",
+      "dativeSg": "Wandel",
+      "dativePl": "Wandeln"
+    }
+  },
+  {
+    "id": "lex-b2-verhandeln",
+    "lemma": "verhandeln",
+    "level": "B2",
+    "unit": "b2-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "négocier"
+    ],
+    "exampleDe": "Sie verhandelt souverän über die neuen Vertragsbedingungen.",
+    "exampleFr": "Elle négocie avec assurance les nouvelles conditions du contrat.",
+    "clozeTarget": "verhandelt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "verhandele",
+      "praesensDu": "verhandelst",
+      "praesensEr": "verhandelt",
+      "praeteritumIch": "verhandelte",
+      "partizipII": "verhandelt",
+      "konjunktivII": "verhandelte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-einigen",
+    "lemma": "einigen",
+    "level": "B2",
+    "unit": "b2-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "se mettre d’accord"
+    ],
+    "exampleDe": "Am Ende konnten wir uns auf einen fairen Vorschlag einigen.",
+    "exampleFr": "À la fin, nous avons pu nous mettre d’accord sur une proposition équitable.",
+    "clozeTarget": "einigen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "einige",
+      "praesensDu": "einigst",
+      "praesensEr": "einigt",
+      "praeteritumIch": "einigte",
+      "partizipII": "geeinigt",
+      "konjunktivII": "einigte",
+      "auxiliary": "haben",
+      "fixedPreposition": "sich einigen auf + Akk",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-scheitern",
+    "lemma": "scheitern",
+    "level": "B2",
+    "unit": "b2-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "échouer"
+    ],
+    "exampleDe": "Viele Projekte scheitern nicht an der Idee, sondern an der Umsetzung.",
+    "exampleFr": "Beaucoup de projets échouent non pas à cause de l’idée, mais de l’exécution.",
+    "clozeTarget": "scheitern",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "scheitere",
+      "praesensDu": "scheiterst",
+      "praesensEr": "scheitert",
+      "praeteritumIch": "scheiterte",
+      "partizipII": "gescheitert",
+      "konjunktivII": "scheiterte",
+      "auxiliary": "sein",
+      "fixedPreposition": "scheitern an + Dat",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-b2-gelingen",
+    "lemma": "gelingen",
+    "level": "B2",
+    "unit": "b2-l6",
+    "pos": "verb",
+    "translationsFr": [
+      "réussir (impersonnel + Dat)"
+    ],
+    "exampleDe": "Es ist uns gelungen, das Problem nachhaltig zu lösen.",
+    "exampleFr": "Nous avons réussi à résoudre le problème durablement.",
+    "clozeTarget": "gelungen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "gelinge",
+      "praesensDu": "gelingst",
+      "praesensEr": "gelingt",
+      "praeteritumIch": "gelang",
+      "partizipII": "gelungen",
+      "konjunktivII": "gelänge",
+      "auxiliary": "sein",
+      "governedCase": "Dativ",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-c1-einfuehrung",
+    "lemma": "Einführung",
+    "level": "C1",
+    "unit": "c1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "introduction",
+      "mise en place"
+    ],
+    "exampleDe": "Nach der Einführung strengerer Grenzwerte sank die Belastung deutlich.",
+    "exampleFr": "Après la mise en place de seuils plus stricts, la pollution a nettement baissé.",
+    "clozeTarget": "Einführung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Einführungen",
+      "genitiveSg": "Einführung",
+      "accusativeSg": "Einführung",
+      "dativeSg": "Einführung",
+      "dativePl": "Einführungen"
+    }
+  },
+  {
+    "id": "lex-c1-beruecksichtigung",
+    "lemma": "Berücksichtigung",
+    "level": "C1",
+    "unit": "c1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "prise en compte"
+    ],
+    "exampleDe": "Unter Berücksichtigung aller Faktoren erscheint diese Strategie sinnvoll.",
+    "exampleFr": "En tenant compte de tous les facteurs, cette stratégie semble pertinente.",
+    "clozeTarget": "Berücksichtigung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Berücksichtigungen",
+      "genitiveSg": "Berücksichtigung",
+      "accusativeSg": "Berücksichtigung",
+      "dativeSg": "Berücksichtigung",
+      "dativePl": "Berücksichtigungen"
+    }
+  },
+  {
+    "id": "lex-c1-zusammenhang",
+    "lemma": "Zusammenhang",
+    "level": "C1",
+    "unit": "c1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "contexte",
+      "lien",
+      "corrélation"
+    ],
+    "exampleDe": "In diesem Zusammenhang ist ein weiterer Aspekt hervorzuheben.",
+    "exampleFr": "Dans ce contexte, un autre aspect mérite d’être souligné.",
+    "clozeTarget": "Zusammenhang",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Zusammenhänge",
+      "genitiveSg": "Zusammenhanges",
+      "accusativeSg": "Zusammenhang",
+      "dativeSg": "Zusammenhang",
+      "dativePl": "Zusammenhängen"
+    }
+  },
+  {
+    "id": "lex-c1-auswirkung",
+    "lemma": "Auswirkung",
+    "level": "C1",
+    "unit": "c1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "répercussion",
+      "impact"
+    ],
+    "exampleDe": "Die langfristigen Auswirkungen lassen sich derzeit kaum abschätzen.",
+    "exampleFr": "Les répercussions à long terme sont actuellement difficiles à évaluer.",
+    "clozeTarget": "Auswirkungen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Auswirkungen",
+      "genitiveSg": "Auswirkung",
+      "accusativeSg": "Auswirkung",
+      "dativeSg": "Auswirkung",
+      "dativePl": "Auswirkungen"
+    }
+  },
+  {
+    "id": "lex-c1-voraussetzung",
+    "lemma": "Voraussetzung",
+    "level": "C1",
+    "unit": "c1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "condition préalable",
+      "prérequis"
+    ],
+    "exampleDe": "Kritisches Denken ist eine zentrale Voraussetzung für fundierte Urteile.",
+    "exampleFr": "L’esprit critique est un prérequis central pour des jugements fondés.",
+    "clozeTarget": "Voraussetzung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Voraussetzungen",
+      "genitiveSg": "Voraussetzung",
+      "accusativeSg": "Voraussetzung",
+      "dativeSg": "Voraussetzung",
+      "dativePl": "Voraussetzungen"
+    }
+  },
+  {
+    "id": "lex-c1-massnahme",
+    "lemma": "Maßnahme",
+    "level": "C1",
+    "unit": "c1-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "mesure (action)"
+    ],
+    "exampleDe": "Angesichts der Lage sind rasche Maßnahmen unumgänglich.",
+    "exampleFr": "Face à la situation, des mesures rapides sont incontournables.",
+    "clozeTarget": "Maßnahmen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Maßnahmen",
+      "genitiveSg": "Maßnahme",
+      "accusativeSg": "Maßnahme",
+      "dativeSg": "Maßnahme",
+      "dativePl": "Maßnahmen"
+    }
+  },
+  {
+    "id": "lex-c1-hervorheben",
+    "lemma": "hervorheben",
+    "level": "C1",
+    "unit": "c1-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "mettre en relief",
+      "souligner"
+    ],
+    "exampleDe": "Der Bericht hebt insbesondere die Rolle der Bildung hervor.",
+    "exampleFr": "Le rapport souligne en particulier le rôle de l’éducation.",
+    "clozeTarget": "hebt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "hebe hervor",
+      "praesensDu": "hebst hervor",
+      "praesensEr": "hebt hervor",
+      "praeteritumIch": "hob hervor",
+      "partizipII": "hervorgehoben",
+      "konjunktivII": "höbe hervor",
+      "auxiliary": "haben",
+      "separablePrefix": "hervor",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-c1-einschaetzen",
+    "lemma": "einschätzen",
+    "level": "C1",
+    "unit": "c1-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "évaluer",
+      "estimer"
+    ],
+    "exampleDe": "Die Folgen dieser Reform lassen sich noch nicht vollständig einschätzen.",
+    "exampleFr": "Les conséquences de cette réforme ne peuvent pas encore être pleinement évaluées.",
+    "clozeTarget": "einschätzen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "schätze ein",
+      "praesensDu": "schätzt ein",
+      "praesensEr": "schätzt ein",
+      "praeteritumIch": "schätzte ein",
+      "partizipII": "eingeschätzt",
+      "konjunktivII": "schätzte ein",
+      "auxiliary": "haben",
+      "separablePrefix": "ein",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c1-vermutung",
+    "lemma": "Vermutung",
+    "level": "C1",
+    "unit": "c1-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "supposition",
+      "hypothèse"
+    ],
+    "exampleDe": "Diese Vermutung dürfte durch die neuen Daten bestätigt werden.",
+    "exampleFr": "Cette supposition devrait vraisemblablement être confirmée par les nouvelles données.",
+    "clozeTarget": "Vermutung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Vermutungen",
+      "genitiveSg": "Vermutung",
+      "accusativeSg": "Vermutung",
+      "dativeSg": "Vermutung",
+      "dativePl": "Vermutungen"
+    }
+  },
+  {
+    "id": "lex-c1-beweis",
+    "lemma": "Beweis",
+    "level": "C1",
+    "unit": "c1-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "preuve"
+    ],
+    "exampleDe": "Er muss den Brief erhalten haben — es gibt einen eindeutigen Beweis.",
+    "exampleFr": "Il a forcément dû recevoir la lettre — il y a une preuve claire.",
+    "clozeTarget": "Beweis",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Beweise",
+      "genitiveSg": "Beweises",
+      "accusativeSg": "Beweis",
+      "dativeSg": "Beweis",
+      "dativePl": "Beweisen"
+    }
+  },
+  {
+    "id": "lex-c1-geruecht",
+    "lemma": "Gerücht",
+    "level": "C1",
+    "unit": "c1-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "rumeur"
+    ],
+    "exampleDe": "Dem Gerücht zufolge soll das Werk bereits nächstes Jahr schließen.",
+    "exampleFr": "Selon la rumeur, l’usine serait censée fermer dès l’an prochain.",
+    "clozeTarget": "Gerücht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Gerüchte",
+      "genitiveSg": "Gerüchtes",
+      "accusativeSg": "Gerücht",
+      "dativeSg": "Gerücht",
+      "dativePl": "Gerüchten"
+    }
+  },
+  {
+    "id": "lex-c1-zeuge",
+    "lemma": "Zeuge",
+    "level": "C1",
+    "unit": "c1-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "témoin"
+    ],
+    "exampleDe": "Der Zeuge will den Vorfall aus nächster Nähe beobachtet haben.",
+    "exampleFr": "Le témoin prétend avoir observé l’incident de tout près.",
+    "clozeTarget": "Zeuge",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Zeugen",
+      "genitiveSg": "Zeugen",
+      "accusativeSg": "Zeugen",
+      "dativeSg": "Zeugen",
+      "dativePl": "Zeugen",
+      "nDeclension": true
+    }
+  },
+  {
+    "id": "lex-c1-duerfen",
+    "lemma": "dürfen",
+    "level": "C1",
+    "unit": "c1-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "devoir probablement (dürfte)"
+    ],
+    "exampleDe": "Das dürfte wohl die plausibelste Erklärung sein.",
+    "exampleFr": "C’est sans doute l’explication la plus plausible.",
+    "clozeTarget": "dürfte",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "darf",
+      "praesensDu": "darfst",
+      "praesensEr": "darf",
+      "praeteritumIch": "durfte",
+      "partizipII": "gedurft",
+      "konjunktivII": "dürfte",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-c1-sollen",
+    "lemma": "sollen",
+    "level": "C1",
+    "unit": "c1-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "être censé / on dit que (sens subjectif)"
+    ],
+    "exampleDe": "Dieser Roman soll zu den besten des Jahrzehnts gehören.",
+    "exampleFr": "On dit que ce roman compte parmi les meilleurs de la décennie.",
+    "clozeTarget": "soll",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "soll",
+      "praesensDu": "sollst",
+      "praesensEr": "soll",
+      "praeteritumIch": "sollte",
+      "partizipII": "gesollt",
+      "konjunktivII": "sollte",
+      "auxiliary": "haben",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-c1-bestaetigen",
+    "lemma": "bestätigen",
+    "level": "C1",
+    "unit": "c1-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "confirmer"
+    ],
+    "exampleDe": "Die Analyse konnte diese Annahme nicht zweifelsfrei bestätigen.",
+    "exampleFr": "L’analyse n’a pas pu confirmer cette hypothèse sans l’ombre d’un doute.",
+    "clozeTarget": "bestätigen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "bestätige",
+      "praesensDu": "bestätigst",
+      "praesensEr": "bestätigt",
+      "praeteritumIch": "bestätigte",
+      "partizipII": "bestätigt",
+      "konjunktivII": "bestätigte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c1-widerlegen",
+    "lemma": "widerlegen",
+    "level": "C1",
+    "unit": "c1-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "réfuter"
+    ],
+    "exampleDe": "Mit diesen Fakten lässt sich das Vorurteil leicht widerlegen.",
+    "exampleFr": "Avec ces faits, on peut facilement réfuter ce préjugé.",
+    "clozeTarget": "widerlegen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "widerlege",
+      "praesensDu": "widerlegst",
+      "praesensEr": "widerlegt",
+      "praeteritumIch": "widerlegte",
+      "partizipII": "widerlegt",
+      "konjunktivII": "widerlegte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c1-forschung",
+    "lemma": "Forschung",
+    "level": "C1",
+    "unit": "c1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "recherche"
+    ],
+    "exampleDe": "Die seit Jahren intensiv betriebene Forschung trägt nun Früchte.",
+    "exampleFr": "La recherche menée intensivement depuis des années porte désormais ses fruits.",
+    "clozeTarget": "Forschung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Forschungen",
+      "genitiveSg": "Forschung",
+      "accusativeSg": "Forschung",
+      "dativeSg": "Forschung",
+      "dativePl": "Forschungen"
+    }
+  },
+  {
+    "id": "lex-c1-entwurf",
+    "lemma": "Entwurf",
+    "level": "C1",
+    "unit": "c1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "projet",
+      "ébauche"
+    ],
+    "exampleDe": "Der gestern vom Ausschuss vorgelegte Entwurf stößt auf Kritik.",
+    "exampleFr": "Le projet présenté hier par la commission se heurte à des critiques.",
+    "clozeTarget": "Entwurf",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Entwürfe",
+      "genitiveSg": "Entwurfs",
+      "accusativeSg": "Entwurf",
+      "dativeSg": "Entwurf",
+      "dativePl": "Entwürfen"
+    }
+  },
+  {
+    "id": "lex-c1-debatte",
+    "lemma": "Debatte",
+    "level": "C1",
+    "unit": "c1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "débat"
+    ],
+    "exampleDe": "Die öffentlich geführte Debatte spiegelt tiefgreifende Sorgen wider.",
+    "exampleFr": "Le débat mené publiquement reflète des inquiétudes profondes.",
+    "clozeTarget": "Debatte",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Debatten",
+      "genitiveSg": "Debatte",
+      "accusativeSg": "Debatte",
+      "dativeSg": "Debatte",
+      "dativePl": "Debatten"
+    }
+  },
+  {
+    "id": "lex-c1-verfahren",
+    "lemma": "Verfahren",
+    "level": "C1",
+    "unit": "c1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "procédure",
+      "procédé"
+    ],
+    "exampleDe": "Das neu entwickelte Verfahren reduziert den Energieverbrauch erheblich.",
+    "exampleFr": "Le procédé nouvellement développé réduit considérablement la consommation d’énergie.",
+    "clozeTarget": "Verfahren",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Verfahren",
+      "genitiveSg": "Verfahrens",
+      "accusativeSg": "Verfahren",
+      "dativeSg": "Verfahren",
+      "dativePl": "Verfahren"
+    }
+  },
+  {
+    "id": "lex-c1-vorlegen",
+    "lemma": "vorlegen",
+    "level": "C1",
+    "unit": "c1-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "présenter",
+      "soumettre"
+    ],
+    "exampleDe": "Die Kommission hat einen umfassenden Bericht vorgelegt.",
+    "exampleFr": "La commission a soumis un rapport complet.",
+    "clozeTarget": "vorgelegt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "lege vor",
+      "praesensDu": "legst vor",
+      "praesensEr": "legt vor",
+      "praeteritumIch": "legte vor",
+      "partizipII": "vorgelegt",
+      "konjunktivII": "legte vor",
+      "auxiliary": "haben",
+      "separablePrefix": "vor",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c1-widerspiegeln",
+    "lemma": "widerspiegeln",
+    "level": "C1",
+    "unit": "c1-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "refléter"
+    ],
+    "exampleDe": "Die Zahlen spiegeln den gesellschaftlichen Trend deutlich wider.",
+    "exampleFr": "Les chiffres reflètent clairement la tendance sociétale.",
+    "clozeTarget": "spiegeln",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "spiegle wider",
+      "praesensDu": "spiegelst wider",
+      "praesensEr": "spiegelt wider",
+      "praeteritumIch": "spiegelte wider",
+      "partizipII": "widergespiegelt",
+      "konjunktivII": "spiegelte wider",
+      "auxiliary": "haben",
+      "separablePrefix": "wider",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c1-stossen",
+    "lemma": "stoßen",
+    "level": "C1",
+    "unit": "c1-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "se heurter à (stoßen auf)"
+    ],
+    "exampleDe": "Der Vorschlag stößt auf breite Zustimmung.",
+    "exampleFr": "La proposition rencontre une large adhésion.",
+    "clozeTarget": "stößt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "stoße",
+      "praesensDu": "stößt",
+      "praesensEr": "stößt",
+      "praeteritumIch": "stieß",
+      "partizipII": "gestoßen",
+      "konjunktivII": "stieße",
+      "auxiliary": "haben",
+      "fixedPreposition": "stoßen auf + Akk",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-c1-erfordern",
+    "lemma": "erfordern",
+    "level": "C1",
+    "unit": "c1-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "exiger",
+      "nécessiter"
+    ],
+    "exampleDe": "Eine tragfähige Lösung erfordert politisches Augenmaß.",
+    "exampleFr": "Une solution viable exige de la mesure politique.",
+    "clozeTarget": "erfordert",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "erfordere",
+      "praesensDu": "erforderst",
+      "praesensEr": "erfordert",
+      "praeteritumIch": "erforderte",
+      "partizipII": "erfordert",
+      "konjunktivII": "erforderte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c1-perspektive",
+    "lemma": "Perspektive",
+    "level": "C1",
+    "unit": "c1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "perspective",
+      "point de vue"
+    ],
+    "exampleDe": "Aus wirtschaftlicher Perspektive greift dieses Argument zu kurz.",
+    "exampleFr": "D’un point de vue économique, cet argument est trop réducteur.",
+    "clozeTarget": "Perspektive",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Perspektiven",
+      "genitiveSg": "Perspektive",
+      "accusativeSg": "Perspektive",
+      "dativeSg": "Perspektive",
+      "dativePl": "Perspektiven"
+    }
+  },
+  {
+    "id": "lex-c1-einwand",
+    "lemma": "Einwand",
+    "level": "C1",
+    "unit": "c1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "objection"
+    ],
+    "exampleDe": "Dieser Einwand ist durchaus berechtigt, lässt sich aber entkräften.",
+    "exampleFr": "Cette objection est tout à fait légitime, mais peut être réfutée.",
+    "clozeTarget": "Einwand",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Einwände",
+      "genitiveSg": "Einwands",
+      "accusativeSg": "Einwand",
+      "dativeSg": "Einwand",
+      "dativePl": "Einwänden"
+    }
+  },
+  {
+    "id": "lex-c1-widerspruch",
+    "lemma": "Widerspruch",
+    "level": "C1",
+    "unit": "c1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "contradiction"
+    ],
+    "exampleDe": "Hier besteht ein offensichtlicher Widerspruch zwischen Anspruch und Wirklichkeit.",
+    "exampleFr": "Il existe ici une contradiction évidente entre l’ambition et la réalité.",
+    "clozeTarget": "Widerspruch",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Widersprüche",
+      "genitiveSg": "Widerspruches",
+      "accusativeSg": "Widerspruch",
+      "dativeSg": "Widerspruch",
+      "dativePl": "Widersprüchen"
+    }
+  },
+  {
+    "id": "lex-c1-konsens",
+    "lemma": "Konsens",
+    "level": "C1",
+    "unit": "c1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "consensus"
+    ],
+    "exampleDe": "Trotz kontroverser Positionen zeichnet sich ein tragfähiger Konsens ab.",
+    "exampleFr": "Malgré des positions controversées, un consensus viable se dessine.",
+    "clozeTarget": "Konsens",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Konsense",
+      "genitiveSg": "Konsenses",
+      "accusativeSg": "Konsens",
+      "dativeSg": "Konsens",
+      "dativePl": "Konsensen"
+    }
+  },
+  {
+    "id": "lex-c1-abwaegen",
+    "lemma": "abwägen",
+    "level": "C1",
+    "unit": "c1-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "peser le pour et le contre"
+    ],
+    "exampleDe": "Bevor man urteilt, sollte man sämtliche Risiken sorgfältig abwägen.",
+    "exampleFr": "Avant de juger, il convient de peser soigneusement tous les risques.",
+    "clozeTarget": "abwägen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "wäge ab",
+      "praesensDu": "wägst ab",
+      "praesensEr": "wägt ab",
+      "praeteritumIch": "wog ab",
+      "partizipII": "abgewogen",
+      "konjunktivII": "wöge ab",
+      "auxiliary": "haben",
+      "separablePrefix": "ab",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-c1-einraeumen",
+    "lemma": "einräumen",
+    "level": "C1",
+    "unit": "c1-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "concéder",
+      "admettre"
+    ],
+    "exampleDe": "Man muss zwar einräumen, dass die Kosten hoch sind, dennoch lohnt sich der Schritt.",
+    "exampleFr": "Il faut certes concéder que les coûts sont élevés, mais la démarche en vaut la peine.",
+    "clozeTarget": "einräumen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "räume ein",
+      "praesensDu": "räumst ein",
+      "praesensEr": "räumt ein",
+      "praeteritumIch": "räumte ein",
+      "partizipII": "eingeräumt",
+      "konjunktivII": "räumte ein",
+      "auxiliary": "haben",
+      "separablePrefix": "ein",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c1-entkraeften",
+    "lemma": "entkräften",
+    "level": "C1",
+    "unit": "c1-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "réfuter",
+      "affaiblir un argument"
+    ],
+    "exampleDe": "Der Redner konnte den zentralen Einwand souverän entkräften.",
+    "exampleFr": "L’orateur a su réfuter avec maîtrise l’objection centrale.",
+    "clozeTarget": "entkräften",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "entkräfte",
+      "praesensDu": "entkräftest",
+      "praesensEr": "entkräftet",
+      "praeteritumIch": "entkräftete",
+      "partizipII": "entkräftet",
+      "konjunktivII": "entkräftete",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c1-differenzieren",
+    "lemma": "differenzieren",
+    "level": "C1",
+    "unit": "c1-l4",
+    "pos": "verb",
+    "translationsFr": [
+      "nuancer",
+      "différencier"
+    ],
+    "exampleDe": "Bei einer so vielschichtigen Frage gilt es genau zu differenzieren.",
+    "exampleFr": "Sur une question aussi complexe, il convient de nuancer précisément.",
+    "clozeTarget": "differenzieren",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "differenziere",
+      "praesensDu": "differenzierst",
+      "praesensEr": "differenziert",
+      "praeteritumIch": "differenzierte",
+      "partizipII": "differenziert",
+      "konjunktivII": "differenzierte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c2-nagel",
+    "lemma": "Nagel",
+    "level": "C2",
+    "unit": "c2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "clou (den Nagel auf den Kopf treffen)"
+    ],
+    "exampleDe": "Mit dieser Bemerkung hast du den Nagel auf den Kopf getroffen.",
+    "exampleFr": "Avec cette remarque, tu as mis dans le mille.",
+    "clozeTarget": "Nagel",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Nägel",
+      "genitiveSg": "Nagels",
+      "accusativeSg": "Nagel",
+      "dativeSg": "Nagel",
+      "dativePl": "Nägeln"
+    }
+  },
+  {
+    "id": "lex-c2-bahn",
+    "lemma": "Bahn",
+    "level": "C2",
+    "unit": "c2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "voie (aus der Bahn werfen)"
+    ],
+    "exampleDe": "Ein kleiner Rückschlag wirft ihn nicht so leicht aus der Bahn.",
+    "exampleFr": "Un petit revers ne le déstabilise pas si facilement.",
+    "clozeTarget": "Bahn",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Bahnen",
+      "genitiveSg": "Bahn",
+      "accusativeSg": "Bahn",
+      "dativeSg": "Bahn",
+      "dativePl": "Bahnen"
+    }
+  },
+  {
+    "id": "lex-c2-blatt",
+    "lemma": "Blatt",
+    "level": "C2",
+    "unit": "c2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "feuille (kein Blatt vor den Mund nehmen)"
+    ],
+    "exampleDe": "Sie nimmt in Diskussionen kein Blatt vor den Mund.",
+    "exampleFr": "Dans les discussions, elle ne mâche pas ses mots.",
+    "clozeTarget": "Blatt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Blätter",
+      "genitiveSg": "Blatts",
+      "accusativeSg": "Blatt",
+      "dativeSg": "Blatt",
+      "dativePl": "Blättern"
+    }
+  },
+  {
+    "id": "lex-c2-faden",
+    "lemma": "Faden",
+    "level": "C2",
+    "unit": "c2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "fil (den roten Faden verlieren)"
+    ],
+    "exampleDe": "Selbst bei schwierigen Rückfragen verliert er nie den roten Faden.",
+    "exampleFr": "Même face à des questions difficiles, il ne perd jamais le fil conducteur.",
+    "clozeTarget": "Faden",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Fäden",
+      "genitiveSg": "Fadens",
+      "accusativeSg": "Faden",
+      "dativeSg": "Faden",
+      "dativePl": "Fäden"
+    }
+  },
+  {
+    "id": "lex-c2-grenze",
+    "lemma": "Grenze",
+    "level": "C2",
+    "unit": "c2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "limite (sich in Grenzen halten)"
+    ],
+    "exampleDe": "Meine Begeisterung für bürokratische Formulare hält sich in Grenzen.",
+    "exampleFr": "Mon enthousiasme pour les formulaires administratifs reste très limité.",
+    "clozeTarget": "Grenzen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Grenzen",
+      "genitiveSg": "Grenze",
+      "accusativeSg": "Grenze",
+      "dativeSg": "Grenze",
+      "dativePl": "Grenzen"
+    }
+  },
+  {
+    "id": "lex-c2-punkt",
+    "lemma": "Punkt",
+    "level": "C2",
+    "unit": "c2-l1",
+    "pos": "noun",
+    "translationsFr": [
+      "point (etwas auf den Punkt bringen)"
+    ],
+    "exampleDe": "Es gelingt ihr stets, komplexe Sachverhalte präzise auf den Punkt zu bringen.",
+    "exampleFr": "Elle parvient toujours à résumer avec précision des faits complexes.",
+    "clozeTarget": "Punkt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Punkte",
+      "genitiveSg": "Punktes",
+      "accusativeSg": "Punkt",
+      "dativeSg": "Punkt",
+      "dativePl": "Punkten"
+    }
+  },
+  {
+    "id": "lex-c2-nachvollziehen",
+    "lemma": "nachvollziehen",
+    "level": "C2",
+    "unit": "c2-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "comprendre en profondeur",
+      "suivre un raisonnement"
+    ],
+    "exampleDe": "Deine Skepsis kann ich voll und ganz nachvollziehen.",
+    "exampleFr": "Je comprends tout à fait ton scepticisme.",
+    "clozeTarget": "nachvollziehen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "vollziehe nach",
+      "praesensDu": "vollziehst nach",
+      "praesensEr": "vollzieht nach",
+      "praeteritumIch": "vollzog nach",
+      "partizipII": "nachvollzogen",
+      "konjunktivII": "vollzöge nach",
+      "auxiliary": "haben",
+      "separablePrefix": "nach",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-c2-durchschauen",
+    "lemma": "durchschauen",
+    "level": "C2",
+    "unit": "c2-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "percer à jour",
+      "voir clair dans"
+    ],
+    "exampleDe": "Er hat das rhetorische Manöver auf Anhieb durchschaut.",
+    "exampleFr": "Il a percé à jour la manœuvre rhétorique du premier coup.",
+    "clozeTarget": "durchschaut",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "durchschaue",
+      "praesensDu": "durchschaust",
+      "praesensEr": "durchschaut",
+      "praeteritumIch": "durchschaute",
+      "partizipII": "durchschaut",
+      "konjunktivII": "durchschaute",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c2-unterton",
+    "lemma": "Unterton",
+    "level": "C2",
+    "unit": "c2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "sous-entendu",
+      "nuance de ton"
+    ],
+    "exampleDe": "Der leicht ironische Unterton war kaum zu überhören.",
+    "exampleFr": "Le ton légèrement ironique était difficile à manquer.",
+    "clozeTarget": "Unterton",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Untertöne",
+      "genitiveSg": "Untertons",
+      "accusativeSg": "Unterton",
+      "dativeSg": "Unterton",
+      "dativePl": "Untertönen"
+    }
+  },
+  {
+    "id": "lex-c2-anspielung",
+    "lemma": "Anspielung",
+    "level": "C2",
+    "unit": "c2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "allusion"
+    ],
+    "exampleDe": "Seine subtile Anspielung verstand nur, wer die Vorgeschichte kannte.",
+    "exampleFr": "Seul celui qui connaissait le contexte pouvait comprendre sa subtile allusion.",
+    "clozeTarget": "Anspielung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Anspielungen",
+      "genitiveSg": "Anspielung",
+      "accusativeSg": "Anspielung",
+      "dativeSg": "Anspielung",
+      "dativePl": "Anspielungen"
+    }
+  },
+  {
+    "id": "lex-c2-zuspitzung",
+    "lemma": "Zuspitzung",
+    "level": "C2",
+    "unit": "c2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "radicalisation",
+      "exagération rhétorique"
+    ],
+    "exampleDe": "Die polemische Zuspitzung lenkt vom eigentlichen Kernproblem ab.",
+    "exampleFr": "L’outrance polémique détourne du véritable problème de fond.",
+    "clozeTarget": "Zuspitzung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Zuspitzungen",
+      "genitiveSg": "Zuspitzung",
+      "accusativeSg": "Zuspitzung",
+      "dativeSg": "Zuspitzung",
+      "dativePl": "Zuspitzungen"
+    }
+  },
+  {
+    "id": "lex-c2-tragweite",
+    "lemma": "Tragweite",
+    "level": "C2",
+    "unit": "c2-l2",
+    "pos": "noun",
+    "translationsFr": [
+      "portée",
+      "ampleur"
+    ],
+    "exampleDe": "Viele unterschätzen die gesellschaftliche Tragweite dieser Entwicklung.",
+    "exampleFr": "Beaucoup sous-estiment la portée sociétale de cette évolution.",
+    "clozeTarget": "Tragweite",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Tragweiten",
+      "genitiveSg": "Tragweite",
+      "accusativeSg": "Tragweite",
+      "dativeSg": "Tragweite",
+      "dativePl": "Tragweiten"
+    }
+  },
+  {
+    "id": "lex-c2-relativieren",
+    "lemma": "relativieren",
+    "level": "C2",
+    "unit": "c2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "relativiser"
+    ],
+    "exampleDe": "Die neuen Zahlen relativieren die zunächst alarmistische Prognose.",
+    "exampleFr": "Les nouveaux chiffres relativisent la prévision d’abord alarmiste.",
+    "clozeTarget": "relativieren",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "relativiere",
+      "praesensDu": "relativierst",
+      "praesensEr": "relativiert",
+      "praeteritumIch": "relativierte",
+      "partizipII": "relativiert",
+      "konjunktivII": "relativierte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c2-unterstellen",
+    "lemma": "unterstellen",
+    "level": "C2",
+    "unit": "c2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "prêter une intention",
+      "supposer à tort"
+    ],
+    "exampleDe": "Ich möchte niemandem böse Absichten unterstellen.",
+    "exampleFr": "Je ne voudrais prêter de mauvaises intentions à personne.",
+    "clozeTarget": "unterstellen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "unterstelle",
+      "praesensDu": "unterstellst",
+      "praesensEr": "unterstellt",
+      "praeteritumIch": "unterstellte",
+      "partizipII": "unterstellt",
+      "konjunktivII": "unterstellte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c2-einwenden",
+    "lemma": "einwenden",
+    "level": "C2",
+    "unit": "c2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "objecter"
+    ],
+    "exampleDe": "Dagegen ließe sich freilich einwenden, dass die Datengrundlage dünn ist.",
+    "exampleFr": "On pourrait certes objecter que la base de données est mince.",
+    "clozeTarget": "einwenden",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "wende ein",
+      "praesensDu": "wendest ein",
+      "praesensEr": "wendet ein",
+      "praeteritumIch": "wandte ein",
+      "partizipII": "eingewandt",
+      "konjunktivII": "wandte ein",
+      "auxiliary": "haben",
+      "separablePrefix": "ein",
+      "irregular": true
+    }
+  },
+  {
+    "id": "lex-c2-bewerten",
+    "lemma": "bewerten",
+    "level": "C2",
+    "unit": "c2-l2",
+    "pos": "verb",
+    "translationsFr": [
+      "évaluer",
+      "apprécier de façon critique"
+    ],
+    "exampleDe": "Man sollte polemische Aussagen stets nüchtern und differenziert bewerten.",
+    "exampleFr": "Il convient toujours d’évaluer les déclarations polémiques avec sang-froid et nuance.",
+    "clozeTarget": "bewerten",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "bewerte",
+      "praesensDu": "bewertest",
+      "praesensEr": "bewertet",
+      "praeteritumIch": "bewertete",
+      "partizipII": "bewertet",
+      "konjunktivII": "bewertete",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c2-befund",
+    "lemma": "Befund",
+    "level": "C2",
+    "unit": "c2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "constat",
+      "résultat d’examen"
+    ],
+    "exampleDe": "Der empirische Befund lässt sich nicht ohne Weiteres verallgemeinern.",
+    "exampleFr": "Le constat empirique ne peut pas être généralisé sans précaution.",
+    "clozeTarget": "Befund",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Befunde",
+      "genitiveSg": "Befundes",
+      "accusativeSg": "Befund",
+      "dativeSg": "Befund",
+      "dativePl": "Befunden"
+    }
+  },
+  {
+    "id": "lex-c2-abwaegung",
+    "lemma": "Abwägung",
+    "level": "C2",
+    "unit": "c2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "mise en balance",
+      "arbitrage"
+    ],
+    "exampleDe": "Nach sorgfältiger Abwägung beider Positionen überwiegen die Chancen.",
+    "exampleFr": "Après une mise en balance attentive des deux positions, les opportunités l’emportent.",
+    "clozeTarget": "Abwägung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Abwägungen",
+      "genitiveSg": "Abwägung",
+      "accusativeSg": "Abwägung",
+      "dativeSg": "Abwägung",
+      "dativePl": "Abwägungen"
+    }
+  },
+  {
+    "id": "lex-c2-karenz",
+    "lemma": "Karenz",
+    "level": "C2",
+    "unit": "c2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "congé parental (AT) / délai de carence"
+    ],
+    "exampleDe": "In Österreich spricht man bei der Elternzeit häufig von Karenz.",
+    "exampleFr": "En Autriche, on parle souvent de « Karenz » pour le congé parental.",
+    "clozeTarget": "Karenz",
+    "collocations": [],
+    "wordFamily": [],
+    "regionalVariants": {
+      "DE": "die Elternzeit",
+      "AT": "die Karenz",
+      "CH": "der Elternurlaub"
+    },
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Karenzen",
+      "genitiveSg": "Karenz",
+      "accusativeSg": "Karenz",
+      "dativeSg": "Karenz",
+      "dativePl": "Karenzen"
+    }
+  },
+  {
+    "id": "lex-c2-matura",
+    "lemma": "Matura",
+    "level": "C2",
+    "unit": "c2-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "baccalauréat (AT/CH)"
+    ],
+    "exampleDe": "Nach der Matura studierte sie Germanistik in Zürich.",
+    "exampleFr": "Après le baccalauréat, elle a étudié les lettres allemandes à Zurich.",
+    "clozeTarget": "Matura",
+    "collocations": [],
+    "wordFamily": [],
+    "regionalVariants": {
+      "DE": "das Abitur",
+      "AT": "die Matura",
+      "CH": "die Matura / Maturität"
+    },
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Maturen",
+      "genitiveSg": "Matura",
+      "accusativeSg": "Matura",
+      "dativeSg": "Matura",
+      "dativePl": "Maturen"
+    }
+  },
+  {
+    "id": "lex-c2-synthetisieren",
+    "lemma": "zusammenfassen",
+    "level": "C2",
+    "unit": "c2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "synthétiser",
+      "résumer"
+    ],
+    "exampleDe": "Im Schlussabschnitt fasse ich die divergierenden Quellen prägnant zusammen.",
+    "exampleFr": "Dans la conclusion, je synthétise de manière concise les sources divergentes.",
+    "clozeTarget": "fasse",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "fasse zusammen",
+      "praesensDu": "fasst zusammen",
+      "praesensEr": "fasst zusammen",
+      "praeteritumIch": "fasste zusammen",
+      "partizipII": "zusammengefasst",
+      "konjunktivII": "fasste zusammen",
+      "auxiliary": "haben",
+      "separablePrefix": "zusammen",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c2-verallgemeinern",
+    "lemma": "verallgemeinern",
+    "level": "C2",
+    "unit": "c2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "généraliser"
+    ],
+    "exampleDe": "Einzelbeispiele darf man in einer Analyse nicht unkritisch verallgemeinern.",
+    "exampleFr": "Dans une analyse, il ne faut pas généraliser des cas isolés sans recul.",
+    "clozeTarget": "verallgemeinern",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "verallgemeinere",
+      "praesensDu": "verallgemeinerst",
+      "praesensEr": "verallgemeinert",
+      "praeteritumIch": "verallgemeinerte",
+      "partizipII": "verallgemeinert",
+      "konjunktivII": "verallgemeinerte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c2-beurteilen",
+    "lemma": "beurteilen",
+    "level": "C2",
+    "unit": "c2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "juger",
+      "apprécier"
+    ],
+    "exampleDe": "Ohne Kenntnis der Primärquellen lässt sich die These kaum seriös beurteilen.",
+    "exampleFr": "Sans connaissance des sources primaires, la thèse peut difficilement être jugée sérieusement.",
+    "clozeTarget": "beurteilen",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "beurteile",
+      "praesensDu": "beurteilst",
+      "praesensEr": "beurteilt",
+      "praeteritumIch": "beurteilte",
+      "partizipII": "beurteilt",
+      "konjunktivII": "beurteilte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  },
+  {
+    "id": "lex-c2-untermauern",
+    "lemma": "untermauern",
+    "level": "C2",
+    "unit": "c2-l3",
+    "pos": "verb",
+    "translationsFr": [
+      "étayer",
+      "consolider"
+    ],
+    "exampleDe": "Empirische Belege untermauern diese Einschätzung eindrucksvoll.",
+    "exampleFr": "Des preuves empiriques étayent cette appréciation de manière convaincante.",
+    "clozeTarget": "untermauern",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "untermauere",
+      "praesensDu": "untermauerst",
+      "praesensEr": "untermauert",
+      "praeteritumIch": "untermauerte",
+      "partizipII": "untermauert",
+      "konjunktivII": "untermauerte",
+      "auxiliary": "haben",
+      "irregular": false
+    }
+  }
+]

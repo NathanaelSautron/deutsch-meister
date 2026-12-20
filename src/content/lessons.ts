@@ -1992,8 +1992,37 @@ export const COURSE_WEEKS: WeekPlan[] = [
   },
 ];
 
-export const ALL_LESSONS: LessonData[] = COURSE_WEEKS.flatMap((w) => w.lessons);
+import { ADVANCED_LEVEL_PLANS, ALL_ADVANCED_LESSONS } from './lessons-a2-c2';
+import type { Level } from '../domain/schemas';
+
+export interface LevelSection {
+  level: Level;
+  title: string;
+  subtitle: string;
+  weeks: WeekPlan[];
+}
+
+export const LEVEL_CATALOG: LevelSection[] = [
+  {
+    level: 'A1',
+    title: 'Niveau A1 — Bases et vie quotidienne',
+    subtitle: '4 semaines · 24 leçons guidées pour démarrer solidement',
+    weeks: COURSE_WEEKS,
+  },
+  ...ADVANCED_LEVEL_PLANS,
+];
+
+export const ALL_LESSONS: LessonData[] = [
+  ...COURSE_WEEKS.flatMap((w) => w.lessons),
+  ...ALL_ADVANCED_LESSONS,
+];
 
 export function findLessonById(id: string): LessonData | undefined {
   return ALL_LESSONS.find((l) => l.id === id);
 }
+
+export function getLessonsForLevel(level: Level): LessonData[] {
+  const section = LEVEL_CATALOG.find((s) => s.level === level);
+  return section ? section.weeks.flatMap((w) => w.lessons) : [];
+}
+

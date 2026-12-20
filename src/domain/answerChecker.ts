@@ -353,3 +353,117 @@ export function checkFrenchMeaning(userInput: string, translationsFr: string[]):
 
   return false;
 }
+
+const FR_SENTENCE_STOPWORDS = new Set([
+  ...FR_STOPWORDS,
+  'je',
+  'tu',
+  'il',
+  'elle',
+  'on',
+  'nous',
+  'vous',
+  'ils',
+  'elles',
+  'me',
+  'te',
+  'se',
+  'mon',
+  'ma',
+  'mes',
+  'ton',
+  'ta',
+  'tes',
+  'son',
+  'sa',
+  'ses',
+  'notre',
+  'votre',
+  'leur',
+  'ce',
+  'cette',
+  'ces',
+  'cet',
+  'est',
+  'sont',
+  'et',
+  'ou',
+  'mais',
+  'que',
+  'qui',
+  'pour',
+  'avec',
+  'par',
+  'pas',
+  'ne',
+  'n',
+  'c',
+  'j',
+  'y',
+]);
+
+/**
+ * Évalue la traduction complète d'une phrase allemande en français.
+ * Accepte les formulations naturelles si l'essentiel du sens est bien rendu
+ * (évite le piège de demander un infinitif isolé à la place du sens de la phrase).
+ */
+export function checkFrenchSentenceTranslation(
+  userInput: string,
+  expectedSentenceFr: string,
+  keywordTranslationsFr: string[]
+): { status: AnswerStatus; feedbackFr: string } {
+  const userAllTokens = tokenizeFrench(userInput);
+  if (userAllTokens.length === 0) {
+    return { status: 'wrong', feedbackFr: 'Écris ta traduction de la phrase en français.' };
+  }
+
+  const targetAllTokens = tokenizeFrench(expectedSentenceFr);
+  if (userAllTokens.join(' ') === targetAllTokens.join(' ')) {
+    return { status: 'exact', feedbackFr: 'Exact ! Traduction impeccable.' };
+  }
+
+  const userContent = new Set(userAllTokens.filter((t) => !FR_SENTENCE_STOPWORDS.has(t)));
+  const targetContent = targetAllTokens.filter((t) => !FR_SENTENCE_STOPWORDS.has(t));
+
+  if (targetContent.length === 0) {
+    const ok = checkFrenchMeaning(userInput, keywordTranslationsFr);
+    return ok
+      ? { status: 'exact', feedbackFr: 'Exact !' }
+      : { status: 'wrong', feedbackFr: `Traduction attendue : « ${expectedSentenceFr} ».` };
+  }
+
+  const matched = targetContent.filter((tok) => {
+    if (userContent.has(tok)) return true;
+    // Tolère les variations singulier/pluriel ou conjugaison sur racine >= 4 lettres
+    if (tok.length >= 4) {
+      const stem = tok.slice(0, Math.min(5, tok.length - 1));
+      for (const u of userContent) {
+        if (u.length >= 4 && u.startsWith(stem)) return true;
+      }
+    }
+    return false;
+  });
+
+  const ratio = matched.length / targetContent.length;
+  const hasKeyword = checkFrenchMeaning(userInput, keywordTranslationsFr);
+
+  if (ratio >= 0.65 || (ratio >= 0.5 && hasKeyword && userAllTokens.length >= 2)) {
+    return {
+      status: 'exact',
+      feedbackFr: `Bien traduit ! Formule modèle : « ${expectedSentenceFr} ».`,
+    };
+  }
+
+  if (ratio >= 0.4 || (hasKeyword && userAllTokens.length >= 2)) {
+    return {
+      status: 'almost',
+      feedbackFr: `Presque ! Compare avec la traduction complète : « ${expectedSentenceFr} ».`,
+    };
+  }
+
+  return {
+    status: 'wrong',
+    feedbackFr: `Pas tout à fait. Traduction attendue : « ${expectedSentenceFr} ».`,
+  };
+}
+

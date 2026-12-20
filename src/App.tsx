@@ -75,7 +75,15 @@ export function App() {
             placementDone: true,
           });
           if (startLessonOneImmediately) {
-            setAutoLaunchLessonId('s1-l1');
+            const firstByLevel: Record<string, string> = {
+              A1: 's1-l1',
+              A2: 'a2-l1',
+              B1: 'b1-l1',
+              B2: 'b2-l1',
+              C1: 'c1-l1',
+              C2: 'c2-l1',
+            };
+            setAutoLaunchLessonId(firstByLevel[estimatedLevel] ?? 's1-l1');
           }
         }}
       />

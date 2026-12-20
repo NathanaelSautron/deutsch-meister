@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import type { FsrsCard } from '../domain/fsrs';
+import { createNewFsrsCard, type FsrsCard } from '../domain/fsrs';
 import {
   migrateLegacyMasteryRecord,
   recordMasteryAttempt,
@@ -231,6 +231,7 @@ export function todayIso(): string {
 }
 
 export async function getOrCreateProfile(): Promise<UserProfileRecord> {
+  await ensureMemoryHydrated();
   const existing = await db.profile.get('default');
   if (existing) return { ...DEFAULT_PROFILE, ...existing };
   await db.profile.put(DEFAULT_PROFILE);
@@ -240,22 +241,85 @@ export async function getOrCreateProfile(): Promise<UserProfileRecord> {
 export async function patchProfile(
   patch: Partial<Omit<UserProfileRecord, 'id'>>
 ): Promise<UserProfileRecord> {
-  return db.transaction('rw', db.profile, async () => {
+  const updated = await db.transaction('rw', db.profile, async () => {
     const current = await getOrCreateProfile();
-    const updated: UserProfileRecord = { ...current, ...patch, id: 'default' };
-    await db.profile.put(updated);
-    return updated;
+    const next: UserProfileRecord = { ...current, ...patch, id: 'default' };
+    await db.profile.put(next);
+    return next;
   });
+  void syncMemoryMirror();
+  return updated;
+}
+
+const LOCAL_MIRROR_KEY = 'deutschmeister_memory_mirror_v1';
+let mirrorHydrated = false;
+
+export async function syncMemoryMirror(): Promise<void> {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    const bundle = await exportAllProgress();
+    // Exclure les enregistrements audio volumineux du miroir localStorage (gardés dans IndexedDB)
+    const compact = { ...bundle, recordings: [] };
+    window.localStorage.setItem(LOCAL_MIRROR_KEY, JSON.stringify(compact));
+  } catch {
+    // Ignore si quota localStorage saturé
+  }
+}
+
+export async function ensureMemoryHydrated(): Promise<void> {
+  if (mirrorHydrated || typeof window === 'undefined' || !window.localStorage) return;
+  mirrorHydrated = true;
+  try {
+    const existingProfile = await db.profile.get('default');
+    const existingCards = await db.fsrsCards.count();
+    if (existingProfile || existingCards > 0) return;
+
+    const raw = window.localStorage.getItem(LOCAL_MIRROR_KEY);
+    if (!raw) return;
+    const bundle = JSON.parse(raw) as ExportBundle;
+    if (bundle?.profile) {
+      await importAllProgress(bundle);
+    }
+  } catch {
+    // Ignore si miroir indisponible
+  }
+}
+
+/**
+ * Inscrit immédiatement les mots découverts en leçon dans la mémoire de répétition espacée
+ * (sans doublon), afin qu'ils apparaissent dans Réviser avec un vrai suivi FSRS.
+ */
+export async function seedCardsForLexemes(lexemeIds: string[]): Promise<void> {
+  const now = Date.now();
+  const dirs: FsrsCard['direction'][] = ['de_to_fr', 'cloze', 'audio_to_de', 'fr_to_de'];
+  const existing = await db.fsrsCards.toArray();
+  const existingIds = new Set(existing.map((c) => c.id));
+  const toInsert: FsrsCard[] = [];
+  for (const lexId of lexemeIds) {
+    for (const dir of dirs) {
+      const id = `${lexId}::${dir}`;
+      if (!existingIds.has(id)) {
+        toInsert.push(createNewFsrsCard(id, lexId, dir, now));
+      }
+    }
+  }
+  if (toInsert.length > 0) {
+    await db.fsrsCards.bulkPut(toInsert);
+    void syncMemoryMirror();
+  }
 }
 
 export async function markLexemesPresented(lexemeIds: string[]): Promise<UserProfileRecord> {
-  return db.transaction('rw', db.profile, async () => {
+  const result = await db.transaction('rw', db.profile, async () => {
     const current = await getOrCreateProfile();
     const merged = Array.from(new Set([...(current.presentedLexemeIds ?? []), ...lexemeIds]));
     const updated: UserProfileRecord = { ...current, presentedLexemeIds: merged };
     await db.profile.put(updated);
     return updated;
   });
+  await seedCardsForLexemes(lexemeIds);
+  void syncMemoryMirror();
+  return result;
 }
 
 export async function saveLessonProgress(
@@ -374,6 +438,7 @@ export async function recordDailyActivity(partial: {
       points: profile.points + (partial.pointsEarned ?? 0),
     };
     await db.profile.put(updated);
+    void syncMemoryMirror();
     return updated;
   });
 }
