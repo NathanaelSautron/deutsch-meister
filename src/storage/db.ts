@@ -15,6 +15,7 @@ export interface UserProfileRecord {
   id: 'default';
   estimatedLevel: Level;
   placementDone: boolean;
+  onboardingCompleted?: boolean;
   dailyMinutes: 10 | 20 | 45 | 60;
   daysPerWeek: number;
   capitalizationMode: CapitalizationMode;
@@ -22,6 +23,7 @@ export interface UserProfileRecord {
   uiLanguage: 'fr' | 'de';
   speechRate: number;
   autoPlayAudio: boolean;
+  soundEffectsEnabled?: boolean;
   targetExamLevel: Level;
   targetExamDate: string;
   streakDays: number;
@@ -30,6 +32,8 @@ export interface UserProfileRecord {
   points: number;
   badges: string[];
   completedLessonIds?: string[];
+  /** Mots déjà présentés à l'utilisateur : aucun mot n'est interrogé avant d'être présenté. */
+  presentedLexemeIds?: string[];
   declensionHeatmap: Record<string, { attempts: number; errors: number }>;
 }
 
@@ -42,7 +46,6 @@ export interface ErrorLogRecord {
   actual: string;
   explanation: string;
   resolved: boolean;
-  /** Jours locaux distincts où l'utilisateur a réussi l'exercice en mode « Refaire mes erreurs ». */
   successDates?: string[];
 }
 
@@ -57,22 +60,20 @@ export interface SpeakingRecordingRecord {
 
 export interface JournalEntryRecord {
   id: string;
-  date: string; // YYYY-MM-DD local
+  date: string;
   textDe: string;
   taskTitle?: string;
   wordCount: number;
 }
 
 export interface DailyActivityRecord {
-  date: string; // YYYY-MM-DD local
+  date: string;
   speakingSeconds: number;
   exercisesCompleted: number;
   reviewsCompleted: number;
   writingCompleted: boolean;
   sessionCompleted: boolean;
-  /** Mots nouveaux découverts aujourd'hui (limite stricte de 10 mots/jour). */
   newLexemeIdsToday?: string[];
-  /** Étapes réellement accomplies dans la séance du jour. */
   completedSteps?: {
     vocab?: boolean;
     grammar?: boolean;
@@ -95,6 +96,13 @@ export interface ReadingSummaryRecord {
   updatedAt: number;
 }
 
+export interface LessonProgressRecord {
+  lessonId: string;
+  stepIndex: number; // 0..6 (7 étapes)
+  itemIndex: number; // position exacte dans l'étape
+  updatedAt: number;
+}
+
 export class DeutschMeisterDB extends Dexie {
   profile!: Table<UserProfileRecord, string>;
   fsrsCards!: Table<FsrsCard, string>;
@@ -106,6 +114,7 @@ export class DeutschMeisterDB extends Dexie {
   dailyLogs!: Table<DailyActivityRecord, string>;
   storyChoices!: Table<StoryChoiceRecord, string>;
   readingSummaries!: Table<ReadingSummaryRecord, string>;
+  lessonProgress!: Table<LessonProgressRecord, string>;
 
   constructor() {
     super('DeutschMeisterDB');
@@ -135,14 +144,12 @@ export class DeutschMeisterDB extends Dexie {
         readingSummaries: 'readingId',
       })
       .upgrade(async (tx) => {
-        // Migration non destructive v1 -> v2 : regrouper mastery par jour local
         const masteryTable = tx.table('mastery');
         const allMastery = (await masteryTable.toArray()) as LegacyMasteryRecord[];
         for (const rec of allMastery) {
           await masteryTable.put(migrateLegacyMasteryRecord(rec));
         }
 
-        // Initialiser successDates sur les erreurs existantes
         const errorsTable = tx.table('errors');
         const allErrors = (await errorsTable.toArray()) as ErrorLogRecord[];
         for (const err of allErrors) {
@@ -154,6 +161,41 @@ export class DeutschMeisterDB extends Dexie {
           }
         }
       });
+
+    this.version(3)
+      .stores({
+        profile: 'id',
+        fsrsCards: 'id, lexemeId, due, state',
+        mastery: 'conceptId',
+        errors: 'id, date, category, resolved',
+        recordings: 'id, date, promptId',
+        journal: 'id, date',
+        goetheAttempts: 'id, level, module, date',
+        dailyLogs: 'date',
+        storyChoices: 'episodeId',
+        readingSummaries: 'readingId',
+        lessonProgress: 'lessonId',
+      })
+      .upgrade(async (tx) => {
+        // Marquer comme présentés les mots qui ont déjà été révisés en v1/v2
+        const cardsTable = tx.table('fsrsCards');
+        const profileTable = tx.table('profile');
+        const existingProfile = (await profileTable.get('default')) as UserProfileRecord | undefined;
+        if (existingProfile) {
+          const seenCards = (await cardsTable.toArray()) as FsrsCard[];
+          const alreadyReviewed = new Set(
+            seenCards.filter((c) => c.reps > 0).map((c) => c.lexemeId)
+          );
+          const merged = Array.from(
+            new Set([...(existingProfile.presentedLexemeIds ?? []), ...alreadyReviewed])
+          );
+          await profileTable.put({
+            ...existingProfile,
+            presentedLexemeIds: merged,
+            soundEffectsEnabled: existingProfile.soundEffectsEnabled ?? true,
+          });
+        }
+      });
   }
 }
 
@@ -163,13 +205,15 @@ export const DEFAULT_PROFILE: UserProfileRecord = {
   id: 'default',
   estimatedLevel: 'A1',
   placementDone: false,
-  dailyMinutes: 45,
+  onboardingCompleted: false,
+  dailyMinutes: 20,
   daysPerWeek: 6,
   capitalizationMode: 'strict',
   darkMode: false,
   uiLanguage: 'fr',
   speechRate: 0.9,
   autoPlayAudio: true,
+  soundEffectsEnabled: true,
   targetExamLevel: 'B1',
   targetExamDate: '2027-12-01',
   streakDays: 0,
@@ -178,6 +222,7 @@ export const DEFAULT_PROFILE: UserProfileRecord = {
   points: 0,
   badges: [],
   completedLessonIds: [],
+  presentedLexemeIds: [],
   declensionHeatmap: {},
 };
 
@@ -192,10 +237,6 @@ export async function getOrCreateProfile(): Promise<UserProfileRecord> {
   return DEFAULT_PROFILE;
 }
 
-/**
- * Met à jour uniquement les champs demandés dans IndexedDB (évite d'écraser
- * points, série ou heatmap avec une copie périmée en mémoire).
- */
 export async function patchProfile(
   patch: Partial<Omit<UserProfileRecord, 'id'>>
 ): Promise<UserProfileRecord> {
@@ -205,6 +246,37 @@ export async function patchProfile(
     await db.profile.put(updated);
     return updated;
   });
+}
+
+export async function markLexemesPresented(lexemeIds: string[]): Promise<UserProfileRecord> {
+  return db.transaction('rw', db.profile, async () => {
+    const current = await getOrCreateProfile();
+    const merged = Array.from(new Set([...(current.presentedLexemeIds ?? []), ...lexemeIds]));
+    const updated: UserProfileRecord = { ...current, presentedLexemeIds: merged };
+    await db.profile.put(updated);
+    return updated;
+  });
+}
+
+export async function saveLessonProgress(
+  lessonId: string,
+  stepIndex: number,
+  itemIndex: number
+): Promise<void> {
+  await db.lessonProgress.put({
+    lessonId,
+    stepIndex,
+    itemIndex,
+    updatedAt: Date.now(),
+  });
+}
+
+export async function getLessonProgress(lessonId: string): Promise<LessonProgressRecord | undefined> {
+  return db.lessonProgress.get(lessonId);
+}
+
+export async function clearLessonProgress(lessonId: string): Promise<void> {
+  await db.lessonProgress.delete(lessonId);
 }
 
 export async function getTodayLog(): Promise<DailyActivityRecord> {
@@ -340,7 +412,7 @@ export async function recordConceptScore(conceptId: string, isCorrectOrScore: bo
 }
 
 export interface ExportBundle {
-  schemaVersion: 1 | 2;
+  schemaVersion: 1 | 2 | 3;
   exportedAt: string;
   profile: UserProfileRecord;
   fsrsCards: FsrsCard[];
@@ -352,11 +424,12 @@ export interface ExportBundle {
   dailyLogs: DailyActivityRecord[];
   storyChoices: StoryChoiceRecord[];
   readingSummaries?: ReadingSummaryRecord[];
+  lessonProgress?: LessonProgressRecord[];
 }
 
 export async function exportAllProgress(): Promise<ExportBundle> {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     exportedAt: new Date().toISOString(),
     profile: await getOrCreateProfile(),
     fsrsCards: await db.fsrsCards.toArray(),
@@ -368,11 +441,16 @@ export async function exportAllProgress(): Promise<ExportBundle> {
     dailyLogs: await db.dailyLogs.toArray(),
     storyChoices: await db.storyChoices.toArray(),
     readingSummaries: await db.readingSummaries.toArray(),
+    lessonProgress: await db.lessonProgress.toArray(),
   };
 }
 
 export async function importAllProgress(bundle: ExportBundle): Promise<void> {
-  if (!bundle || (bundle.schemaVersion !== 1 && bundle.schemaVersion !== 2) || !bundle.profile) {
+  if (
+    !bundle ||
+    (bundle.schemaVersion !== 1 && bundle.schemaVersion !== 2 && bundle.schemaVersion !== 3) ||
+    !bundle.profile
+  ) {
     throw new Error('Fichier de sauvegarde invalide ou version non reconnue.');
   }
   await db.transaction(
@@ -388,6 +466,7 @@ export async function importAllProgress(bundle: ExportBundle): Promise<void> {
       db.dailyLogs,
       db.storyChoices,
       db.readingSummaries,
+      db.lessonProgress,
     ],
     async () => {
       await db.profile.put({ ...DEFAULT_PROFILE, ...bundle.profile, id: 'default' });
@@ -410,6 +489,9 @@ export async function importAllProgress(bundle: ExportBundle): Promise<void> {
       if (bundle.storyChoices?.length) await db.storyChoices.bulkPut(bundle.storyChoices);
       if (bundle.readingSummaries?.length) {
         await db.readingSummaries.bulkPut(bundle.readingSummaries);
+      }
+      if (bundle.lessonProgress?.length) {
+        await db.lessonProgress.bulkPut(bundle.lessonProgress);
       }
     }
   );

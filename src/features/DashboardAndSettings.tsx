@@ -290,6 +290,16 @@ export const DashboardAndSettings: React.FC<DashboardProps> = ({
             </label>
 
             <label className="flex items-center justify-between gap-2">
+              <span>Sons discrets de réussite</span>
+              <input
+                type="checkbox"
+                checked={profile.soundEffectsEnabled ?? true}
+                onChange={(e) => void onUpdateProfile({ soundEffectsEnabled: e.target.checked })}
+                className="w-5 h-5"
+              />
+            </label>
+
+            <label className="flex items-center justify-between gap-2">
               <span>Examen visé</span>
               <select
                 value={profile.targetExamLevel}

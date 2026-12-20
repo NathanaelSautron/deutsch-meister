@@ -1,44 +1,168 @@
 /**
- * Moteur audio :
- * - Priorité aux fichiers audio locaux s'ils existent
- * - Repli sur Web Speech API (voix allemande de-DE / de-AT / de-CH) à vitesse réglable
- * - Enregistrement micro local (MediaRecorder) pour comparaison personnelle, sans fausse note.
+ * Moteur audio amélioré :
+ * - Priorité aux enregistrements réels dans `${import.meta.env.BASE_URL}audio/`
+ * - Sélection de la meilleure voix allemande après `voiceschanged`
+ * - Ne lit JAMAIS de l'allemand avec une voix française : signale l'absence de voix allemande
+ * - Sons discrets de réussite (Web Audio API), désactivables
  */
 
-export function speakGerman(
+export interface SpeakResult {
+  ok: boolean;
+  reason?: 'no_speech_api' | 'no_german_voice';
+}
+
+let cachedGermanVoice: SpeechSynthesisVoice | null = null;
+let voicesInitialized = false;
+
+function scoreGermanVoice(v: SpeechSynthesisVoice, preferredLang: string): number {
+  const lang = v.lang.toLowerCase();
+  if (!lang.startsWith('de')) return -1;
+  let score = 10;
+  if (lang === preferredLang.toLowerCase()) score += 20;
+  if (lang === 'de-de') score += 10;
+  if (/google|microsoft|anna|helena|petra|katja|natural|online/i.test(v.name)) score += 15;
+  if (v.localService) score += 3;
+  return score;
+}
+
+export function findBestGermanVoice(preferredLang = 'de-DE'): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return cachedGermanVoice;
+
+  let best: SpeechSynthesisVoice | null = null;
+  let bestScore = -1;
+  for (const v of voices) {
+    const s = scoreGermanVoice(v, preferredLang);
+    if (s > bestScore) {
+      bestScore = s;
+      best = v;
+    }
+  }
+  cachedGermanVoice = best;
+  voicesInitialized = true;
+  return best;
+}
+
+export function waitForGermanVoice(timeoutMs = 600): Promise<SpeechSynthesisVoice | null> {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return Promise.resolve(null);
+  }
+  const immediate = findBestGermanVoice();
+  if (immediate || (voicesInitialized && window.speechSynthesis.getVoices().length > 0)) {
+    return Promise.resolve(immediate);
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.speechSynthesis.removeEventListener?.('voiceschanged', onVoices);
+      resolve(findBestGermanVoice());
+    };
+    const onVoices = () => finish();
+    window.speechSynthesis.addEventListener?.('voiceschanged', onVoices);
+    window.setTimeout(finish, timeoutMs);
+  });
+}
+
+export async function speakGermanAsync(
   text: string,
   options?: { rate?: number; lang?: 'de-DE' | 'de-AT' | 'de-CH'; audioFile?: string }
-): void {
+): Promise<SpeakResult> {
   const rate = options?.rate ?? 0.9;
   const lang = options?.lang ?? 'de-DE';
 
   if (options?.audioFile) {
-    const audio = new Audio(options.audioFile);
-    audio.playbackRate = rate;
-    audio.play().catch(() => {
-      speakWithWebSpeech(text, rate, lang);
-    });
-    return;
+    const base = import.meta.env.BASE_URL || '/';
+    const cleanFile = options.audioFile.replace(/^\/+/, '');
+    const url = `${base}audio/${cleanFile}`;
+    try {
+      const audio = new Audio(url);
+      audio.playbackRate = rate;
+      await audio.play();
+      return { ok: true };
+    } catch {
+      // Repli sur la voix allemande du navigateur
+    }
   }
 
-  speakWithWebSpeech(text, rate, lang);
-}
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return { ok: false, reason: 'no_speech_api' };
+  }
 
-function speakWithWebSpeech(text: string, rate: number, lang: string): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  const voice = await waitForGermanVoice();
+  if (!voice) {
+    // Ne jamais lire de l'allemand avec une voix française !
+    return { ok: false, reason: 'no_german_voice' };
+  }
+
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = lang;
-  utterance.rate = Math.max(0.5, Math.min(1.5, rate));
-
-  const voices = window.speechSynthesis.getVoices();
-  const preferred =
-    voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith('de'));
-  if (preferred) {
-    utterance.voice = preferred;
-  }
+  utterance.lang = voice.lang || lang;
+  utterance.voice = voice;
+  utterance.rate = Math.max(0.55, Math.min(1.4, rate));
   window.speechSynthesis.speak(utterance);
+  return { ok: true };
+}
+
+export function speakGerman(
+  text: string,
+  options?: {
+    rate?: number;
+    lang?: 'de-DE' | 'de-AT' | 'de-CH';
+    audioFile?: string;
+    onNoGermanVoice?: () => void;
+  }
+): void {
+  void speakGermanAsync(text, options).then((res) => {
+    if (!res.ok && res.reason === 'no_german_voice' && options?.onNoGermanVoice) {
+      options.onNoGermanVoice();
+    }
+  });
+}
+
+/**
+ * Petit son discret de réussite (désactivable et silencieux si reduced-motion).
+ */
+export function playFeedbackChime(kind: 'success' | 'almost' | 'error', enabled = true): void {
+  if (!enabled || typeof window === 'undefined') return;
+  const AudioCtx =
+    window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) return;
+
+  try {
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    const now = ctx.currentTime;
+    gain.gain.setValueAtTime(0.06, now);
+    if (kind === 'success') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now); // C5
+      osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } else if (kind === 'almost') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.start(now);
+      osc.stop(now + 0.19);
+    }
+  } catch {
+    // Ignore si l'audio est bloqué avant interaction
+  }
 }
 
 export async function blobToDataUrl(blob: Blob): Promise<string> {

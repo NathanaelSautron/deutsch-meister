@@ -1,29 +1,154 @@
 [
   {
+    "id": "lex-a1-hallo",
+    "lemma": "Hallo",
+    "level": "A1",
+    "unit": "s1-l1",
+    "pos": "phrase",
+    "translationsFr": [
+      "bonjour",
+      "salut"
+    ],
+    "exampleDe": "Hallo! Wie heißt du?",
+    "exampleFr": "Salut ! Comment tu t’appelles ?",
+    "clozeTarget": "Hallo",
+    "collocations": [],
+    "wordFamily": [],
+    "regionalVariants": {
+      "DE": "Hallo!",
+      "AT": "Servus! / Grüß Gott!",
+      "CH": "Grüezi!"
+    },
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-tschuess",
+    "lemma": "Tschüss",
+    "level": "A1",
+    "unit": "s1-l1",
+    "pos": "phrase",
+    "translationsFr": [
+      "au revoir",
+      "salut"
+    ],
+    "exampleDe": "Tschüss! Bis morgen!",
+    "exampleFr": "Au revoir ! À demain !",
+    "clozeTarget": "Tschüss",
+    "collocations": [],
+    "wordFamily": [],
+    "regionalVariants": {
+      "DE": "Tschüss!",
+      "AT": "Baba! / Servus!",
+      "CH": "Ade! / Tschüss!"
+    },
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-ja",
+    "lemma": "ja",
+    "level": "A1",
+    "unit": "s1-l1",
+    "pos": "adv",
+    "translationsFr": [
+      "oui"
+    ],
+    "exampleDe": "Ja, ich komme aus Frankreich.",
+    "exampleFr": "Oui, je viens de France.",
+    "clozeTarget": "Ja",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-nein",
+    "lemma": "nein",
+    "level": "A1",
+    "unit": "s1-l1",
+    "pos": "adv",
+    "translationsFr": [
+      "non"
+    ],
+    "exampleDe": "Nein, ich wohne in Lyon.",
+    "exampleFr": "Non, j’habite à Lyon.",
+    "clozeTarget": "Nein",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-bitte",
+    "lemma": "bitte",
+    "level": "A1",
+    "unit": "s1-l1",
+    "pos": "phrase",
+    "translationsFr": [
+      "s'il vous plaît",
+      "s'il te plaît",
+      "de rien"
+    ],
+    "exampleDe": "Einen Kaffee, bitte!",
+    "exampleFr": "Un café, s’il vous plaît !",
+    "clozeTarget": "bitte",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-danke",
+    "lemma": "danke",
+    "level": "A1",
+    "unit": "s1-l1",
+    "pos": "phrase",
+    "translationsFr": [
+      "merci"
+    ],
+    "exampleDe": "Danke schön! Das ist sehr nett.",
+    "exampleFr": "Merci beaucoup ! C’est très gentil.",
+    "clozeTarget": "Danke",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
     "id": "lex-a1-name",
     "lemma": "Name",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l1",
     "pos": "noun",
     "translationsFr": [
       "nom",
-      "prénom (dans l'usage courant)"
+      "prénom"
     ],
     "exampleDe": "Mein Name ist Lukas.",
-    "exampleFr": "Je m'appelle Lukas (mon nom est Lukas).",
-    "collocations": [
-      "Wie ist Ihr Name?",
-      "mit Namen"
-    ],
+    "exampleFr": "Je m’appelle Lukas (mon nom est Lukas).",
+    "clozeTarget": "Name",
+    "collocations": [],
     "wordFamily": [
       "der Vorname",
-      "der Nachname",
-      "nennen"
+      "der Nachname"
     ],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et cas vérifiés dans noms.csv ; exemple généré par IA, à vérifier"
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
     },
     "noun": {
       "gender": "der",
@@ -33,14 +158,49 @@
       "dativeSg": "Namen",
       "dativePl": "Namen",
       "nDeclension": true
+    }
+  },
+  {
+    "id": "lex-a1-heissen",
+    "lemma": "heißen",
+    "level": "A1",
+    "unit": "s1-l1",
+    "pos": "verb",
+    "translationsFr": [
+      "s'appeler",
+      "signifier"
+    ],
+    "exampleDe": "Ich heiße Clara.",
+    "exampleFr": "Je m’appelle Clara.",
+    "clozeTarget": "heiße",
+    "collocations": [],
+    "wordFamily": [],
+    "regionalVariants": {
+      "DE": "heißen",
+      "AT": "heißen",
+      "CH": "heissen (pas de ß en Suisse)"
     },
-    "clozeTarget": "Name"
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/verbes.csv",
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
+    },
+    "verb": {
+      "praesensIch": "heiße",
+      "praesensDu": "heißt",
+      "praesensEr": "heißt",
+      "praeteritumIch": "hieß",
+      "partizipII": "geheißen",
+      "konjunktivII": "hieße",
+      "auxiliary": "haben",
+      "irregular": true
+    }
   },
   {
     "id": "lex-a1-tag",
     "lemma": "Tag",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l2",
     "pos": "noun",
     "translationsFr": [
       "jour",
@@ -48,25 +208,18 @@
     ],
     "exampleDe": "Guten Tag! Wie geht es Ihnen?",
     "exampleFr": "Bonjour ! Comment allez-vous ?",
-    "collocations": [
-      "Guten Tag!",
-      "jeden Tag",
-      "einen schönen Tag"
-    ],
-    "wordFamily": [
-      "täglich",
-      "der Geburtstag",
-      "der Alltag"
-    ],
+    "clozeTarget": "Tag",
+    "collocations": [],
+    "wordFamily": [],
     "regionalVariants": {
-      "DE": "Guten Tag! / Hallo!",
-      "AT": "Grüß Gott! / Servus!",
-      "CH": "Grüezi! (en Suisse alémanique)"
+      "DE": "Guten Tag!",
+      "AT": "Grüß Gott!",
+      "CH": "Grüezi!"
     },
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et cas vérifiés dans noms.csv"
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
     },
     "noun": {
       "gender": "der",
@@ -75,33 +228,26 @@
       "accusativeSg": "Tag",
       "dativeSg": "Tag",
       "dativePl": "Tagen"
-    },
-    "clozeTarget": "Tag"
+    }
   },
   {
     "id": "lex-a1-morgen",
     "lemma": "Morgen",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l2",
     "pos": "noun",
     "translationsFr": [
       "matin"
     ],
-    "exampleDe": "Guten Morgen! Trinkst du Kaffee?",
-    "exampleFr": "Bonjour (le matin) ! Tu bois du café ?",
-    "collocations": [
-      "Guten Morgen!",
-      "am Morgen",
-      "heute Morgen"
-    ],
-    "wordFamily": [
-      "morgen (demain)",
-      "morgens"
-    ],
+    "exampleDe": "Guten Morgen! Hast du Zeit?",
+    "exampleFr": "Bonjour (le matin) ! Tu as le temps ?",
+    "clozeTarget": "Morgen",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
     },
     "noun": {
       "gender": "der",
@@ -110,34 +256,27 @@
       "accusativeSg": "Morgen",
       "dativeSg": "Morgen",
       "dativePl": "Morgen"
-    },
-    "clozeTarget": "Morgen"
+    }
   },
   {
     "id": "lex-a1-abend",
     "lemma": "Abend",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l2",
     "pos": "noun",
     "translationsFr": [
       "soir",
       "soirée"
     ],
     "exampleDe": "Guten Abend! Ich lerne heute Abend Deutsch.",
-    "exampleFr": "Bonsoir ! J'apprends l'allemand ce soir.",
-    "collocations": [
-      "Guten Abend!",
-      "am Abend",
-      "heute Abend"
-    ],
-    "wordFamily": [
-      "abends",
-      "das Abendessen"
-    ],
+    "exampleFr": "Bonsoir ! J’apprends l’allemand ce soir.",
+    "clozeTarget": "Abend",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
     },
     "noun": {
       "gender": "der",
@@ -146,33 +285,26 @@
       "accusativeSg": "Abend",
       "dativeSg": "Abend",
       "dativePl": "Abenden"
-    },
-    "clozeTarget": "Abend"
+    }
   },
   {
     "id": "lex-a1-woche",
     "lemma": "Woche",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l2",
     "pos": "noun",
     "translationsFr": [
       "semaine"
     ],
     "exampleDe": "Die Woche hat sieben Tage.",
     "exampleFr": "La semaine compte sept jours.",
-    "collocations": [
-      "diese Woche",
-      "nächste Woche",
-      "pro Woche"
-    ],
-    "wordFamily": [
-      "das Wochenende",
-      "der Wochentag"
-    ],
+    "clozeTarget": "Woche",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
       "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
     },
     "noun": {
       "gender": "die",
@@ -181,690 +313,26 @@
       "accusativeSg": "Woche",
       "dativeSg": "Woche",
       "dativePl": "Wochen"
-    },
-    "clozeTarget": "Woche"
-  },
-  {
-    "id": "lex-a1-stadt",
-    "lemma": "Stadt",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "ville"
-    ],
-    "exampleDe": "Die Stadt ist groß und schön.",
-    "exampleFr": "La ville est grande et belle.",
-    "collocations": [
-      "in der Stadt",
-      "eine große Stadt"
-    ],
-    "wordFamily": [
-      "die Hauptstadt",
-      "die Altstadt",
-      "der Stadtplan"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "die",
-      "plural": "Städte",
-      "genitiveSg": "Stadt",
-      "accusativeSg": "Stadt",
-      "dativeSg": "Stadt",
-      "dativePl": "Städten"
-    },
-    "clozeTarget": "Stadt"
-  },
-  {
-    "id": "lex-a1-land",
-    "lemma": "Land",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "pays",
-      "campagne"
-    ],
-    "exampleDe": "Aus welchem Land kommst du?",
-    "exampleFr": "De quel pays viens-tu ?",
-    "collocations": [
-      "auf dem Land",
-      "in einem anderen Land"
-    ],
-    "wordFamily": [
-      "Deutschland",
-      "das Ausland",
-      "die Landschaft"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "das",
-      "plural": "Länder",
-      "genitiveSg": "Landes",
-      "accusativeSg": "Land",
-      "dativeSg": "Land",
-      "dativePl": "Ländern"
-    },
-    "clozeTarget": "Land"
-  },
-  {
-    "id": "lex-a1-sprache",
-    "lemma": "Sprache",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "langue"
-    ],
-    "exampleDe": "Ich lerne eine neue Sprache.",
-    "exampleFr": "J'apprends une nouvelle langue.",
-    "collocations": [
-      "eine Sprache sprechen",
-      "die Muttersprache",
-      "die Fremdsprache"
-    ],
-    "wordFamily": [
-      "sprechen",
-      "der Sprachkurs",
-      "das Gespräch"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "die",
-      "plural": "Sprachen",
-      "genitiveSg": "Sprache",
-      "accusativeSg": "Sprache",
-      "dativeSg": "Sprache",
-      "dativePl": "Sprachen"
-    },
-    "clozeTarget": "Sprache"
-  },
-  {
-    "id": "lex-a1-freund",
-    "lemma": "Freund",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "ami",
-      "petit ami"
-    ],
-    "exampleDe": "Mein Freund wohnt in Hamburg.",
-    "exampleFr": "Mon ami habite à Hambourg.",
-    "collocations": [
-      "ein guter Freund",
-      "Freunde treffen"
-    ],
-    "wordFamily": [
-      "die Freundin",
-      "die Freundschaft",
-      "freundlich"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "der",
-      "plural": "Freunde",
-      "genitiveSg": "Freundes",
-      "accusativeSg": "Freund",
-      "dativeSg": "Freund",
-      "dativePl": "Freunden"
-    },
-    "clozeTarget": "Freund"
-  },
-  {
-    "id": "lex-a1-freundin",
-    "lemma": "Freundin",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "amie",
-      "petite amie"
-    ],
-    "exampleDe": "Meine Freundin spricht gut Deutsch.",
-    "exampleFr": "Mon amie parle bien allemand.",
-    "collocations": [
-      "eine gute Freundin",
-      "meine beste Freundin"
-    ],
-    "wordFamily": [
-      "der Freund",
-      "die Freundschaft"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "die",
-      "plural": "Freundinnen",
-      "genitiveSg": "Freundin",
-      "accusativeSg": "Freundin",
-      "dativeSg": "Freundin",
-      "dativePl": "Freundinnen"
-    },
-    "clozeTarget": "Freundin"
-  },
-  {
-    "id": "lex-a1-haus",
-    "lemma": "Haus",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "maison"
-    ],
-    "exampleDe": "Das Haus ist alt, aber hell.",
-    "exampleFr": "La maison est vieille, mais lumineuse.",
-    "collocations": [
-      "zu Hause (à la maison)",
-      "nach Hause (vers la maison)"
-    ],
-    "wordFamily": [
-      "die Haustür",
-      "die Hausaufgabe",
-      "der Haushalt"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "das",
-      "plural": "Häuser",
-      "genitiveSg": "Hauses",
-      "accusativeSg": "Haus",
-      "dativeSg": "Haus",
-      "dativePl": "Häusern"
-    },
-    "clozeTarget": "Haus"
-  },
-  {
-    "id": "lex-a1-haustuer",
-    "lemma": "Haustür",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "porte d'entrée"
-    ],
-    "exampleDe": "Die Haustür ist offen.",
-    "exampleFr": "La porte d'entrée est ouverte.",
-    "compoundParts": [
-      {
-        "part": "Haus",
-        "meaning": "maison (das Haus)"
-      },
-      {
-        "part": "Tür",
-        "meaning": "porte (die Tür → donne le genre féminin)"
-      }
-    ],
-    "collocations": [
-      "an der Haustür",
-      "die Haustür öffnen"
-    ],
-    "wordFamily": [
-      "das Haus",
-      "die Tür"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv ; cité dans memo_grammaire_A1_B1.md"
-    },
-    "noun": {
-      "gender": "die",
-      "plural": "Haustüren",
-      "genitiveSg": "Haustür",
-      "accusativeSg": "Haustür",
-      "dativeSg": "Haustür",
-      "dativePl": "Haustüren"
-    },
-    "clozeTarget": "Haustür"
-  },
-  {
-    "id": "lex-a1-tisch",
-    "lemma": "Tisch",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "table"
-    ],
-    "exampleDe": "Der Tisch ist groß.",
-    "exampleFr": "La table est grande.",
-    "collocations": [
-      "am Tisch",
-      "einen Tisch reservieren"
-    ],
-    "wordFamily": [
-      "der Schreibtisch",
-      "der Esstisch"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "der",
-      "plural": "Tische",
-      "genitiveSg": "Tisches",
-      "accusativeSg": "Tisch",
-      "dativeSg": "Tisch",
-      "dativePl": "Tischen"
-    },
-    "clozeTarget": "Tisch"
-  },
-  {
-    "id": "lex-a1-buch",
-    "lemma": "Buch",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "livre"
-    ],
-    "exampleDe": "Ich kaufe ein Buch.",
-    "exampleFr": "J'achète un livre.",
-    "collocations": [
-      "ein Buch lesen",
-      "das Wörterbuch"
-    ],
-    "wordFamily": [
-      "das Wörterbuch",
-      "die Buchhandlung",
-      "das Lehrbuch"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "das",
-      "plural": "Bücher",
-      "genitiveSg": "Buches",
-      "accusativeSg": "Buch",
-      "dativeSg": "Buch",
-      "dativePl": "Büchern"
-    },
-    "clozeTarget": "Buch"
-  },
-  {
-    "id": "lex-a1-wort",
-    "lemma": "Wort",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "mot",
-      "parole"
-    ],
-    "exampleDe": "Ich verstehe das Wort nicht.",
-    "exampleFr": "Je ne comprends pas le mot.",
-    "collocations": [
-      "ein neues Wort",
-      "Wörter lernen"
-    ],
-    "wordFamily": [
-      "das Wörterbuch",
-      "die Antwort",
-      "antworten"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel (Wörter = mots isolés / Worte = paroles) vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "das",
-      "plural": "Wörter",
-      "genitiveSg": "Wortes",
-      "accusativeSg": "Wort",
-      "dativeSg": "Wort",
-      "dativePl": "Wörtern"
-    },
-    "clozeTarget": "Wort"
-  },
-  {
-    "id": "lex-a1-kaffee",
-    "lemma": "Kaffee",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "café"
-    ],
-    "exampleDe": "Ich trinke einen Kaffee, bitte.",
-    "exampleFr": "Je bois un café, s'il vous plaît.",
-    "collocations": [
-      "einen Kaffee trinken",
-      "Kaffee mit Milch"
-    ],
-    "wordFamily": [
-      "die Kaffeemaschine",
-      "das Café"
-    ],
-    "regionalVariants": {
-      "DE": "der Kaffee (accent sur la 1re syllabe)",
-      "AT": "der Kaffee (accent sur la 2e syllabe) ; parfois das Kaffee pour le lieu",
-      "CH": "der Kaffee / das Kafi (suisse allemand)"
-    },
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "der",
-      "plural": "Kaffees",
-      "genitiveSg": "Kaffees",
-      "accusativeSg": "Kaffee",
-      "dativeSg": "Kaffee",
-      "dativePl": "Kaffees"
-    },
-    "clozeTarget": "Kaffee"
-  },
-  {
-    "id": "lex-a1-wasser",
-    "lemma": "Wasser",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "eau"
-    ],
-    "exampleDe": "Ich möchte ein Wasser, bitte.",
-    "exampleFr": "Je voudrais une eau, s'il vous plaît.",
-    "collocations": [
-      "stilles Wasser",
-      "Mineralwasser",
-      "ein Glas Wasser"
-    ],
-    "wordFamily": [
-      "das Mineralwasser",
-      "das Trinkwasser"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "das",
-      "plural": "Wasser",
-      "genitiveSg": "Wassers",
-      "accusativeSg": "Wasser",
-      "dativeSg": "Wasser",
-      "dativePl": "Wassern"
-    },
-    "clozeTarget": "Wasser"
-  },
-  {
-    "id": "lex-a1-brot",
-    "lemma": "Brot",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "pain"
-    ],
-    "exampleDe": "Das Brot ist frisch.",
-    "exampleFr": "Le pain est frais.",
-    "collocations": [
-      "frisches Brot",
-      "das Abendbrot"
-    ],
-    "wordFamily": [
-      "das Brötchen",
-      "das Butterbrot"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "das",
-      "plural": "Brote",
-      "genitiveSg": "Brotes",
-      "accusativeSg": "Brot",
-      "dativeSg": "Brot",
-      "dativePl": "Broten"
-    },
-    "clozeTarget": "Brot"
-  },
-  {
-    "id": "lex-a1-broetchen",
-    "lemma": "Brötchen",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "petit pain"
-    ],
-    "exampleDe": "Ich nehme zwei Brötchen.",
-    "exampleFr": "Je prends deux petits pains.",
-    "collocations": [
-      "frische Brötchen",
-      "ein Käsebrötchen"
-    ],
-    "wordFamily": [
-      "das Brot"
-    ],
-    "regionalVariants": {
-      "DE": "das Brötchen (Nord/Centre) / die Schrippe (Berlin)",
-      "AT": "die Semmel (Autriche et Bavière)",
-      "CH": "das Brötli / das Weggli (Suisse)"
-    },
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre (diminutif en -chen toujours neutre) et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "das",
-      "plural": "Brötchen",
-      "genitiveSg": "Brötchens",
-      "accusativeSg": "Brötchen",
-      "dativeSg": "Brötchen",
-      "dativePl": "Brötchen"
-    },
-    "clozeTarget": "Brötchen"
-  },
-  {
-    "id": "lex-a1-arbeit",
-    "lemma": "Arbeit",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "travail"
-    ],
-    "exampleDe": "Die Arbeit macht Spaß.",
-    "exampleFr": "Le travail est plaisant.",
-    "collocations": [
-      "zur Arbeit gehen",
-      "bei der Arbeit"
-    ],
-    "wordFamily": [
-      "arbeiten",
-      "der Arbeitsplatz",
-      "der Mitarbeiter"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "die",
-      "plural": "Arbeiten",
-      "genitiveSg": "Arbeit",
-      "accusativeSg": "Arbeit",
-      "dativeSg": "Arbeit",
-      "dativePl": "Arbeiten"
-    },
-    "clozeTarget": "Arbeit"
-  },
-  {
-    "id": "lex-a1-zeit",
-    "lemma": "Zeit",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "temps"
-    ],
-    "exampleDe": "Hast du heute Zeit?",
-    "exampleFr": "As-tu le temps aujourd'hui ?",
-    "collocations": [
-      "Zeit haben",
-      "keine Zeit haben",
-      "die Freizeit"
-    ],
-    "wordFamily": [
-      "die Freizeit",
-      "die Uhrzeit",
-      "die Zeitung"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "die",
-      "plural": "Zeiten",
-      "genitiveSg": "Zeit",
-      "accusativeSg": "Zeit",
-      "dativeSg": "Zeit",
-      "dativePl": "Zeiten"
-    },
-    "clozeTarget": "Zeit"
-  },
-  {
-    "id": "lex-a1-beruf",
-    "lemma": "Beruf",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "métier",
-      "profession"
-    ],
-    "exampleDe": "Was sind Sie von Beruf?",
-    "exampleFr": "Quel est votre métier ?",
-    "collocations": [
-      "von Beruf sein",
-      "einen Beruf lernen"
-    ],
-    "wordFamily": [
-      "beruflich",
-      "die Berufsschule"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "der",
-      "plural": "Berufe",
-      "genitiveSg": "Berufes",
-      "accusativeSg": "Beruf",
-      "dativeSg": "Beruf",
-      "dativePl": "Berufen"
-    },
-    "clozeTarget": "Beruf"
-  },
-  {
-    "id": "lex-a1-telefonnummer",
-    "lemma": "Telefonnummer",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "noun",
-    "translationsFr": [
-      "numéro de téléphone"
-    ],
-    "exampleDe": "Wie ist deine Telefonnummer?",
-    "exampleFr": "Quel est ton numéro de téléphone ?",
-    "compoundParts": [
-      {
-        "part": "Telefon",
-        "meaning": "téléphone (das Telefon)"
-      },
-      {
-        "part": "Nummer",
-        "meaning": "numéro (die Nummer → donne le genre féminin)"
-      }
-    ],
-    "collocations": [
-      "die Telefonnummer aufschreiben"
-    ],
-    "wordFamily": [
-      "das Telefon",
-      "telefonieren",
-      "die Nummer"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre et pluriel vérifiés dans noms.csv"
-    },
-    "noun": {
-      "gender": "die",
-      "plural": "Telefonnummern",
-      "genitiveSg": "Telefonnummer",
-      "accusativeSg": "Telefonnummer",
-      "dativeSg": "Telefonnummer",
-      "dativePl": "Telefonnummern"
-    },
-    "clozeTarget": "Telefonnummer"
+    }
   },
   {
     "id": "lex-a1-sein",
     "lemma": "sein",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l2",
     "pos": "verb",
     "translationsFr": [
       "être"
     ],
     "exampleDe": "Ich bin aus Frankreich.",
     "exampleFr": "Je suis de France.",
-    "collocations": [
-      "müde sein",
-      "zu Hause sein",
-      "von Beruf sein"
-    ],
-    "wordFamily": [
-      "das Dasein"
-    ],
+    "clozeTarget": "bin",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv ; régit le nominatif (attribut)"
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
     },
     "verb": {
       "praesensIch": "bin",
@@ -876,32 +344,26 @@
       "auxiliary": "sein",
       "governedCase": "Nominativ",
       "irregular": true
-    },
-    "clozeTarget": "bin"
+    }
   },
   {
     "id": "lex-a1-haben",
     "lemma": "haben",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l2",
     "pos": "verb",
     "translationsFr": [
       "avoir"
     ],
-    "exampleDe": "Ich habe einen Bruder und eine Schwester.",
-    "exampleFr": "J'ai un frère et une sœur.",
-    "collocations": [
-      "Zeit haben",
-      "Hunger haben",
-      "eine Frage haben"
-    ],
-    "wordFamily": [
-      "vorhaben"
-    ],
+    "exampleDe": "Ich habe einen Bruder.",
+    "exampleFr": "J’ai un frère.",
+    "clozeTarget": "habe",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv ; régit l'accusatif"
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
     },
     "verb": {
       "praesensIch": "habe",
@@ -913,73 +375,27 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    },
-    "clozeTarget": "habe"
-  },
-  {
-    "id": "lex-a1-heissen",
-    "lemma": "heißen",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
-    "translationsFr": [
-      "s'appeler",
-      "signifier"
-    ],
-    "exampleDe": "Wie heißen Sie? — Ich heiße Clara.",
-    "exampleFr": "Comment vous appelez-vous ? — Je m'appelle Clara.",
-    "collocations": [
-      "Wie heißt das auf Deutsch?"
-    ],
-    "wordFamily": [],
-    "regionalVariants": {
-      "DE": "heißen (avec ß)",
-      "AT": "heißen (avec ß)",
-      "CH": "heissen (en Suisse, pas de ß : toujours ss)"
-    },
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv"
-    },
-    "verb": {
-      "praesensIch": "heiße",
-      "praesensDu": "heißt",
-      "praesensEr": "heißt",
-      "praeteritumIch": "hieß",
-      "partizipII": "geheißen",
-      "konjunktivII": "hieße",
-      "auxiliary": "haben",
-      "governedCase": "Nominativ",
-      "irregular": true
-    },
-    "clozeTarget": "heiße"
+    }
   },
   {
     "id": "lex-a1-kommen",
     "lemma": "kommen",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l2",
     "pos": "verb",
     "translationsFr": [
       "venir",
       "arriver"
     ],
-    "exampleDe": "Woher kommst du? — Ich komme aus Lyon.",
-    "exampleFr": "D'où viens-tu ? — Je viens de Lyon.",
-    "collocations": [
-      "aus + ville/pays kommen",
-      "nach Hause kommen"
-    ],
-    "wordFamily": [
-      "ankommen",
-      "willkommen",
-      "bekommen"
-    ],
+    "exampleDe": "Ich komme aus Lyon.",
+    "exampleFr": "Je viens de Lyon.",
+    "clozeTarget": "komme",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv"
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
     },
     "verb": {
       "praesensIch": "komme",
@@ -989,35 +405,28 @@
       "partizipII": "gekommen",
       "konjunktivII": "käme",
       "auxiliary": "sein",
-      "fixedPreposition": "aus + Dativ (origine)",
+      "fixedPreposition": "aus",
       "irregular": true
-    },
-    "clozeTarget": "komme"
+    }
   },
   {
     "id": "lex-a1-wohnen",
     "lemma": "wohnen",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l2",
     "pos": "verb",
     "translationsFr": [
       "habiter"
     ],
     "exampleDe": "Ich wohne in München.",
-    "exampleFr": "J'habite à Munich.",
-    "collocations": [
-      "in + ville wohnen",
-      "allein wohnen"
-    ],
-    "wordFamily": [
-      "die Wohnung",
-      "der Bewohner",
-      "das Wohnzimmer"
-    ],
+    "exampleFr": "J’habite à Munich.",
+    "clozeTarget": "wohne",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv"
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
     },
     "verb": {
       "praesensIch": "wohne",
@@ -1027,110 +436,206 @@
       "partizipII": "gewohnt",
       "konjunktivII": "wohnte",
       "auxiliary": "haben",
-      "fixedPreposition": "in + Dativ",
+      "fixedPreposition": "in",
       "irregular": false
-    },
-    "clozeTarget": "wohne"
+    }
   },
   {
-    "id": "lex-a1-sprechen",
-    "lemma": "sprechen",
+    "id": "lex-a1-kaffee",
+    "lemma": "Kaffee",
     "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
+    "unit": "s1-l3",
+    "pos": "noun",
     "translationsFr": [
-      "parler"
+      "café"
     ],
-    "exampleDe": "Er spricht Deutsch und Französisch.",
-    "exampleFr": "Il parle allemand et français.",
-    "collocations": [
-      "Deutsch sprechen",
-      "mit jemandem sprechen"
-    ],
-    "wordFamily": [
-      "die Sprache",
-      "das Gespräch",
-      "aussprechen"
-    ],
+    "exampleDe": "Ich trinke einen Kaffee, bitte.",
+    "exampleFr": "Je bois un café, s’il vous plaît.",
+    "clozeTarget": "Kaffee",
+    "collocations": [],
+    "wordFamily": [],
+    "regionalVariants": {
+      "DE": "der Kaffee",
+      "AT": "der Kaffee",
+      "CH": "der Kaffee / das Kafi"
+    },
     "source": {
       "origin": "file",
-      "file": "sources/donnees/verbes.csv",
-      "note": "Changement de voyelle e→i (du sprichst, er spricht) vérifié dans verbes.csv"
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
     },
-    "verb": {
-      "praesensIch": "spreche",
-      "praesensDu": "sprichst",
-      "praesensEr": "spricht",
-      "praeteritumIch": "sprach",
-      "partizipII": "gesprochen",
-      "konjunktivII": "spräche",
-      "auxiliary": "haben",
-      "governedCase": "Akkusativ",
-      "irregular": true
-    },
-    "clozeTarget": "spricht"
+    "noun": {
+      "gender": "der",
+      "plural": "Kaffees",
+      "genitiveSg": "Kaffees",
+      "accusativeSg": "Kaffee",
+      "dativeSg": "Kaffee",
+      "dativePl": "Kaffees"
+    }
   },
   {
-    "id": "lex-a1-lernen",
-    "lemma": "lernen",
+    "id": "lex-a1-wasser",
+    "lemma": "Wasser",
     "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
+    "unit": "s1-l3",
+    "pos": "noun",
     "translationsFr": [
-      "apprendre"
+      "eau"
     ],
-    "exampleDe": "Wir lernen jeden Tag Deutsch.",
-    "exampleFr": "Nous apprenons l'allemand chaque jour.",
-    "collocations": [
-      "Deutsch lernen",
-      "neue Wörter lernen",
-      "kennenlernen"
-    ],
-    "wordFamily": [
-      "kennenlernen",
-      "der Lerner"
-    ],
+    "exampleDe": "Ich möchte ein Wasser, bitte.",
+    "exampleFr": "Je voudrais une eau, s’il vous plaît.",
+    "clozeTarget": "Wasser",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
-      "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv"
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
     },
-    "verb": {
-      "praesensIch": "lerne",
-      "praesensDu": "lernst",
-      "praesensEr": "lernt",
-      "praeteritumIch": "lernte",
-      "partizipII": "gelernt",
-      "konjunktivII": "lernte",
-      "auxiliary": "haben",
-      "governedCase": "Akkusativ",
-      "irregular": false
+    "noun": {
+      "gender": "das",
+      "plural": "Wasser",
+      "genitiveSg": "Wassers",
+      "accusativeSg": "Wasser",
+      "dativeSg": "Wasser",
+      "dativePl": "Wassern"
+    }
+  },
+  {
+    "id": "lex-a1-tee",
+    "lemma": "Tee",
+    "level": "A1",
+    "unit": "s1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "thé"
+    ],
+    "exampleDe": "Der Tee ist noch heiß.",
+    "exampleFr": "Le thé est encore chaud.",
+    "clozeTarget": "Tee",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
     },
-    "clozeTarget": "lernen"
+    "noun": {
+      "gender": "der",
+      "plural": "Tees",
+      "genitiveSg": "Tees",
+      "accusativeSg": "Tee",
+      "dativeSg": "Tee",
+      "dativePl": "Tees"
+    }
+  },
+  {
+    "id": "lex-a1-milch",
+    "lemma": "Milch",
+    "level": "A1",
+    "unit": "s1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "lait"
+    ],
+    "exampleDe": "Ich trinke Kaffee mit Milch.",
+    "exampleFr": "Je bois du café avec du lait.",
+    "clozeTarget": "Milch",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Milche",
+      "genitiveSg": "Milch",
+      "accusativeSg": "Milch",
+      "dativeSg": "Milch",
+      "dativePl": "Milchen"
+    }
+  },
+  {
+    "id": "lex-a1-brot",
+    "lemma": "Brot",
+    "level": "A1",
+    "unit": "s1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "pain"
+    ],
+    "exampleDe": "Das Brot ist frisch.",
+    "exampleFr": "Le pain est frais.",
+    "clozeTarget": "Brot",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Brote",
+      "genitiveSg": "Brots",
+      "accusativeSg": "Brot",
+      "dativeSg": "Brot",
+      "dativePl": "Broten"
+    }
+  },
+  {
+    "id": "lex-a1-broetchen",
+    "lemma": "Brötchen",
+    "level": "A1",
+    "unit": "s1-l3",
+    "pos": "noun",
+    "translationsFr": [
+      "petit pain"
+    ],
+    "exampleDe": "Ich nehme zwei Brötchen.",
+    "exampleFr": "Je prends deux petits pains.",
+    "clozeTarget": "Brötchen",
+    "collocations": [],
+    "wordFamily": [],
+    "regionalVariants": {
+      "DE": "das Brötchen",
+      "AT": "die Semmel",
+      "CH": "das Brötli / Weggli"
+    },
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Brötchen",
+      "genitiveSg": "Brötchens",
+      "accusativeSg": "Brötchen",
+      "dativeSg": "Brötchen",
+      "dativePl": "Brötchen"
+    }
   },
   {
     "id": "lex-a1-trinken",
     "lemma": "trinken",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l3",
     "pos": "verb",
     "translationsFr": [
       "boire"
     ],
-    "exampleDe": "Trinkst du lieber Kaffee oder Wasser?",
-    "exampleFr": "Tu préfères boire du café ou de l'eau ?",
-    "collocations": [
-      "einen Kaffee trinken",
-      "Wasser trinken"
-    ],
-    "wordFamily": [
-      "das Getränk",
-      "das Trinkwasser"
-    ],
+    "exampleDe": "Trinkst du Kaffee oder Wasser?",
+    "exampleFr": "Tu bois du café ou de l’eau ?",
+    "clozeTarget": "Trinkst",
+    "collocations": [],
+    "wordFamily": [],
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv"
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
     },
     "verb": {
       "praesensIch": "trinke",
@@ -1142,147 +647,29 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    },
-    "clozeTarget": "Trinkst"
-  },
-  {
-    "id": "lex-a1-machen",
-    "lemma": "machen",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
-    "translationsFr": [
-      "faire"
-    ],
-    "exampleDe": "Was machst du am Wochenende?",
-    "exampleFr": "Que fais-tu ce week-end ?",
-    "collocations": [
-      "Sport machen",
-      "Pause machen",
-      "Spaß machen"
-    ],
-    "wordFamily": [
-      "aufmachen",
-      "zumachen",
-      "mitmachen"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv"
-    },
-    "verb": {
-      "praesensIch": "mache",
-      "praesensDu": "machst",
-      "praesensEr": "macht",
-      "praeteritumIch": "machte",
-      "partizipII": "gemacht",
-      "konjunktivII": "machte",
-      "auxiliary": "haben",
-      "governedCase": "Akkusativ",
-      "irregular": false
-    },
-    "clozeTarget": "machst"
-  },
-  {
-    "id": "lex-a1-gehen",
-    "lemma": "gehen",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
-    "translationsFr": [
-      "aller (à pied)",
-      "marcher"
-    ],
-    "exampleDe": "Heute gehe ich ins Café.",
-    "exampleFr": "Aujourd'hui je vais au café.",
-    "collocations": [
-      "Wie geht es dir?",
-      "nach Hause gehen",
-      "spazieren gehen"
-    ],
-    "wordFamily": [
-      "ausgehen",
-      "weggehen",
-      "der Ausgang"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv"
-    },
-    "verb": {
-      "praesensIch": "gehe",
-      "praesensDu": "gehst",
-      "praesensEr": "geht",
-      "praeteritumIch": "ging",
-      "partizipII": "gegangen",
-      "konjunktivII": "ginge",
-      "auxiliary": "sein",
-      "irregular": true
-    },
-    "clozeTarget": "gehe"
-  },
-  {
-    "id": "lex-a1-arbeiten",
-    "lemma": "arbeiten",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
-    "translationsFr": [
-      "travailler"
-    ],
-    "exampleDe": "Sie arbeitet in Berlin.",
-    "exampleFr": "Elle travaille à Berlin.",
-    "collocations": [
-      "als ... arbeiten",
-      "viel arbeiten"
-    ],
-    "wordFamily": [
-      "die Arbeit",
-      "der Arbeitsplatz"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/verbes.csv",
-      "note": "E épenthétique (du arbeitest, er arbeitet) vérifié dans verbes.csv"
-    },
-    "verb": {
-      "praesensIch": "arbeite",
-      "praesensDu": "arbeitest",
-      "praesensEr": "arbeitet",
-      "praeteritumIch": "arbeitete",
-      "partizipII": "gearbeitet",
-      "konjunktivII": "arbeitete",
-      "auxiliary": "haben",
-      "irregular": false
-    },
-    "clozeTarget": "arbeitet"
+    }
   },
   {
     "id": "lex-a1-bekommen",
     "lemma": "bekommen",
     "level": "A1",
-    "unit": "a1-u1",
+    "unit": "s1-l3",
     "pos": "verb",
     "translationsFr": [
       "recevoir",
-      "obtenir"
+      "obtenir",
+      "prendre"
     ],
     "exampleDe": "Ich bekomme einen Kaffee und ein Brötchen.",
-    "exampleFr": "Je prends / reçois un café et un petit pain.",
-    "falseFriendNote": "Faux ami ! « bekommen » signifie « recevoir » (et non « devenir » comme l'anglais « become »). Pour dire « devenir », on utilise « werden ».",
-    "collocations": [
-      "eine Nachricht bekommen",
-      "einen Kaffee bekommen"
-    ],
-    "wordFamily": [
-      "kommen"
-    ],
+    "exampleFr": "Je prends un café et un petit pain.",
+    "clozeTarget": "bekomme",
+    "collocations": [],
+    "wordFamily": [],
+    "falseFriendNote": "Faux ami : « bekommen » veut dire « recevoir / prendre », jamais « devenir » (werden).",
     "source": {
       "origin": "file",
       "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv ; piège cité dans memo_grammaire_A1_B1.md"
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
     },
     "verb": {
       "praesensIch": "bekomme",
@@ -1294,120 +681,423 @@
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    },
-    "clozeTarget": "bekomme"
+    }
   },
   {
-    "id": "lex-a1-verstehen",
-    "lemma": "verstehen",
+    "id": "lex-a1-eins",
+    "lemma": "eins",
     "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
+    "unit": "s1-l4",
+    "pos": "phrase",
     "translationsFr": [
-      "comprendre"
+      "un",
+      "1"
     ],
-    "exampleDe": "Entschuldigung, ich verstehe das nicht.",
-    "exampleFr": "Excusez-moi, je ne comprends pas cela.",
-    "collocations": [
-      "gut verstehen",
-      "etwas nicht verstehen"
+    "exampleDe": "Eins, zwei, drei — los!",
+    "exampleFr": "Un, deux, trois — c’est parti !",
+    "clozeTarget": "Eins",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-zwei",
+    "lemma": "zwei",
+    "level": "A1",
+    "unit": "s1-l4",
+    "pos": "phrase",
+    "translationsFr": [
+      "deux",
+      "2"
     ],
-    "wordFamily": [
-      "das Verständnis",
-      "verständlich"
+    "exampleDe": "Ich nehme zwei Kaffee, bitte.",
+    "exampleFr": "Je prends deux cafés, s’il vous plaît.",
+    "clozeTarget": "zwei",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-drei",
+    "lemma": "drei",
+    "level": "A1",
+    "unit": "s1-l4",
+    "pos": "phrase",
+    "translationsFr": [
+      "trois",
+      "3"
+    ],
+    "exampleDe": "Das kostet drei Euro.",
+    "exampleFr": "Cela coûte trois euros.",
+    "clozeTarget": "drei",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-fuenf",
+    "lemma": "fünf",
+    "level": "A1",
+    "unit": "s1-l4",
+    "pos": "phrase",
+    "translationsFr": [
+      "cinq",
+      "5"
+    ],
+    "exampleDe": "Wir treffen uns um fünf Uhr.",
+    "exampleFr": "On se retrouve à cinq heures.",
+    "clozeTarget": "fünf",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-zehn",
+    "lemma": "zehn",
+    "level": "A1",
+    "unit": "s1-l4",
+    "pos": "phrase",
+    "translationsFr": [
+      "dix",
+      "10"
+    ],
+    "exampleDe": "Ich lerne zehn Wörter pro Tag.",
+    "exampleFr": "J’apprends dix mots par jour.",
+    "clozeTarget": "zehn",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-zwoelf",
+    "lemma": "zwölf",
+    "level": "A1",
+    "unit": "s1-l4",
+    "pos": "phrase",
+    "translationsFr": [
+      "douze",
+      "12"
+    ],
+    "exampleDe": "Es ist zwölf Uhr mittags.",
+    "exampleFr": "Il est midi (douze heures).",
+    "clozeTarget": "zwölf",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "ai_unverified",
+      "note": "Mot invariable A1, généré par IA, à vérifier"
+    }
+  },
+  {
+    "id": "lex-a1-saft",
+    "lemma": "Saft",
+    "level": "A1",
+    "unit": "s1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "jus"
+    ],
+    "exampleDe": "Ich trinke gern einen Saft.",
+    "exampleFr": "Je bois volontiers un jus.",
+    "clozeTarget": "Saft",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Säfte",
+      "genitiveSg": "Saftes",
+      "accusativeSg": "Saft",
+      "dativeSg": "Saft",
+      "dativePl": "Säften"
+    }
+  },
+  {
+    "id": "lex-a1-rechnung",
+    "lemma": "Rechnung",
+    "level": "A1",
+    "unit": "s1-l4",
+    "pos": "noun",
+    "translationsFr": [
+      "addition",
+      "facture"
+    ],
+    "exampleDe": "Die Rechnung, bitte!",
+    "exampleFr": "L’addition, s’il vous plaît !",
+    "clozeTarget": "Rechnung",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Rechnungen",
+      "genitiveSg": "Rechnung",
+      "accusativeSg": "Rechnung",
+      "dativeSg": "Rechnung",
+      "dativePl": "Rechnungen"
+    }
+  },
+  {
+    "id": "lex-a1-stadt",
+    "lemma": "Stadt",
+    "level": "A1",
+    "unit": "s1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "ville"
+    ],
+    "exampleDe": "Die Stadt ist groß und schön.",
+    "exampleFr": "La ville est grande et belle.",
+    "clozeTarget": "Stadt",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Städte",
+      "genitiveSg": "Stadt",
+      "accusativeSg": "Stadt",
+      "dativeSg": "Stadt",
+      "dativePl": "Städten"
+    }
+  },
+  {
+    "id": "lex-a1-land",
+    "lemma": "Land",
+    "level": "A1",
+    "unit": "s1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "pays",
+      "campagne"
+    ],
+    "exampleDe": "Aus welchem Land kommst du?",
+    "exampleFr": "De quel pays viens-tu ?",
+    "clozeTarget": "Land",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Länder",
+      "genitiveSg": "Lands",
+      "accusativeSg": "Land",
+      "dativeSg": "Land",
+      "dativePl": "Ländern"
+    }
+  },
+  {
+    "id": "lex-a1-sprache",
+    "lemma": "Sprache",
+    "level": "A1",
+    "unit": "s1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "langue"
+    ],
+    "exampleDe": "Ich lerne eine neue Sprache.",
+    "exampleFr": "J’apprends une nouvelle langue.",
+    "clozeTarget": "Sprache",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Sprachen",
+      "genitiveSg": "Sprache",
+      "accusativeSg": "Sprache",
+      "dativeSg": "Sprache",
+      "dativePl": "Sprachen"
+    }
+  },
+  {
+    "id": "lex-a1-freund",
+    "lemma": "Freund",
+    "level": "A1",
+    "unit": "s1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "ami",
+      "petit ami"
+    ],
+    "exampleDe": "Mein Freund wohnt in Hamburg.",
+    "exampleFr": "Mon ami habite à Hambourg.",
+    "clozeTarget": "Freund",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "der",
+      "plural": "Freunde",
+      "genitiveSg": "Freunds",
+      "accusativeSg": "Freund",
+      "dativeSg": "Freund",
+      "dativePl": "Freunden"
+    }
+  },
+  {
+    "id": "lex-a1-freundin",
+    "lemma": "Freundin",
+    "level": "A1",
+    "unit": "s1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "amie",
+      "petite amie"
+    ],
+    "exampleDe": "Meine Freundin spricht gut Deutsch.",
+    "exampleFr": "Mon amie parle bien allemand.",
+    "clozeTarget": "Freundin",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Freundinnen",
+      "genitiveSg": "Freundin",
+      "accusativeSg": "Freundin",
+      "dativeSg": "Freundin",
+      "dativePl": "Freundinnen"
+    }
+  },
+  {
+    "id": "lex-a1-haus",
+    "lemma": "Haus",
+    "level": "A1",
+    "unit": "s1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "maison"
+    ],
+    "exampleDe": "Das Haus ist alt, aber hell.",
+    "exampleFr": "La maison est vieille, mais lumineuse.",
+    "clozeTarget": "Haus",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "das",
+      "plural": "Häuser",
+      "genitiveSg": "Hauses",
+      "accusativeSg": "Haus",
+      "dativeSg": "Haus",
+      "dativePl": "Häusern"
+    }
+  },
+  {
+    "id": "lex-a1-haustuer",
+    "lemma": "Haustür",
+    "level": "A1",
+    "unit": "s1-l5",
+    "pos": "noun",
+    "translationsFr": [
+      "porte d'entrée"
+    ],
+    "exampleDe": "Die Haustür ist offen.",
+    "exampleFr": "La porte d’entrée est ouverte.",
+    "clozeTarget": "Haustür",
+    "collocations": [],
+    "wordFamily": [],
+    "compoundParts": [
+      {
+        "part": "Haus",
+        "meaning": "maison (das Haus)"
+      },
+      {
+        "part": "Tür",
+        "meaning": "porte (die Tür → donne le genre féminin)"
+      }
     ],
     "source": {
       "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+    },
+    "noun": {
+      "gender": "die",
+      "plural": "Haustüren",
+      "genitiveSg": "Haustür",
+      "accusativeSg": "Haustür",
+      "dativeSg": "Haustür",
+      "dativePl": "Haustüren"
+    }
+  },
+  {
+    "id": "lex-a1-sprechen",
+    "lemma": "sprechen",
+    "level": "A1",
+    "unit": "s1-l5",
+    "pos": "verb",
+    "translationsFr": [
+      "parler"
+    ],
+    "exampleDe": "Er spricht Deutsch und Französisch.",
+    "exampleFr": "Il parle allemand et français.",
+    "clozeTarget": "spricht",
+    "collocations": [],
+    "wordFamily": [],
+    "source": {
+      "origin": "file",
       "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv (préfixe inséparable ver- → pas de ge-)"
+      "note": "Conjugaison et auxiliaire vérifiés dans verbes.csv"
     },
     "verb": {
-      "praesensIch": "verstehe",
-      "praesensDu": "verstehst",
-      "praesensEr": "versteht",
-      "praeteritumIch": "verstand",
-      "partizipII": "verstanden",
-      "konjunktivII": "verstände",
+      "praesensIch": "spreche",
+      "praesensDu": "sprichst",
+      "praesensEr": "spricht",
+      "praeteritumIch": "sprach",
+      "partizipII": "gesprochen",
+      "konjunktivII": "spräche",
       "auxiliary": "haben",
       "governedCase": "Akkusativ",
       "irregular": true
-    },
-    "clozeTarget": "verstehe"
-  },
-  {
-    "id": "lex-a1-fragen",
-    "lemma": "fragen",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
-    "translationsFr": [
-      "demander",
-      "poser une question"
-    ],
-    "exampleDe": "Darf ich dich etwas fragen?",
-    "exampleFr": "Puis-je te demander quelque chose ?",
-    "collocations": [
-      "eine Frage stellen",
-      "jemanden nach dem Weg fragen"
-    ],
-    "wordFamily": [
-      "die Frage",
-      "nachfragen"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv"
-    },
-    "verb": {
-      "praesensIch": "frage",
-      "praesensDu": "fragst",
-      "praesensEr": "fragt",
-      "praeteritumIch": "fragte",
-      "partizipII": "gefragt",
-      "konjunktivII": "fragte",
-      "auxiliary": "haben",
-      "governedCase": "Akkusativ",
-      "irregular": false
-    },
-    "clozeTarget": "fragen"
-  },
-  {
-    "id": "lex-a1-antworten",
-    "lemma": "antworten",
-    "level": "A1",
-    "unit": "a1-u1",
-    "pos": "verb",
-    "translationsFr": [
-      "répondre"
-    ],
-    "exampleDe": "Ich antworte schnell.",
-    "exampleFr": "Je réponds vite.",
-    "collocations": [
-      "auf eine Frage antworten",
-      "jemandem antworten"
-    ],
-    "wordFamily": [
-      "die Antwort",
-      "das Wort",
-      "beantworten"
-    ],
-    "source": {
-      "origin": "file",
-      "file": "sources/donnees/verbes.csv",
-      "note": "Toutes formes vérifiées dans verbes.csv ; verbe suivi du datif (memo_grammaire_A1_B1.md)"
-    },
-    "verb": {
-      "praesensIch": "antworte",
-      "praesensDu": "antwortest",
-      "praesensEr": "antwortet",
-      "praeteritumIch": "antwortete",
-      "partizipII": "geantwortet",
-      "konjunktivII": "antwortete",
-      "auxiliary": "haben",
-      "governedCase": "Dativ",
-      "irregular": false
-    },
-    "clozeTarget": "antworte"
+    }
   }
 ]

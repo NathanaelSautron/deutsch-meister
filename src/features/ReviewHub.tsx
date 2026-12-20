@@ -15,12 +15,16 @@ import { GermanInputBar } from '../components/GermanInputBar';
 interface ReviewHubProps {
   capitalizationMode: CapitalizationMode;
   speechRate: number;
+  autoPlayAudio?: boolean;
+  soundEffectsEnabled?: boolean;
   onSpeechRateChange: (rate: number) => void;
 }
 
 export const ReviewHub: React.FC<ReviewHubProps> = ({
   capitalizationMode,
   speechRate,
+  autoPlayAudio = true,
+  soundEffectsEnabled = true,
   onSpeechRateChange,
 }) => {
   const [subTab, setSubTab] = useState<'cards' | 'errors' | 'speaking'>('cards');
@@ -104,7 +108,12 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
       </div>
 
       {subTab === 'cards' && (
-        <VocabularyModule capitalizationMode={capitalizationMode} speechRate={speechRate} />
+        <VocabularyModule
+          capitalizationMode={capitalizationMode}
+          speechRate={speechRate}
+          autoPlayAudio={autoPlayAudio}
+          soundEffectsEnabled={soundEffectsEnabled}
+        />
       )}
 
       {subTab === 'errors' && (

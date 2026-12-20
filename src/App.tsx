@@ -17,6 +17,7 @@ import { LearnHome } from './features/LearnHome';
 import { ReviewHub } from './features/ReviewHub';
 import { GrammarHub } from './features/GrammarHub';
 import { DashboardAndSettings } from './features/DashboardAndSettings';
+import { OnboardingFlow } from './features/OnboardingFlow';
 
 type MainTab = 'learn' | 'review' | 'grammar' | 'progress';
 
@@ -34,10 +35,13 @@ const NAV_ITEMS: Array<{
 export function App() {
   const [tab, setTab] = useState<MainTab>('learn');
   const [profile, setProfile] = useState<UserProfileRecord>(DEFAULT_PROFILE);
+  const [profileLoaded, setProfileLoaded] = useState(false);
+  const [autoLaunchLessonId, setAutoLaunchLessonId] = useState<string | null>(null);
 
   const loadProfile = async () => {
     const p = await getOrCreateProfile();
     setProfile(p);
+    setProfileLoaded(true);
   };
 
   useEffect(() => {
@@ -53,6 +57,30 @@ export function App() {
     const updated = await patchProfile(safePatch);
     setProfile(updated);
   };
+
+  const hasExistingProgress =
+    profile.onboardingCompleted ||
+    profile.points > 0 ||
+    (profile.completedLessonIds?.length ?? 0) > 0 ||
+    (profile.presentedLexemeIds?.length ?? 0) > 0;
+
+  if (profileLoaded && !hasExistingProgress) {
+    return (
+      <OnboardingFlow
+        onComplete={async ({ dailyMinutes, estimatedLevel, startLessonOneImmediately }) => {
+          await updateProfile({
+            dailyMinutes,
+            estimatedLevel,
+            onboardingCompleted: true,
+            placementDone: true,
+          });
+          if (startLessonOneImmediately) {
+            setAutoLaunchLessonId('s1-l1');
+          }
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
@@ -119,6 +147,8 @@ export function App() {
         {tab === 'learn' && (
           <LearnHome
             profile={profile}
+            autoLaunchLessonId={autoLaunchLessonId}
+            onAutoLaunchConsumed={() => setAutoLaunchLessonId(null)}
             onUpdateProfile={updateProfile}
             onGoToReview={() => setTab('review')}
           />
@@ -127,6 +157,8 @@ export function App() {
           <ReviewHub
             capitalizationMode={profile.capitalizationMode}
             speechRate={profile.speechRate}
+            autoPlayAudio={profile.autoPlayAudio ?? true}
+            soundEffectsEnabled={profile.soundEffectsEnabled ?? true}
             onSpeechRateChange={(speechRate) => void updateProfile({ speechRate })}
           />
         )}
