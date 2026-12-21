@@ -1,14 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Volume2, ChevronDown, ChevronUp, Play, ArrowRight } from 'lucide-react';
-import type { CapitalizationMode } from '../domain/answerChecker';
+import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
 import type { ErrorCategory, Level } from '../domain/schemas';
 import { computeMasteryStatus, type ConceptMasteryRecord } from '../domain/mastery';
 import { db } from '../storage/db';
 import { speakGerman } from '../audio/speech';
 import { DrillRunner, type DrillItem } from '../components/DrillRunner';
+import { ClickableGermanText } from '../components/ClickableGermanText';
 import { MASTERY_LABEL } from './DeclensionHub';
 
-interface GrammarCardData {
+export interface GrammarCardData {
   id: string;
   level: Level;
   conceptId: string;
@@ -57,7 +58,7 @@ function drills(conceptId: string, raw: RawGrammarDrill[]): DrillItem[] {
  * Grammaire (hors déclinaisons) : conjugaison, ordre des mots, temps, modes, connecteurs.
  * Les articles, cas et terminaisons sont dans le module « Déclinaisons ».
  */
-const GRAMMAR_CARDS: GrammarCardData[] = [
+export const GRAMMAR_CARDS: GrammarCardData[] = [
   // ==================== A1 ====================
   {
     id: 'card-present',
@@ -293,6 +294,7 @@ const GRAMMAR_CARDS: GrammarCardData[] = [
 
 interface GrammarHubProps {
   capitalizationMode: CapitalizationMode;
+  umlautMode?: UmlautMode;
   speechRate: number;
   soundEffectsEnabled: boolean;
   onGoToDeclensions: () => void;
@@ -302,6 +304,7 @@ const GRAMMAR_LEVELS: Array<Level | 'ALL'> = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1
 
 export const GrammarHub: React.FC<GrammarHubProps> = ({
   capitalizationMode,
+  umlautMode = 'tolerant',
   speechRate,
   soundEffectsEnabled,
   onGoToDeclensions,
@@ -336,6 +339,7 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
           </div>
         }
         capitalizationMode={capitalizationMode}
+        umlautMode={umlautMode}
         speechRate={speechRate}
         soundEffectsEnabled={soundEffectsEnabled}
         completedStep="grammar"
@@ -419,7 +423,9 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
                   <p className="text-sm"><strong>Objectif :</strong> {card.objective}</p>
                   <div className="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 p-3.5 flex items-start justify-between gap-3">
                     <div className="space-y-0.5 min-w-0">
-                      <p lang="de" className="font-bold text-base text-slate-900 dark:text-white break-words">{card.exampleDe}</p>
+                      <p lang="de" className="font-bold text-base text-slate-900 dark:text-white break-words">
+                        <ClickableGermanText text={card.exampleDe} />
+                      </p>
                       <p className="text-sm text-slate-600 dark:text-slate-300">{card.exampleFr}</p>
                     </div>
                     <button

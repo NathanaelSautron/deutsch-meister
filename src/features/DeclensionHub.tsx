@@ -4,12 +4,13 @@ import { DECLENSION_UNITS, DECLENSION_UNIT_BY_ID, type DeclensionUnit } from '..
 import { DECLENSION_TABLES, PERSONAL_PRONOUNS } from '../domain/declensions';
 import { computeMasteryStatus, type ConceptMasteryRecord, type MasteryStatus } from '../domain/mastery';
 import { GENDER_STYLE, type GrammaticalCase } from '../domain/schemas';
-import type { CapitalizationMode } from '../domain/answerChecker';
+import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
 import { db } from '../storage/db';
 import { DrillRunner, type DrillItem } from '../components/DrillRunner';
 
 interface DeclensionHubProps {
   capitalizationMode: CapitalizationMode;
+  umlautMode?: UmlautMode;
   speechRate: number;
   soundEffectsEnabled: boolean;
 }
@@ -72,7 +73,12 @@ const UnitRule: React.FC<{ unit: DeclensionUnit }> = ({ unit }) => (
   </div>
 );
 
-export const DeclensionHub: React.FC<DeclensionHubProps> = ({ capitalizationMode, speechRate, soundEffectsEnabled }) => {
+export const DeclensionHub: React.FC<DeclensionHubProps> = ({
+  capitalizationMode,
+  umlautMode = 'tolerant',
+  speechRate,
+  soundEffectsEnabled,
+}) => {
   const [mastery, setMastery] = useState<Record<string, ConceptMasteryRecord>>({});
   const [openUnitId, setOpenUnitId] = useState<string>('');
   const [session, setSession] = useState<{ title: string; objective: string; items: DrillItem[]; unit?: DeclensionUnit } | null>(null);
@@ -130,6 +136,7 @@ export const DeclensionHub: React.FC<DeclensionHubProps> = ({ capitalizationMode
         items={session.items}
         ruleContent={session.unit ? <UnitRule unit={session.unit} /> : undefined}
         capitalizationMode={capitalizationMode}
+        umlautMode={umlautMode}
         speechRate={speechRate}
         soundEffectsEnabled={soundEffectsEnabled}
         completedStep="declension"

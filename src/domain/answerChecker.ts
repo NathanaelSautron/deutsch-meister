@@ -9,10 +9,12 @@
  */
 
 export type CapitalizationMode = 'strict' | 'souple';
+export type UmlautMode = 'tolerant' | 'strict';
 export type AnswerStatus = 'exact' | 'almost' | 'wrong';
 
 export interface AnswerCheckOptions {
   pos?: 'noun' | 'verb' | 'adj' | 'adv' | 'phrase';
+  umlautMode?: UmlautMode;
 }
 
 export interface AnswerCheckResult {
@@ -140,11 +142,25 @@ export function checkGermanAnswer(
     }
   }
 
+  const strictUmlaut = options?.umlautMode === 'strict';
+
   // 2. Correspondance avec repli ASCII (ae/oe/ue/ss) et casse exacte
   const userAscii = foldGermanAscii(userClean);
   for (const ans of acceptedAnswers) {
     const target = normalizePunctuationAndSpaces(ans);
     if (userAscii === foldGermanAscii(target)) {
+      if (strictUmlaut) {
+        return {
+          status: 'almost',
+          isCorrect: false,
+          isAccepted: true,
+          matchedAnswer: ans,
+          usedAsciiFallback: true,
+          capitalizationWarning: false,
+          capitalizationError: false,
+          feedbackFr: `Presque ! En mode strict, écris bien les lettres allemandes (ä, ö, ü, ß) : « ${ans} ».`,
+        };
+      }
       return {
         status: 'exact',
         isCorrect: true,
@@ -174,6 +190,18 @@ export function checkGermanAnswer(
 
       // Verbe ou mot en début de phrase sans majuscule (ex. hast -> Hast) : exact avec rappel début de phrase
       if (missingSentenceStartCap && !missingNounCap && !extraCaps) {
+        if (usedAscii && strictUmlaut) {
+          return {
+            status: 'almost',
+            isCorrect: false,
+            isAccepted: true,
+            matchedAnswer: ans,
+            usedAsciiFallback: true,
+            capitalizationWarning: true,
+            capitalizationError: false,
+            feedbackFr: `Presque ! Pense aux lettres allemandes (ä, ö, ü, ß) et à la majuscule : « ${ans} ».`,
+          };
+        }
         return {
           status: 'exact',
           isCorrect: true,
@@ -217,13 +245,26 @@ export function checkGermanAnswer(
         }
         return {
           status: 'almost',
-          isCorrect: capitalizationMode === 'souple',
+          isCorrect: capitalizationMode === 'souple' && !(usedAscii && strictUmlaut),
           isAccepted: true,
           matchedAnswer: ans,
           usedAsciiFallback: usedAscii,
           capitalizationWarning: true,
           capitalizationError: false,
           feedbackFr: `Presque ! Les noms prennent une majuscule : « ${ans} ».`,
+        };
+      }
+
+      if (usedAscii && strictUmlaut) {
+        return {
+          status: 'almost',
+          isCorrect: false,
+          isAccepted: true,
+          matchedAnswer: ans,
+          usedAsciiFallback: true,
+          capitalizationWarning: false,
+          capitalizationError: false,
+          feedbackFr: `Presque ! En mode strict, écris bien les lettres allemandes (ä, ö, ü, ß) : « ${ans} ».`,
         };
       }
 

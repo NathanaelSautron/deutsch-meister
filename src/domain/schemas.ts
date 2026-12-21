@@ -68,6 +68,7 @@ export const LexemeSchema = z.object({
     .array(z.object({ part: z.string(), meaning: z.string() }))
     .optional(),
   falseFriendNote: z.string().optional(),
+  grammarNote: z.string().optional(),
   regionalVariants: z
     .object({
       DE: z.string().optional(),

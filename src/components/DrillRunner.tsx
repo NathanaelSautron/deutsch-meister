@@ -11,12 +11,18 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type { ErrorCategory } from '../domain/schemas';
-import { checkGermanAnswer, type AnswerStatus, type CapitalizationMode } from '../domain/answerChecker';
+import {
+  checkGermanAnswer,
+  type AnswerStatus,
+  type CapitalizationMode,
+  type UmlautMode,
+} from '../domain/answerChecker';
 import { logUserError, recordConceptScore, recordDailyActivity } from '../storage/db';
 import { playFeedbackChime, speakGerman } from '../audio/speech';
 import { useChoiceHotkeys } from '../hooks/useChoiceHotkeys';
 import { ChoiceList } from './ChoiceList';
 import { GermanInputBar } from './GermanInputBar';
+import { ClickableGermanText } from './ClickableGermanText';
 
 /** Un exercice court (QCM ou saisie) avec sa règle d'explication. */
 export interface DrillItem {
@@ -54,6 +60,7 @@ interface DrillRunnerProps {
   /** Règle consultable pendant l'exercice (repliée par défaut : effort de rappel d'abord). */
   ruleContent?: React.ReactNode;
   capitalizationMode: CapitalizationMode;
+  umlautMode?: UmlautMode;
   speechRate: number;
   soundEffectsEnabled?: boolean;
   completedStep: 'grammar' | 'declension';
@@ -103,6 +110,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   items,
   ruleContent,
   capitalizationMode,
+  umlautMode = 'tolerant',
   speechRate,
   soundEffectsEnabled = true,
   completedStep,
@@ -151,7 +159,10 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
     } else {
       raw = input;
       if (!raw.trim()) return;
-      const res = checkGermanAnswer(raw, item.accepted, capitalizationMode, { pos: item.pos });
+      const res = checkGermanAnswer(raw, item.accepted, capitalizationMode, {
+        pos: item.pos,
+        umlautMode,
+      });
       status = res.status;
       isCorrect = res.isAccepted;
       checkerMsg = res.status === 'exact' ? '' : res.feedbackFr;
@@ -242,7 +253,9 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
               <ul className="space-y-2">
                 {missed.map((m) => (
                   <li key={m.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-sm">
-                    <p className="font-semibold">{filledSentence(m) ?? m.accepted[0]}</p>
+                    <p className="font-semibold">
+                      <ClickableGermanText text={filledSentence(m) ?? m.accepted[0]} />
+                    </p>
                     {m.translationFr && <p className="text-xs text-slate-500 dark:text-slate-400">{m.translationFr}</p>}
                     <p className="mt-1 text-slate-700 dark:text-slate-300">{m.explanation}</p>
                   </li>
@@ -318,7 +331,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
           {item.sentence && (
             <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-4 py-3.5">
               <p lang="de" className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white break-words">
-                {feedback && fullSentence ? fullSentence : item.sentence}
+                <ClickableGermanText text={feedback && fullSentence ? fullSentence : item.sentence} />
                 {item.cue && (
                   <span className="ml-2 align-middle inline-block rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     {item.cue}

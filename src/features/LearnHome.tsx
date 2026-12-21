@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Play,
   CheckCircle2,
@@ -10,6 +10,8 @@ import {
   Mic,
   Languages,
   RotateCw,
+  Layers,
+  GraduationCap,
 } from 'lucide-react';
 import {
   ALL_LESSONS,
@@ -19,11 +21,14 @@ import {
   getLessonsForLevel,
   type LessonData,
 } from '../content/lessons';
+import { ALL_REVIEWABLE_CONCEPTS } from '../content/reviewableConcepts';
 import type { Level } from '../domain/schemas';
-import { detectAbsenceDays } from '../domain/mastery';
+import { detectAbsenceDays, type ConceptMasteryRecord } from '../domain/mastery';
+import { evaluateConceptSchedule } from '../domain/conceptReview';
 import {
   db,
   recordDailyActivity,
+  todayIso,
   type LessonProgressRecord,
   type UserProfileRecord,
 } from '../storage/db';
@@ -34,7 +39,8 @@ interface LearnHomeProps {
   autoLaunchLessonId?: string | null;
   onAutoLaunchConsumed?: () => void;
   onUpdateProfile: (patch: Partial<UserProfileRecord>) => Promise<void>;
-  onGoToReview: () => void;
+  onGoToReview: (subTab?: 'cards' | 'concepts' | 'errors' | 'speaking') => void;
+  onGoToDeclensions?: () => void;
 }
 
 const ALL_LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -45,22 +51,39 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
   onAutoLaunchConsumed,
   onUpdateProfile,
   onGoToReview,
+  onGoToDeclensions,
 }) => {
   const completedIds = profile.completedLessonIds ?? [];
   const [selectedLevel, setSelectedLevel] = useState<Level>(profile.estimatedLevel || 'A1');
   const [previewLesson, setPreviewLesson] = useState<LessonData | null>(null);
   const [activeLesson, setActiveLesson] = useState<LessonData | null>(null);
   const [inProgressMap, setInProgressMap] = useState<Record<string, LessonProgressRecord>>({});
+  const [dueCardsCount, setDueCardsCount] = useState(0);
+  const [masteryMap, setMasteryMap] = useState<Record<string, ConceptMasteryRecord>>({});
   const [lightMode, setLightMode] = useState(false);
 
   const loadProgress = async () => {
-    const list = await db.lessonProgress.toArray();
+    const now = Date.now();
+    const [list, cards, masteryList] = await Promise.all([
+      db.lessonProgress.toArray(),
+      db.fsrsCards.toArray(),
+      db.mastery.toArray(),
+    ]);
     setInProgressMap(Object.fromEntries(list.map((p) => [p.lessonId, p])));
+    setDueCardsCount(cards.filter((c) => c.state !== 'new' && c.due <= now).length);
+    setMasteryMap(
+      Object.fromEntries(masteryList.map((m) => [m.conceptId, m as ConceptMasteryRecord]))
+    );
   };
 
   useEffect(() => {
     void loadProgress();
   }, [activeLesson]);
+
+  const conceptSchedule = useMemo(
+    () => evaluateConceptSchedule(ALL_REVIEWABLE_CONCEPTS, masteryMap, todayIso()),
+    [masteryMap]
+  );
 
   useEffect(() => {
     if (autoLaunchLessonId) {
@@ -106,6 +129,8 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
       <LessonPlayer
         lesson={activeLesson}
         capitalizationMode={profile.capitalizationMode}
+        umlautMode={profile.umlautMode ?? 'tolerant'}
+        presentedLexemeIds={profile.presentedLexemeIds ?? []}
         speechRate={profile.speechRate}
         autoPlayAudio={profile.autoPlayAudio ?? true}
         soundEffectsEnabled={profile.soundEffectsEnabled ?? true}
@@ -336,6 +361,90 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
           </div>
         </div>
       )}
+
+      {/* Bandeau quotidien : révisions dues (cartes + grammaire/déclinaisons) */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => onGoToReview('cards')}
+          className="w-full min-w-0 flex items-center justify-between gap-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-4 text-left hover:border-indigo-400 transition min-h-[64px] cursor-pointer"
+        >
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 inline-flex items-center justify-center shrink-0">
+              <Layers className="w-5 h-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                {dueCardsCount > 0
+                  ? `${dueCardsCount} carte${dueCardsCount > 1 ? 's' : ''} à réviser`
+                  : 'Cartes de vocabulaire'}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                {dueCardsCount > 0
+                  ? 'Prêtes aujourd’hui en phrases complètes'
+                  : 'À jour · réviser ou découvrir de nouveaux mots'}
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0 whitespace-nowrap">
+            Réviser →
+          </span>
+        </button>
+
+        {conceptSchedule.dueNow.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => onGoToReview('concepts')}
+            className="w-full min-w-0 flex items-center justify-between gap-2.5 rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/30 p-3.5 sm:p-4 text-left hover:border-amber-400 transition min-h-[64px] cursor-pointer"
+          >
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <span className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 inline-flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                  {conceptSchedule.dueNow.length} notion{conceptSchedule.dueNow.length > 1 ? 's' : ''} à réviser
+                </p>
+                <p className="text-xs text-amber-800 dark:text-amber-300 truncate">
+                  {conceptSchedule.dueNow[0].concept.title}
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-bold text-amber-800 dark:text-amber-300 shrink-0 whitespace-nowrap">
+              5 q. →
+            </span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => (onGoToDeclensions ? onGoToDeclensions() : onGoToReview('concepts'))}
+            className="w-full min-w-0 flex items-center justify-between gap-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-4 text-left hover:border-indigo-400 transition min-h-[64px] cursor-pointer"
+          >
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <span className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 inline-flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                  {conceptSchedule.upcoming.length > 0
+                    ? 'Notions à jour'
+                    : 'Déclinaisons & grammaire'}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  {conceptSchedule.upcoming.length > 0
+                    ? `Prochaine confirmation dans ${conceptSchedule.upcoming[0].daysUntilDue} j`
+                    : conceptSchedule.notStarted[0]
+                    ? `Conseillé : ${conceptSchedule.notStarted[0].title}`
+                    : 'Série express de 5 questions'}
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0 whitespace-nowrap">
+              Ouvrir →
+            </span>
+          </button>
+        )}
+      </div>
 
       {/* Chemin vertical du niveau sélectionné */}
       <div className="space-y-6">

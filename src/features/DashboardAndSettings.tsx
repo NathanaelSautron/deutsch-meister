@@ -280,6 +280,22 @@ export const DashboardAndSettings: React.FC<DashboardProps> = ({
             </label>
 
             <label className="flex items-center justify-between gap-2">
+              <span>Lettres ä, ö, ü, ß</span>
+              <select
+                value={profile.umlautMode ?? 'tolerant'}
+                onChange={(e) =>
+                  void onUpdateProfile({
+                    umlautMode: e.target.value as 'tolerant' | 'strict',
+                  })
+                }
+                className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-semibold min-h-[40px]"
+              >
+                <option value="tolerant">Tolérant (accepte ae, oe, ue, ss)</option>
+                <option value="strict">Strict (exige ä, ö, ü, ß)</option>
+              </select>
+            </label>
+
+            <label className="flex items-center justify-between gap-2">
               <span>Son automatique à la découverte</span>
               <input
                 type="checkbox"

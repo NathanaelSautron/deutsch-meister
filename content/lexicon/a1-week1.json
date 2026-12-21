@@ -544,8 +544,9 @@
     "collocations": [],
     "wordFamily": [],
     "source": {
-      "origin": "ai_unverified",
-      "note": "Formes corrigées à la main (le fichier source contenait une erreur) — à revérifier dans noms.csv"
+      "origin": "file",
+      "file": "sources/donnees/noms.csv",
+      "note": "Genre vérifié dans noms.csv ; nom indénombrable (pas de pluriel courant)"
     },
     "noun": {
       "gender": "die",

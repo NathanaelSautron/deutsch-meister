@@ -30,6 +30,7 @@ import {
   checkGermanAnswer,
   type AnswerStatus,
   type CapitalizationMode,
+  type UmlautMode,
 } from '../domain/answerChecker';
 import { buildPresentRows, buildTenseExamples } from '../domain/verbConjugation';
 import {
@@ -46,12 +47,14 @@ import { playFeedbackChime, speakGerman } from '../audio/speech';
 import { GermanInputBar } from '../components/GermanInputBar';
 import { SourceBadge } from '../components/SourceBadge';
 import { AnswerDiff } from '../components/AnswerDiff';
+import { ClickableGermanText } from '../components/ClickableGermanText';
 
 
 /** Faux pour les noms sans pluriel usuel (marqués « — » ou « ? » dans le lexique). */
 const hasPlural = (plural: string) => Boolean(plural) && plural !== '—' && plural !== '?';
 interface VocabularyModuleProps {
   capitalizationMode: CapitalizationMode;
+  umlautMode?: UmlautMode;
   speechRate: number;
   autoPlayAudio?: boolean;
   soundEffectsEnabled?: boolean;
@@ -62,6 +65,7 @@ const LEVEL_FILTERS: Array<Level | 'ALL'> = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1'
 
 export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
   capitalizationMode,
+  umlautMode = 'tolerant',
   speechRate,
   autoPlayAudio = true,
   soundEffectsEnabled = true,
@@ -270,6 +274,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
 
     const res = checkGermanAnswer(answer, targets, capitalizationMode, {
       pos: currentCard.direction === 'cloze' ? currentLexeme.pos : undefined,
+      umlautMode,
     });
     playFeedbackChime(
       res.status === 'exact' ? 'success' : res.status === 'almost' ? 'almost' : 'error',
@@ -716,7 +721,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
               <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white break-words">
-                    {currentLexeme.exampleDe}
+                    <ClickableGermanText text={currentLexeme.exampleDe} />
                   </p>
                   <p className="text-xs text-slate-500">{currentLexeme.exampleFr}</p>
                 </div>

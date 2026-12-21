@@ -7,7 +7,7 @@ import {
   type GoetheMockRecord,
   type LegacyMasteryRecord,
 } from '../domain/mastery';
-import type { CapitalizationMode } from '../domain/answerChecker';
+import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
 import type { ErrorCategory, Level } from '../domain/schemas';
 import { isErrorResolved, recordErrorSuccess, toLocalDateIso } from './helpers';
 
@@ -19,6 +19,7 @@ export interface UserProfileRecord {
   dailyMinutes: 10 | 20 | 45 | 60;
   daysPerWeek: number;
   capitalizationMode: CapitalizationMode;
+  umlautMode?: UmlautMode;
   darkMode: boolean;
   uiLanguage: 'fr' | 'de';
   speechRate: number;
@@ -209,6 +210,7 @@ export const DEFAULT_PROFILE: UserProfileRecord = {
   dailyMinutes: 20,
   daysPerWeek: 6,
   capitalizationMode: 'strict',
+  umlautMode: 'tolerant',
   darkMode: false,
   uiLanguage: 'fr',
   speechRate: 0.9,
@@ -320,6 +322,28 @@ export async function markLexemesPresented(lexemeIds: string[]): Promise<UserPro
   await seedCardsForLexemes(lexemeIds);
   void syncMemoryMirror();
   return result;
+}
+
+/**
+ * Ajoute un mot cliqué ou cherché dans le dictionnaire directement dans la file
+ * de révisions du jour (marqué présenté + carte prioritaire due immédiatement).
+ */
+export async function prioritizeLexemeForReview(lexemeId: string): Promise<void> {
+  await markLexemesPresented([lexemeId]);
+  const now = Date.now();
+  const primaryId = `${lexemeId}::de_to_fr`;
+  const existing = await db.fsrsCards.get(primaryId);
+  if (existing) {
+    await db.fsrsCards.put({
+      ...existing,
+      state: existing.state === 'new' ? 'learning' : existing.state,
+      due: now,
+    });
+  } else {
+    const card = createNewFsrsCard(primaryId, lexemeId, 'de_to_fr', now);
+    await db.fsrsCards.put({ ...card, state: 'learning', due: now });
+  }
+  void syncMemoryMirror();
 }
 
 export async function saveLessonProgress(

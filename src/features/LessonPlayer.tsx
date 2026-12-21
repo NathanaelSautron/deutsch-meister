@@ -19,8 +19,14 @@ import {
   type LessonBuildTask,
   type LessonData,
 } from '../content/lessons';
+import { ALL_LEXICON } from '../content/loader';
 import { GENDER_STYLE, type Lexeme } from '../domain/schemas';
-import { checkGermanAnswer, type AnswerStatus, type CapitalizationMode } from '../domain/answerChecker';
+import {
+  checkGermanAnswer,
+  type AnswerStatus,
+  type CapitalizationMode,
+  type UmlautMode,
+} from '../domain/answerChecker';
 import { shuffleTokensNotAccepted } from '../domain/shuffle';
 import { blobToDataUrl, playFeedbackChime, speakGerman } from '../audio/speech';
 import {
@@ -38,11 +44,68 @@ import { GermanInputBar } from '../components/GermanInputBar';
 import { AnswerDiff } from '../components/AnswerDiff';
 import { SourceBadge } from '../components/SourceBadge';
 import { ChoiceList } from '../components/ChoiceList';
+import { ClickableGermanText } from '../components/ClickableGermanText';
 import { useChoiceHotkeys } from '../hooks/useChoiceHotkeys';
+
+/** Limite de reprises d'une même question dans une leçon (évite les boucles infinies). */
+export const MAX_LESSON_RETRIES = 2;
+
+function fisherYates<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/**
+ * Choisit des distracteurs variés de même nature grammaticale (POS) en priorité,
+ * tirés d'abord de la leçon puis des mots déjà vus, toujours mélangés aléatoirement.
+ */
+export function pickRecognitionDistractors(
+  target: Lexeme,
+  lessonLexemes: Lexeme[],
+  seenPool: Lexeme[] = [],
+  count = 2
+): string[] {
+  const targetFr = target.translationsFr[0];
+  const chosen: string[] = [];
+  const used = new Set<string>([targetFr.toLowerCase()]);
+
+  const takeFrom = (pool: Lexeme[]) => {
+    for (const candidate of fisherYates(pool)) {
+      if (chosen.length >= count) break;
+      if (candidate.id === target.id) continue;
+      const tr = candidate.translationsFr[0];
+      if (!tr || used.has(tr.toLowerCase())) continue;
+      used.add(tr.toLowerCase());
+      chosen.push(tr);
+    }
+  };
+
+  // 1. Même catégorie grammaticale dans la leçon
+  takeFrom(lessonLexemes.filter((l) => l.pos === target.pos));
+  // 2. Même catégorie grammaticale dans les mots déjà vus (ou du même niveau)
+  if (chosen.length < count) {
+    takeFrom(seenPool.filter((l) => l.pos === target.pos));
+  }
+  // 3. Repli : autres mots de la leçon puis du pool déjà vu
+  if (chosen.length < count) {
+    takeFrom(lessonLexemes);
+  }
+  if (chosen.length < count) {
+    takeFrom(seenPool);
+  }
+
+  return chosen;
+}
 
 interface LessonPlayerProps {
   lesson: LessonData;
   capitalizationMode: CapitalizationMode;
+  umlautMode?: UmlautMode;
+  presentedLexemeIds?: string[];
   speechRate: number;
   autoPlayAudio: boolean;
   soundEffectsEnabled: boolean;
@@ -75,6 +138,8 @@ interface RecognitionItem {
 export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   lesson,
   capitalizationMode,
+  umlautMode = 'tolerant',
+  presentedLexemeIds = [],
   speechRate,
   autoPlayAudio,
   soundEffectsEnabled,
@@ -91,12 +156,22 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   const initialRecItems = useMemo<RecognitionItem[]>(() => {
     const items: RecognitionItem[] = [];
     const subset = lexemes.slice(0, Math.min(5, lexemes.length));
+    const seenSet = new Set(presentedLexemeIds);
+    const seenLexemes = ALL_LEXICON.filter((l) => seenSet.has(l.id));
+    const fallbackLevel = lexemes[0]?.level ?? 'A1';
+    const fallbackSameLevel =
+      seenLexemes.length >= 6
+        ? seenLexemes
+        : ALL_LEXICON.filter((l) => l.level === fallbackLevel);
+
     for (let i = 0; i < subset.length; i++) {
       const target = subset[i];
-      const distractors = lexemes
-        .filter((l) => l.id !== target.id)
-        .slice(0, 2)
-        .map((l) => l.translationsFr[0]);
+      const distractors = pickRecognitionDistractors(
+        target,
+        lexemes,
+        seenLexemes.length > 0 ? [...seenLexemes, ...fallbackSameLevel] : fallbackSameLevel,
+        2
+      );
       const opts = shuffleTokensNotAccepted(
         [target.translationsFr[0], ...distractors],
         []
@@ -128,6 +203,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       });
     }
     return items;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lexemes, lesson]);
 
   const [recQueue, setRecQueue] = useState<RecognitionItem[]>(initialRecItems);
@@ -253,13 +329,27 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       const fails = (recFails[currentRec.id] ?? 0) + 1;
       setRecFails((f) => ({ ...f, [currentRec.id]: fails }));
       setTrickyWords((prev) => Array.from(new Set([...prev, currentRec.promptDe])));
-      // Reprogrammer en fin d'étape jusqu'à réussite (max 1 ajout en attente)
-      setRecQueue((q) => [...q, currentRec]);
-      const msg =
-        fails >= 2
-          ? `Indice : ${currentRec.hintFr} — Réponse : ${currentRec.explanationFr}`
-          : `Pas tout à fait. ${currentRec.explanationFr} Elle reviendra en fin d’étape.`;
-      setRecFeedback({ ok: false, text: msg });
+
+      if (fails <= MAX_LESSON_RETRIES) {
+        setRecQueue((q) => [...q, currentRec]);
+        const msg =
+          fails >= 2
+            ? `Indice : ${currentRec.hintFr} — Réponse : ${currentRec.explanationFr} (dernière reprise en fin d’étape).`
+            : `Pas tout à fait. ${currentRec.explanationFr} Elle reviendra en fin d’étape.`;
+        setRecFeedback({ ok: false, text: msg });
+      } else {
+        await logUserError({
+          category: 'vocabulaire',
+          prompt: `Sens de « ${currentRec.promptDe} »`,
+          expected: currentRec.correctOption,
+          actual: opt,
+          explanation: currentRec.explanationFr,
+        });
+        setRecFeedback({
+          ok: false,
+          text: `On passe à la suite pour aujourd’hui : ce mot est enregistré dans tes erreurs à revoir. ${currentRec.explanationFr}`,
+        });
+      }
     }
   };
 
@@ -294,6 +384,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       currentBuildTask.kind === 'reorder' ? reorderPicked.join(' ') : buildInput;
     const res = checkGermanAnswer(raw, currentBuildTask.accepted, capitalizationMode, {
       pos: currentBuildTask.pos,
+      umlautMode,
     });
     playFeedbackChime(
       res.status === 'exact' ? 'success' : res.status === 'almost' ? 'almost' : 'error',
@@ -317,7 +408,6 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     } else {
       const fails = (buildFails[currentBuildTask.id] ?? 0) + 1;
       setBuildFails((f) => ({ ...f, [currentBuildTask.id]: fails }));
-      setBuildQueue((q) => [...q, currentBuildTask]);
       await logUserError({
         category: currentBuildTask.errorCategory,
         prompt: currentBuildTask.promptFr,
@@ -325,10 +415,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         actual: raw || '(vide)',
         explanation: currentBuildTask.explanationFr,
       });
-      const detail =
-        fails >= 2
-          ? `Indice : ${currentBuildTask.hintFr} — ${currentBuildTask.explanationFr}`
-          : `${res.feedbackFr} ${currentBuildTask.explanationFr}`;
+
+      let detail: string;
+      if (fails <= MAX_LESSON_RETRIES) {
+        setBuildQueue((q) => [...q, currentBuildTask]);
+        detail =
+          fails >= 2
+            ? `Indice : ${currentBuildTask.hintFr} — ${currentBuildTask.explanationFr} (dernière reprise en fin d’étape).`
+            : `${res.feedbackFr} ${currentBuildTask.explanationFr}`;
+      } else {
+        detail = `On passe à la suite pour aujourd’hui : cet exercice est ajouté à tes erreurs à revoir demain. ${currentBuildTask.explanationFr}`;
+      }
       setBuildFeedback({
         status: 'wrong',
         text: detail,
@@ -538,7 +635,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             <div className="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 text-left flex items-center justify-between gap-2">
               <div>
                 <p className="font-semibold text-base text-slate-900 dark:text-white">
-                  {currentDiscoverLex.exampleDe}
+                  <ClickableGermanText text={currentDiscoverLex.exampleDe} />
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">{currentDiscoverLex.exampleFr}</p>
               </div>
@@ -675,7 +772,9 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                   className="rounded-xl border border-indigo-100 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/30 p-3.5 flex items-center justify-between gap-2"
                 >
                   <div>
-                    <p className="font-bold text-base">{ex.de}</p>
+                    <p className="font-bold text-base">
+                      <ClickableGermanText text={ex.de} />
+                    </p>
                     <p className="text-xs text-slate-500">{ex.fr}</p>
                   </div>
                   <button
@@ -865,7 +964,9 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                       <span className="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400">
                         {line.speaker}
                       </span>
-                      <p className="font-semibold text-base">{line.de}</p>
+                      <p className="font-semibold text-base">
+                        <ClickableGermanText text={line.de} />
+                      </p>
                       <p className="text-xs text-slate-500">{line.fr}</p>
                     </div>
                     <button
