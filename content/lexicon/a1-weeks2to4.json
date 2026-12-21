@@ -191,17 +191,16 @@
     "collocations": [],
     "wordFamily": [],
     "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+      "origin": "ai_unverified",
+      "note": "Formes corrigées à la main (le fichier source contenait une erreur) — à revérifier dans noms.csv"
     },
     "noun": {
       "gender": "das",
-      "plural": "Deutschländer",
-      "genitiveSg": "Deutschland",
+      "plural": "—",
+      "genitiveSg": "Deutschlands",
       "accusativeSg": "Deutschland",
       "dativeSg": "Deutschland",
-      "dativePl": "Deutschländern"
+      "dativePl": "—"
     }
   },
   {
@@ -219,17 +218,16 @@
     "collocations": [],
     "wordFamily": [],
     "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+      "origin": "ai_unverified",
+      "note": "Formes corrigées à la main (le fichier source contenait une erreur) — à revérifier dans noms.csv"
     },
     "noun": {
       "gender": "die",
-      "plural": "Schweizen",
+      "plural": "—",
       "genitiveSg": "Schweiz",
       "accusativeSg": "Schweiz",
       "dativeSg": "Schweiz",
-      "dativePl": "Schweizen"
+      "dativePl": "—"
     }
   },
   {
@@ -897,17 +895,16 @@
     "collocations": [],
     "wordFamily": [],
     "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+      "origin": "ai_unverified",
+      "note": "Formes corrigées à la main (le fichier source contenait une erreur) — à revérifier dans noms.csv"
     },
     "noun": {
-      "gender": "der",
-      "plural": "?",
-      "genitiveSg": "?",
-      "accusativeSg": "?",
-      "dativeSg": "?",
-      "dativePl": "?"
+      "gender": "das",
+      "plural": "Alter",
+      "genitiveSg": "Alters",
+      "accusativeSg": "Alter",
+      "dativeSg": "Alter",
+      "dativePl": "Altern"
     }
   },
   {
@@ -1656,17 +1653,16 @@
     "collocations": [],
     "wordFamily": [],
     "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+      "origin": "ai_unverified",
+      "note": "Formes corrigées à la main (le fichier source contenait une erreur) — à revérifier dans noms.csv"
     },
     "noun": {
       "gender": "das",
-      "plural": "?",
-      "genitiveSg": "Obsts",
+      "plural": "—",
+      "genitiveSg": "Obst(e)s",
       "accusativeSg": "Obst",
       "dativeSg": "Obst",
-      "dativePl": "?"
+      "dativePl": "—"
     }
   },
   {
@@ -3128,9 +3124,9 @@
       "aimer bien",
       "vouloir (möchte)"
     ],
-    "exampleDe": "Ich möchte einen Tee trinken.",
-    "exampleFr": "Je voudrais boire un thé.",
-    "clozeTarget": "möchte",
+    "exampleDe": "Ich mag Tee lieber als Kaffee.",
+    "exampleFr": "J’aime mieux le thé que le café.",
+    "clozeTarget": "mag",
     "collocations": [],
     "wordFamily": [],
     "source": {
@@ -3256,17 +3252,16 @@
     "collocations": [],
     "wordFamily": [],
     "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+      "origin": "ai_unverified",
+      "note": "Formes corrigées à la main (le fichier source contenait une erreur) — à revérifier dans noms.csv"
     },
     "noun": {
       "gender": "der",
-      "plural": "Sporte",
+      "plural": "Sportarten",
       "genitiveSg": "Sports",
       "accusativeSg": "Sport",
       "dativeSg": "Sport",
-      "dativePl": "Sporten"
+      "dativePl": "Sportarten"
     }
   },
   {

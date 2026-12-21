@@ -3,6 +3,7 @@ import {
   Compass,
   Layers,
   GraduationCap,
+  Table2,
   BarChart3,
   Moon,
   Sun,
@@ -16,10 +17,11 @@ import {
 import { LearnHome } from './features/LearnHome';
 import { ReviewHub } from './features/ReviewHub';
 import { GrammarHub } from './features/GrammarHub';
+import { DeclensionHub } from './features/DeclensionHub';
 import { DashboardAndSettings } from './features/DashboardAndSettings';
 import { OnboardingFlow } from './features/OnboardingFlow';
 
-type MainTab = 'learn' | 'review' | 'grammar' | 'progress';
+type MainTab = 'learn' | 'review' | 'grammar' | 'declensions' | 'progress';
 
 const NAV_ITEMS: Array<{
   id: MainTab;
@@ -29,6 +31,7 @@ const NAV_ITEMS: Array<{
   { id: 'learn', label: 'Apprendre', icon: Compass },
   { id: 'review', label: 'Réviser', icon: Layers },
   { id: 'grammar', label: 'Grammaire', icon: GraduationCap },
+  { id: 'declensions', label: 'Déclinaisons', icon: Table2 },
   { id: 'progress', label: 'Progrès', icon: BarChart3 },
 ];
 
@@ -117,7 +120,8 @@ export function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold min-h-[40px] transition cursor-pointer ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`inline-flex items-center gap-2 rounded-xl px-3 lg:px-4 py-2 text-sm font-semibold min-h-[40px] transition cursor-pointer ${
                     active
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -172,9 +176,17 @@ export function App() {
         )}
         {tab === 'grammar' && (
           <GrammarHub
-            completedLessonIds={profile.completedLessonIds ?? []}
             capitalizationMode={profile.capitalizationMode}
             speechRate={profile.speechRate}
+            soundEffectsEnabled={profile.soundEffectsEnabled ?? true}
+            onGoToDeclensions={() => setTab('declensions')}
+          />
+        )}
+        {tab === 'declensions' && (
+          <DeclensionHub
+            capitalizationMode={profile.capitalizationMode}
+            speechRate={profile.speechRate}
+            soundEffectsEnabled={profile.soundEffectsEnabled ?? true}
           />
         )}
         {tab === 'progress' && (
@@ -191,7 +203,7 @@ export function App() {
         aria-label="Navigation mobile"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur"
       >
-        <div className="grid grid-cols-4">
+        <div className="grid grid-cols-5">
           {NAV_ITEMS.map((item) => {
             const active = tab === item.id;
             const Icon = item.icon;
@@ -200,14 +212,15 @@ export function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] text-[11px] font-semibold transition cursor-pointer ${
+                aria-current={active ? 'page' : undefined}
+                className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] text-[10px] leading-tight font-semibold transition cursor-pointer ${
                   active
                     ? 'text-indigo-600 dark:text-indigo-400'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
                 <Icon className="w-5 h-5" />
-                <span>{item.label}</span>
+                <span className="max-w-full truncate px-0.5">{item.label}</span>
               </button>
             );
           })}

@@ -57,6 +57,17 @@ export const DECLENSION_TABLES: DeclensionTable[] = [
       Genitiv: { M: '-en', F: '-en', N: '-en', Pl: '-en' },
     },
   },
+  {
+    id: 'adj_strong',
+    title: 'Adjectif épithète — déclinaison forte (sans article)',
+    subtitle: 'L’adjectif prend la terminaison de l’article défini (sauf génitif masc./neutre en -en)',
+    rows: {
+      Nominativ: { M: '-er', F: '-e', N: '-es', Pl: '-e' },
+      Akkusativ: { M: '-en', F: '-e', N: '-es', Pl: '-e' },
+      Dativ: { M: '-em', F: '-er', N: '-em', Pl: '-en' },
+      Genitiv: { M: '-en', F: '-er', N: '-en', Pl: '-er' },
+    },
+  },
 ];
 
 export const PERSONAL_PRONOUNS = [

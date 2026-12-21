@@ -37,6 +37,8 @@ import {
 import { GermanInputBar } from '../components/GermanInputBar';
 import { AnswerDiff } from '../components/AnswerDiff';
 import { SourceBadge } from '../components/SourceBadge';
+import { ChoiceList } from '../components/ChoiceList';
+import { useChoiceHotkeys } from '../hooks/useChoiceHotkeys';
 
 interface LessonPlayerProps {
   lesson: LessonData;
@@ -131,6 +133,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   const [recQueue, setRecQueue] = useState<RecognitionItem[]>(initialRecItems);
   const [recFails, setRecFails] = useState<Record<string, number>>({});
   const [recFeedback, setRecFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const [recPicked, setRecPicked] = useState<number | null>(null);
 
   // Step 4 (Construire) queue + retry tracking
   const [buildQueue, setBuildQueue] = useState<LessonBuildTask[]>(lesson.buildTasks);
@@ -262,11 +265,26 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
   const nextRec = () => {
     setRecFeedback(null);
+    setRecPicked(null);
     if (itemIndex + 1 < recQueue.length) {
       setItemIndex((i) => i + 1);
     } else {
       goToStep(2);
     }
+  };
+
+  // Actions Étape 5 : Écouter (question de compréhension)
+  const answerDialogue = (oi: number) => {
+    if (dialogueAnswer !== null) return;
+    const right = oi === lesson.dialogue.correctIndex;
+    setDialogueAnswer(oi);
+    setDialogueTextVisible(true);
+    playFeedbackChime(right ? 'success' : 'error', soundEffectsEnabled);
+    void recordDailyActivity({
+      exercisesCompleted: 1,
+      pointsEarned: right ? 5 : 2,
+      completedStep: 'reading',
+    });
   };
 
   // Actions Étape 4 : Construire
@@ -381,6 +399,43 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     await clearLessonProgress(lesson.id);
     goToStep(6);
   };
+
+  // Raccourcis clavier : 1-4 pour les QCM, Entrée pour valider / continuer (jamais pendant une saisie).
+  useChoiceHotkeys({
+    enabled: loadedResume,
+    optionCount:
+      stepIndex === 1 && currentRec && !recFeedback
+        ? currentRec.options.length
+        : stepIndex === 4 && dialogueAnswer === null
+        ? lesson.dialogue.options.length
+        : 0,
+    onSelect: (idx) => {
+      if (stepIndex === 1 && currentRec) {
+        setRecPicked(idx);
+        void answerRec(currentRec.options[idx]);
+      } else if (stepIndex === 4) {
+        answerDialogue(idx);
+      }
+    },
+    onEnter:
+      stepIndex === 0
+        ? () => nextDiscover()
+        : stepIndex === 1
+        ? recFeedback
+          ? () => nextRec()
+          : undefined
+        : stepIndex === 2
+        ? () => goToStep(3)
+        : stepIndex === 3
+        ? buildFeedback
+          ? () => nextBuild()
+          : currentBuildTask?.kind === 'reorder' && reorderPicked.length > 0
+          ? () => void validateBuild()
+          : undefined
+        : stepIndex === 4 && dialogueAnswer !== null
+        ? () => goToStep(5)
+        : undefined,
+  });
 
   const nextLesson = ALL_LESSONS.find((l) => l.globalNumber === lesson.globalNumber + 1);
   const overallProgressPercent = Math.round(((stepIndex + (stepIndex === 6 ? 1 : 0.3)) / 7) * 100);
@@ -561,19 +616,16 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               </div>
             )}
 
-            <div className="grid gap-2.5">
-              {currentRec.options.map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  disabled={Boolean(recFeedback)}
-                  onClick={() => void answerRec(opt)}
-                  className="w-full text-left rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-3.5 text-base font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-950 min-h-[48px] cursor-pointer"
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
+            <ChoiceList
+              options={currentRec.options}
+              onSelect={(idx) => {
+                setRecPicked(idx);
+                void answerRec(currentRec.options[idx]);
+              }}
+              pickedIndex={recPicked}
+              correctIndices={[currentRec.options.indexOf(currentRec.correctOption)]}
+              answered={Boolean(recFeedback)}
+            />
 
             {recFeedback && (
               <div className="space-y-3">
@@ -668,9 +720,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             </p>
 
             {currentBuildTask.sentenceWithBlank && (
-              <p className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 text-center text-lg font-bold">
-                {currentBuildTask.sentenceWithBlank}
-              </p>
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 text-center">
+                <p lang="de" className="text-lg font-bold">{currentBuildTask.sentenceWithBlank}</p>
+                {currentBuildTask.translationFr && (
+                  <p lang="fr" className="mt-1 text-sm italic text-slate-500 dark:text-slate-400">
+                    {currentBuildTask.translationFr}
+                  </p>
+                )}
+              </div>
             )}
 
             {(buildFails[currentBuildTask.id] ?? 0) >= 2 && !buildFeedback && (
@@ -834,37 +891,13 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
             <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <p className="font-bold text-base">{lesson.dialogue.questionFr}</p>
-              <div className="grid gap-2">
-                {lesson.dialogue.options.map((opt, oi) => {
-                  const picked = dialogueAnswer === oi;
-                  const right = oi === lesson.dialogue.correctIndex;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => {
-                        setDialogueAnswer(oi);
-                        setDialogueTextVisible(true);
-                        playFeedbackChime(right ? 'success' : 'error', soundEffectsEnabled);
-                        void recordDailyActivity({
-                          exercisesCompleted: 1,
-                          pointsEarned: right ? 5 : 2,
-                          completedStep: 'reading',
-                        });
-                      }}
-                      className={`w-full text-left rounded-xl border px-4 py-3 text-base font-semibold min-h-[48px] cursor-pointer ${
-                        picked
-                          ? right
-                            ? 'bg-emerald-600 text-white border-emerald-600'
-                            : 'bg-rose-600 text-white border-rose-600'
-                          : 'border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
+              <ChoiceList
+                options={lesson.dialogue.options}
+                onSelect={answerDialogue}
+                pickedIndex={dialogueAnswer}
+                correctIndices={[lesson.dialogue.correctIndex]}
+                answered={dialogueAnswer !== null}
+              />
             </div>
 
             {dialogueAnswer !== null && (

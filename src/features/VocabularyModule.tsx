@@ -47,6 +47,9 @@ import { GermanInputBar } from '../components/GermanInputBar';
 import { SourceBadge } from '../components/SourceBadge';
 import { AnswerDiff } from '../components/AnswerDiff';
 
+
+/** Faux pour les noms sans pluriel usuel (marqués « — » ou « ? » dans le lexique). */
+const hasPlural = (plural: string) => Boolean(plural) && plural !== '—' && plural !== '?';
 interface VocabularyModuleProps {
   capitalizationMode: CapitalizationMode;
   speechRate: number;
@@ -560,12 +563,14 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
 
                 {currentCard.direction === 'cloze' && (
                   <div className="space-y-2">
-                    <p className="text-lg font-bold text-slate-900 dark:text-white">
-                      {currentLexeme.exampleDe.replace(currentLexeme.clozeTarget, '_____')}
-                    </p>
-                    <p className="text-sm font-medium text-indigo-700 dark:text-indigo-300">
-                      « {currentLexeme.exampleFr} »
-                    </p>
+                    <div>
+                      <p lang="de" className="text-lg font-bold text-slate-900 dark:text-white">
+                        {currentLexeme.exampleDe.replace(currentLexeme.clozeTarget, '_____')}
+                      </p>
+                      <p lang="fr" className="mt-0.5 text-sm italic text-slate-500 dark:text-slate-400">
+                        {currentLexeme.exampleFr}
+                      </p>
+                    </div>
                     <p className="text-xs text-slate-500">
                       Écris le mot manquant sous sa forme exacte dans la phrase (conjugué ou décliné).
                     </p>
@@ -866,7 +871,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                   <p>
                     <strong>Pluriel :</strong>{' '}
                     <span className="font-bold text-violet-700 dark:text-violet-300">
-                      ◆◆ die {currentLexeme.noun.plural}
+                      {hasPlural(currentLexeme.noun.plural) ? `◆◆ die ${currentLexeme.noun.plural}` : 'pas de pluriel courant'}
                     </span>
                   </p>
                   {hasSeenAccusative ? (
@@ -995,7 +1000,7 @@ export const LexemeDetailCard: React.FC<{ lexeme: Lexeme; speechRate: number }> 
           <span className="text-base font-bold text-slate-900 dark:text-white">{lexeme.lemma}</span>
           {lexeme.noun && (
             <span className="text-xs text-slate-500">
-              Pl. <strong className="text-violet-700 dark:text-violet-300">die {lexeme.noun.plural}</strong>
+              Pl. <strong className="text-violet-700 dark:text-violet-300">{hasPlural(lexeme.noun.plural) ? `die ${lexeme.noun.plural}` : '—'}</strong>
             </span>
           )}
         </div>

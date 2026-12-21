@@ -851,11 +851,11 @@
     },
     "noun": {
       "gender": "die",
-      "plural": "?",
+      "plural": "—",
       "genitiveSg": "Gesundheit",
       "accusativeSg": "Gesundheit",
       "dativeSg": "Gesundheit",
-      "dativePl": "?"
+      "dativePl": "—"
     }
   },
   {
@@ -1423,11 +1423,11 @@
     },
     "noun": {
       "gender": "das",
-      "plural": "?",
+      "plural": "—",
       "genitiveSg": "Vertrauens",
       "accusativeSg": "Vertrauen",
       "dativeSg": "Vertrauen",
-      "dativePl": "?"
+      "dativePl": "—"
     }
   },
   {
@@ -1656,17 +1656,16 @@
     "collocations": [],
     "wordFamily": [],
     "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+      "origin": "ai_unverified",
+      "note": "Formes corrigées à la main (le fichier source contenait une erreur) — à revérifier dans noms.csv"
     },
     "noun": {
       "gender": "der",
-      "plural": "Räte",
+      "plural": "Ratschläge",
       "genitiveSg": "Rates",
       "accusativeSg": "Rat",
       "dativeSg": "Rat",
-      "dativePl": "Räten"
+      "dativePl": "Ratschlägen"
     }
   },
   {
@@ -1719,11 +1718,11 @@
     },
     "noun": {
       "gender": "die",
-      "plural": "?",
+      "plural": "—",
       "genitiveSg": "Geduld",
       "accusativeSg": "Geduld",
       "dativeSg": "Geduld",
-      "dativePl": "?"
+      "dativePl": "—"
     }
   },
   {

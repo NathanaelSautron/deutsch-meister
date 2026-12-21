@@ -544,17 +544,16 @@
     "collocations": [],
     "wordFamily": [],
     "source": {
-      "origin": "file",
-      "file": "sources/donnees/noms.csv",
-      "note": "Genre, pluriel et formes vérifiés dans noms.csv"
+      "origin": "ai_unverified",
+      "note": "Formes corrigées à la main (le fichier source contenait une erreur) — à revérifier dans noms.csv"
     },
     "noun": {
       "gender": "die",
-      "plural": "Milche",
+      "plural": "—",
       "genitiveSg": "Milch",
       "accusativeSg": "Milch",
       "dativeSg": "Milch",
-      "dativePl": "Milchen"
+      "dativePl": "—"
     }
   },
   {

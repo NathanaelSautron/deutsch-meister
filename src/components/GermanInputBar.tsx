@@ -8,6 +8,8 @@ interface GermanInputBarProps {
   multiline?: boolean;
   disabled?: boolean;
   ariaLabel?: string;
+  /** Place le curseur dans le champ à l'affichage (uniquement sur ordinateur, pour ne pas ouvrir le clavier mobile). */
+  autoFocus?: boolean;
 }
 
 const SPECIAL_CHARS = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
@@ -20,7 +22,10 @@ export const GermanInputBar: React.FC<GermanInputBarProps> = ({
   multiline = false,
   disabled = false,
   ariaLabel = 'Champ de réponse en allemand',
+  autoFocus = false,
 }) => {
+  const focusOnMount =
+    autoFocus && typeof window !== 'undefined' && window.matchMedia?.('(pointer: fine)').matches;
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
 
   const insertChar = (ch: string) => {
@@ -65,6 +70,12 @@ export const GermanInputBar: React.FC<GermanInputBarProps> = ({
             }
           }}
           disabled={disabled}
+          autoFocus={focusOnMount}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          lang="de"
           aria-label={ariaLabel}
           placeholder={placeholder}
           className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-indigo-500"

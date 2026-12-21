@@ -21,6 +21,7 @@ import {
   type ExportBundle,
   type UserProfileRecord,
 } from '../storage/db';
+import { toLocalDateIso } from '../storage/helpers';
 import type { Level } from '../domain/schemas';
 import { GoetheAndErrors } from './GoetheAndErrors';
 
@@ -49,9 +50,8 @@ export const DashboardAndSettings: React.FC<DashboardProps> = ({
   useEffect(() => {
     void (async () => {
       const logs = await db.dailyLogs.toArray();
-      const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
-        .toISOString()
-        .slice(0, 10);
+      // Dates locales (jamais UTC) : sinon un apprenant qui révise après minuit en France perd une journée.
+      const sevenDaysAgo = toLocalDateIso(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));
       const recent = logs.filter((l) => l.date >= sevenDaysAgo);
       const sec = recent.reduce((acc, l) => acc + l.speakingSeconds, 0);
       setWeeklySpeakingMin(Math.round(sec / 60));
@@ -77,7 +77,7 @@ export const DashboardAndSettings: React.FC<DashboardProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `deutschmeister-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `deutschmeister-sauvegarde-${toLocalDateIso()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
