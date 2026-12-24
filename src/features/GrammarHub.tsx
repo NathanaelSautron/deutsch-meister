@@ -8,6 +8,7 @@ import { speakGerman } from '../audio/speech';
 import { DrillRunner, type DrillItem } from '../components/DrillRunner';
 import { ClickableGermanText } from '../components/ClickableGermanText';
 import { MASTERY_LABEL } from './DeclensionHub';
+import { ProductionHub } from './ProductionHub';
 
 export interface GrammarCardData {
   id: string;
@@ -311,6 +312,7 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
 }) => {
   const [levelFilter, setLevelFilter] = useState<Level | 'ALL'>('ALL');
   const [openCardId, setOpenCardId] = useState<string>('');
+  const [showProduction, setShowProduction] = useState(false);
   const [activeCard, setActiveCard] = useState<GrammarCardData | null>(null);
   const [mastery, setMastery] = useState<Record<string, ConceptMasteryRecord>>({});
 
@@ -324,6 +326,18 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
   }, [loadMastery]);
 
   const visibleCards = levelFilter === 'ALL' ? GRAMMAR_CARDS : GRAMMAR_CARDS.filter((c) => c.level === levelFilter);
+
+  if (showProduction) {
+    return (
+      <ProductionHub
+        capitalizationMode={capitalizationMode}
+        umlautMode={umlautMode}
+        speechRate={speechRate}
+        soundEffectsEnabled={soundEffectsEnabled}
+        onBack={() => setShowProduction(false)}
+      />
+    );
+  }
 
   if (activeCard) {
     return (
@@ -361,6 +375,19 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
           Conjugaison, ordre des mots, temps et modes. Chaque fiche : exemple audio, règle, tableau, piège francophone, puis exercices.
         </p>
       </div>
+
+      <button
+        type="button"
+        onClick={() => setShowProduction(true)}
+        className="w-full flex items-center justify-between gap-3 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/40 px-4 py-3 text-left text-sm min-h-[48px] cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950"
+      >
+        <span>
+          <strong>Écrire des phrases entières</strong> : transformer, relier et reformuler, de A1 à C1.
+        </span>
+        <span className="inline-flex items-center gap-1 font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
+          Écrire <ArrowRight className="w-4 h-4" />
+        </span>
+      </button>
 
       <button
         type="button"

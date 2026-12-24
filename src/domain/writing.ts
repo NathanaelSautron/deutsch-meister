@@ -4,6 +4,11 @@ export function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
+/** Nombre de phrases, d'après la ponctuation finale. Une dernière phrase sans point compte aussi. */
+export function countSentences(text: string): number {
+  return text.split(/[.!?…]+(?=\s|$)/).filter((s) => /[A-Za-zÄÖÜäöüß]/.test(s)).length;
+}
+
 /** Texte prêt à coller pour demander une correction à un professeur ou à un assistant. */
 export function buildCorrectionRequest(task: WritingTask, text: string): string {
   return [

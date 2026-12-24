@@ -52,7 +52,18 @@ export const GermanInputBar: React.FC<GermanInputBarProps> = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
-          rows={4}
+          onKeyDown={(e) => {
+            // Exercice : Entrée valide (Maj + Entrée garde le retour à la ligne). Texte libre : comportement normal.
+            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && onSubmit) {
+              e.preventDefault();
+              onSubmit();
+            }
+          }}
+          rows={onSubmit ? 3 : 4}
+          autoFocus={focusOnMount}
+          autoCorrect={onSubmit ? 'off' : undefined}
+          spellCheck={onSubmit ? false : undefined}
+          lang="de"
           aria-label={ariaLabel}
           placeholder={placeholder}
           className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-indigo-500"

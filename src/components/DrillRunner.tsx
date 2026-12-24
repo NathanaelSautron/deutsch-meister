@@ -10,6 +10,7 @@ import {
   Target,
   RotateCcw,
   Timer,
+  Lightbulb,
 } from 'lucide-react';
 import type { ErrorCategory } from '../domain/schemas';
 import {
@@ -22,6 +23,8 @@ import { secondsForQuestion, secondsLeft } from '../domain/questionTimer';
 import { logUserError, recordConceptScore, recordDailyActivity } from '../storage/db';
 import { playFeedbackChime, speakGerman } from '../audio/speech';
 import { useChoiceHotkeys } from '../hooks/useChoiceHotkeys';
+import { closestAccepted, describeSentenceGap, productionHints } from '../domain/sentenceProduction';
+import { AnswerDiff } from './AnswerDiff';
 import { ChoiceList } from './ChoiceList';
 import { GermanInputBar } from './GermanInputBar';
 import { ClickableGermanText } from './ClickableGermanText';
@@ -39,13 +42,15 @@ export interface DrillItem {
   cue?: string;
   /** Traduction française de la phrase complète, affichée en style secondaire. Ne révèle ni genre ni cas. */
   translationFr?: string;
+  /** Vrai si l'on attend une phrase entière, écrite à partir de `sentence`. */
+  production?: boolean;
   /** Options du QCM. Absent = réponse à écrire (production). */
   options?: string[];
   accepted: string[];
   /** La règle (pas seulement la bonne réponse). */
   explanation: string;
   errorCategory: ErrorCategory;
-  pos?: 'noun' | 'verb';
+  pos?: 'noun' | 'verb' | 'phrase';
 }
 
 export interface DrillSummary {
@@ -65,7 +70,7 @@ interface DrillRunnerProps {
   umlautMode?: UmlautMode;
   speechRate: number;
   soundEffectsEnabled?: boolean;
-  completedStep: 'grammar' | 'declension';
+  completedStep: 'grammar' | 'declension' | 'writing';
   backLabel: string;
   onExit: () => void;
   onFinished?: (summary: DrillSummary) => void;
@@ -125,7 +130,13 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   const [pos, setPos] = useState(0);
   const [input, setInput] = useState('');
   const [picked, setPicked] = useState<number | null>(null);
-  const [feedback, setFeedback] = useState<{ status: AnswerStatus; text: string } | null>(null);
+  const [feedback, setFeedback] = useState<{
+    status: AnswerStatus;
+    text: string;
+    /** Phrase entière attendue (exercices de production), à comparer et à écouter. */
+    model?: string;
+  } | null>(null);
+  const [hintsShown, setHintsShown] = useState(0);
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
   const [missed, setMissed] = useState<DrillItem[]>([]);
   const [finished, setFinished] = useState(false);
@@ -137,6 +148,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   const item = entry?.item;
 
   const restart = () => {
+    setHintsShown(0);
     setQueue(buildQueue(items));
     setPos(0);
     setInput('');
@@ -147,16 +159,18 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
     setFinished(false);
   };
 
-  /** Rappel actif : une question manquée revient une fois en fin de série. */
+  /** Rappel actif : une question manquée (ou réussie avec un indice) revient une fois en fin de série. */
+  const requeue = (current: QueueEntry) => {
+    if (current.isRetry) return;
+    setQueue((q) => [
+      ...q,
+      { item: current.item, options: current.options ? shuffled(current.options) : undefined, isRetry: true },
+    ]);
+  };
   const requeueMissed = (current: QueueEntry) => {
     const missedItem = current.item;
     setMissed((m) => (m.some((x) => x.id === missedItem.id) ? m : [...m, missedItem]));
-    if (!current.isRetry) {
-      setQueue((q) => [
-        ...q,
-        { item: missedItem, options: current.options ? shuffled(current.options) : undefined, isRetry: true },
-      ]);
-    }
+    requeue(current);
   };
 
   const submit = async (choiceIndex?: number) => {
@@ -165,6 +179,8 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
     let isCorrect: boolean;
     let checkerMsg = '';
     let raw: string;
+    let model: string | undefined;
+    const helped = hintsShown > 0;
 
     if (entry.options) {
       if (choiceIndex === undefined) return;
@@ -182,23 +198,39 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
       status = res.status;
       isCorrect = res.isAccepted;
       checkerMsg = res.status === 'exact' ? '' : res.feedbackFr;
+      if (item.production) {
+        model = res.matchedAnswer ?? closestAccepted(raw, item.accepted);
+        if (res.status === 'wrong') checkerMsg = describeSentenceGap(raw, model);
+        // Phrase juste, mais majuscule ou lettre spéciale oubliée : garder le rappel.
+        if (res.status === 'exact') checkerMsg = res.feedbackFr.replace(/^Exact !\s*/, '');
+      }
     }
 
     playFeedbackChime(status === 'exact' ? 'success' : status === 'almost' ? 'almost' : 'error', soundEffectsEnabled);
 
+    // Le message du correcteur commence déjà par « Presque ! ».
     const head =
-      status === 'exact' ? 'Exact !' : status === 'almost' ? 'Presque !' : `Réponse attendue : « ${item.accepted[0]} ».`;
-    setFeedback({ status, text: [head, checkerMsg, item.explanation].filter(Boolean).join(' ') });
+      status === 'exact'
+        ? 'Exact !'
+        : status === 'almost'
+        ? ''
+        : item.production
+        ? 'Pas tout à fait.'
+        : `Réponse attendue : « ${item.accepted[0]} ».`;
+    const helpedMsg = isCorrect && helped && !entry.isRetry ? 'Tu la referas sans indice en fin de série.' : '';
+    setFeedback({ status, text: [head, checkerMsg, item.explanation, helpedMsg].filter(Boolean).join(' '), model });
 
-    if (!entry.isRetry) {
-      if (isCorrect) setFirstTryCorrect((n) => n + 1);
+    if (isCorrect && !entry.isRetry) {
+      if (helped) requeue(entry);
+      else setFirstTryCorrect((n) => n + 1);
     }
     if (!isCorrect) {
       requeueMissed(entry);
     }
 
     await recordDailyActivity({ exercisesCompleted: 1, pointsEarned: isCorrect ? 5 : 2, completedStep });
-    await recordConceptScore(item.conceptId, isCorrect);
+    // Une réussite avec indice ne prouve pas la maîtrise : elle n'est pas comptée.
+    if (!isCorrect || !helped) await recordConceptScore(item.conceptId, isCorrect);
     if (status === 'wrong') {
       await logUserError({
         category: item.errorCategory,
@@ -222,6 +254,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
     setFeedback({
       status: 'wrong',
       text: `Temps écoulé ! Réponse attendue : « ${item.accepted[0]} ». ${item.explanation}`,
+      model: item.production ? item.accepted[0] : undefined,
     });
     requeueMissed(entry);
     await recordConceptScore(item.conceptId, false);
@@ -229,11 +262,11 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   const timeoutRef = useRef(handleTimeout);
   timeoutRef.current = handleTimeout;
 
-  const hasOptions = Boolean(entry?.options);
+  const questionKind = entry?.options ? 'choice' : item?.production ? 'sentence' : 'word';
   const ticking = timed && !feedback && !finished;
   useEffect(() => {
     if (!ticking) return;
-    const deadline = Date.now() + secondsForQuestion(hasOptions) * 1000;
+    const deadline = Date.now() + secondsForQuestion(questionKind) * 1000;
     setTimeLeft(secondsLeft(deadline, Date.now()));
     const id = window.setInterval(() => {
       const left = secondsLeft(deadline, Date.now());
@@ -244,13 +277,14 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
       }
     }, 250);
     return () => window.clearInterval(id);
-  }, [ticking, pos, hasOptions]);
+  }, [ticking, pos, questionKind]);
 
   const next = () => {
     if (!feedback) return;
     setFeedback(null);
     setPicked(null);
     setInput('');
+    setHintsShown(0);
     if (pos + 1 >= queue.length) {
       setFinished(true);
       onFinished?.({ total: items.length, firstTryCorrect, missed });
@@ -334,6 +368,8 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   if (!entry || !item) return null;
 
   const fullSentence = filledSentence(item);
+  const spokenSentence = item.production ? feedback?.model : fullSentence;
+  const hints = item.production ? productionHints(item.accepted[0]) : [];
   const correctIndices = entry.options
     ? entry.options.map((o, i) => (item.accepted.includes(o) ? i : -1)).filter((i) => i >= 0)
     : [];
@@ -430,18 +466,37 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
                 else next();
               }}
               disabled={Boolean(feedback)}
+              multiline={item.production}
               ariaLabel="Ta réponse en allemand"
-              placeholder="Écris le mot manquant"
+              placeholder={item.production ? 'Écris la phrase entière' : 'Écris le mot manquant'}
             />
+            {hintsShown > 0 && !feedback && (
+              <ul aria-live="polite" className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3 text-sm space-y-1">
+                {hints.slice(0, hintsShown).map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            )}
             {!feedback && (
-              <button
-                type="button"
-                onClick={() => void submit()}
-                disabled={!input.trim()}
-                className="w-full sm:w-auto rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white px-6 py-3 text-sm font-semibold min-h-[44px] cursor-pointer"
-              >
-                Vérifier (Entrée)
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => void submit()}
+                  disabled={!input.trim()}
+                  className="flex-1 sm:flex-none rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white px-6 py-3 text-sm font-semibold min-h-[44px] cursor-pointer"
+                >
+                  Vérifier <span className="hidden md:inline">(Entrée)</span>
+                </button>
+                {hintsShown < hints.length && !ticking && (
+                  <button
+                    type="button"
+                    onClick={() => setHintsShown((n) => n + 1)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-semibold min-h-[44px] cursor-pointer"
+                  >
+                    <Lightbulb className="w-4 h-4" /> {hintsShown === 0 ? 'Un indice' : 'Autre indice'}
+                  </button>
+                )}
+              </div>
             )}
           </div>
         )}
@@ -467,14 +522,22 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
               )}
               <span>{feedback.text}</span>
             </div>
+            {feedback.model && feedback.status === 'wrong' && input.trim() && (
+              <AnswerDiff userAnswer={input} expectedAnswer={feedback.model} />
+            )}
+            {feedback.model && feedback.status !== 'wrong' && (
+              <p className="text-base font-semibold">
+                <ClickableGermanText text={feedback.model} />
+              </p>
+            )}
             <div className="flex flex-wrap gap-2">
-              {fullSentence && (
+              {spokenSentence && (
                 <button
                   type="button"
-                  onClick={() => speakGerman(fullSentence, { rate: speechRate })}
+                  onClick={() => speakGerman(spokenSentence, { rate: speechRate })}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-semibold min-h-[44px] cursor-pointer"
                 >
-                  <Volume2 className="w-4 h-4" /> Écouter la phrase
+                  <Volume2 className="w-4 h-4" /> {item.production ? 'Écouter, puis répéter' : 'Écouter la phrase'}
                 </button>
               )}
               <button

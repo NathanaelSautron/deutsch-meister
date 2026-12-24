@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { BookHeart, BookOpen, Check, Copy, NotebookPen, PenLine, RotateCcw, Volume2 } from 'lucide-react';
 import { A1_UNIT1 } from '../content/loader';
-import type { ReadingText } from '../domain/schemas';
-import { buildCorrectionRequest, countWords } from '../domain/writing';
+import type { ReadingText, WritingTask } from '../domain/schemas';
+import { WRITING_TASKS } from '../content/writing-tasks';
+import { buildCorrectionRequest, countSentences, countWords } from '../domain/writing';
 import {
   db,
   recordDailyActivity,
@@ -333,15 +334,66 @@ async function saveToJournal(textDe: string, taskTitle?: string): Promise<void> 
   await recordDailyActivity({ writingCompleted: true, pointsEarned: 8 });
 }
 
+/** Les brouillons sont rangés avec les résumés de lecture, sous un identifiant distinct. */
+const draftId = (taskId: string) => `draft-${taskId}`;
+
 const WritingSection: React.FC = () => {
-  const task = A1_UNIT1.writingTask;
+  const [taskId, setTaskId] = useState(WRITING_TASKS[0].id);
+  const task = WRITING_TASKS.find((t) => t.id === taskId) ?? WRITING_TASKS[0];
+
+  return (
+    <div className="space-y-4">
+      <div className="space-y-1.5" role="group" aria-label="Choisir un sujet">
+        {WRITING_TASKS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-pressed={t.id === task.id}
+            onClick={() => setTaskId(t.id)}
+            className={`w-full flex items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm font-semibold min-h-[44px] cursor-pointer ${
+              t.id === task.id
+                ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50'
+                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+            }`}
+          >
+            <span className="shrink-0 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 px-2 py-0.5 text-xs font-extrabold">
+              {t.level}
+            </span>
+            {t.title}
+          </button>
+        ))}
+      </div>
+      <WritingTaskCard key={task.id} task={task} />
+    </div>
+  );
+};
+
+const WritingTaskCard: React.FC<{ task: WritingTask }> = ({ task }) => {
   const [text, setText] = useState('');
   const [checked, setChecked] = useState<Record<number, boolean>>({});
   const [showModel, setShowModel] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'copied' | 'saved' | 'error'; text: string } | null>(null);
   const [savedText, setSavedText] = useState<string | null>(null);
 
+  useEffect(() => {
+    let cancelled = false;
+    void db.readingSummaries.get(draftId(task.id)).then((rec) => {
+      // Ne jamais écraser ce qui a été tapé pendant le chargement.
+      if (!cancelled && rec) setText((current) => current || rec.textDe);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [task.id]);
+
+  const changeText = (next: string) => {
+    setText(next);
+    setNotice(null);
+    void db.readingSummaries.put({ readingId: draftId(task.id), textDe: next, updatedAt: Date.now() });
+  };
+
   const empty = !text.trim();
+  const sentenceCount = countSentences(text);
 
   const copy = async () => {
     try {
@@ -368,16 +420,19 @@ const WritingSection: React.FC = () => {
         <SourceBadge source={task.source} />
       </div>
 
-      <GermanInputBar
-        value={text}
-        onChange={(next) => {
-          setText(next);
-          setNotice(null);
-        }}
-        multiline
-        ariaLabel="Ton texte en allemand"
-        placeholder="Hallo Lukas! Mein Name ist…"
-      />
+      <div className="space-y-2" onBlur={() => void syncMemoryMirror()}>
+        <GermanInputBar
+          value={text}
+          onChange={changeText}
+          multiline
+          ariaLabel="Ton texte en allemand"
+          placeholder="Écris ton texte ici…"
+        />
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          {sentenceCount} phrase{sentenceCount > 1 ? 's' : ''} sur {task.minSentences} au minimum · {countWords(text)} mot
+          {countWords(text) > 1 ? 's' : ''} · brouillon sauvegardé sur cet appareil
+        </p>
+      </div>
 
       <fieldset className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-4 pb-2 pt-1">
         <legend className="px-1 text-sm font-bold">Relis-toi avant de finir</legend>

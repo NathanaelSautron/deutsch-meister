@@ -1,9 +1,13 @@
 /** Temps accordé par question en mode chrono (écrire prend plus de temps que choisir). */
 export const CHOICE_SECONDS = 15;
 export const TYPING_SECONDS = 25;
+export const SENTENCE_SECONDS = 60;
 
-export function secondsForQuestion(hasOptions: boolean): number {
-  return hasOptions ? CHOICE_SECONDS : TYPING_SECONDS;
+export type QuestionKind = 'choice' | 'word' | 'sentence';
+
+export function secondsForQuestion(kind: QuestionKind): number {
+  if (kind === 'choice') return CHOICE_SECONDS;
+  return kind === 'word' ? TYPING_SECONDS : SENTENCE_SECONDS;
 }
 
 /**

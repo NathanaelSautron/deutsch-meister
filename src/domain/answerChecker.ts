@@ -91,7 +91,7 @@ function analyzeCapitalization(
     const tUpper = /^[A-ZÄÖÜ]/.test(tw);
 
     if (tUpper && !uUpper) {
-      if (i === 0 && (options?.pos === 'verb' || targetWords.length === 1 && options?.pos !== 'noun')) {
+      if (i === 0 && (options?.pos === 'verb' || options?.pos === 'phrase' || targetWords.length === 1 && options?.pos !== 'noun')) {
         missingSentenceStartCap = true;
       } else if (i === 0 && targetWords.length > 1 && ['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'heute', 'morgen', 'guten', 'wie', 'wo', 'woher', 'hast', 'kommst', 'trinkst'].includes(tw.toLowerCase())) {
         missingSentenceStartCap = true;

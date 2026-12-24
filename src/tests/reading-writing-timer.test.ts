@@ -6,9 +6,10 @@ import { buildCorrectionRequest, countWords } from '../domain/writing';
 
 describe('Chrono des exercices', () => {
   it('laisse plus de temps pour écrire que pour choisir', () => {
-    expect(secondsForQuestion(true)).toBe(CHOICE_SECONDS);
-    expect(secondsForQuestion(false)).toBe(TYPING_SECONDS);
+    expect(secondsForQuestion('choice')).toBe(CHOICE_SECONDS);
+    expect(secondsForQuestion('word')).toBe(TYPING_SECONDS);
     expect(TYPING_SECONDS).toBeGreaterThan(CHOICE_SECONDS);
+    expect(secondsForQuestion('sentence')).toBeGreaterThan(TYPING_SECONDS);
   });
 
   it('se cale sur l’heure de fin, même après une longue pause du navigateur', () => {

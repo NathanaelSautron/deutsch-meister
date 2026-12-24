@@ -5,9 +5,11 @@ import { checkGermanAnswer } from '../domain/answerChecker';
 import {
   buildDueConceptDrillBatch,
   evaluateConceptSchedule,
+  type ConceptKind,
   type ScheduledConceptReview,
 } from '../domain/conceptReview';
 import type { ConceptMasteryRecord } from '../domain/mastery';
+import { findProductionItem } from '../content/production-units';
 import { ALL_REVIEWABLE_CONCEPTS } from '../content/reviewableConcepts';
 import {
   db,
@@ -24,6 +26,17 @@ import { DrillRunner, type DrillItem } from '../components/DrillRunner';
 import { MASTERY_LABEL } from './DeclensionHub';
 
 export type ReviewSubTab = 'cards' | 'concepts' | 'errors' | 'speaking' | 'reading';
+
+const KIND_LABEL: Record<ConceptKind, string> = {
+  declension: 'Déclinaison',
+  grammar: 'Grammaire',
+  production: 'Phrases',
+};
+const STEP_BY_KIND = {
+  declension: 'declension',
+  grammar: 'grammar',
+  production: 'writing',
+} as const;
 
 interface ReviewHubProps {
   capitalizationMode: CapitalizationMode;
@@ -51,7 +64,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
     title: string;
     objective: string;
     items: DrillItem[];
-    completedStep: 'grammar' | 'declension';
+    completedStep: 'grammar' | 'declension' | 'writing';
   } | null>(null);
   const [retryIdx, setRetryIdx] = useState(0);
   const [retryInput, setRetryInput] = useState('');
@@ -88,7 +101,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
         title: batch.title,
         objective: batch.objective,
         items: batch.items,
-        completedStep: batch.primaryKind,
+        completedStep: STEP_BY_KIND[batch.primaryKind],
       });
       return;
     }
@@ -102,18 +115,23 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
       title: batch.title,
       objective: batch.objective,
       items: batch.items,
-      completedStep: batch.primaryKind,
+      completedStep: STEP_BY_KIND[batch.primaryKind],
     });
   };
 
   const unresolved = errors.filter((e) => !e.resolved);
   const currentErr = unresolved[retryIdx % Math.max(1, unresolved.length)];
 
+  const currentSentence = currentErr ? findProductionItem(currentErr.expected) : undefined;
+
   const handleCheckErr = async () => {
     if (!currentErr) return;
-    const res = checkGermanAnswer(retryInput, [currentErr.expected], capitalizationMode, {
-      umlautMode,
-    });
+    const res = checkGermanAnswer(
+      retryInput,
+      currentSentence?.accepted ?? [currentErr.expected],
+      capitalizationMode,
+      { umlautMode, pos: currentSentence?.pos }
+    );
     if (res.isCorrect) {
       const updated = await recordErrorRetrySuccess(currentErr.id);
       const count = updated?.successDates?.length ?? 1;
@@ -290,7 +308,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
                             {entry.concept.level}
                           </span>
                           <span className="rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 text-[11px] font-semibold">
-                            {entry.concept.kind === 'declension' ? 'Déclinaison' : 'Grammaire'}
+                            {KIND_LABEL[entry.concept.kind]}
                           </span>
                           <span className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${MASTERY_LABEL[entry.status].className}`}>
                             {MASTERY_LABEL[entry.status].label}
@@ -388,6 +406,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
                     }
                   }}
                   disabled={Boolean(retryFeedback)}
+                  multiline={Boolean(currentSentence)}
                 />
 
                 {!retryFeedback ? (

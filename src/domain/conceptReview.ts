@@ -3,9 +3,11 @@ import type { Level } from './schemas';
 import { computeMasteryStatus, type ConceptMasteryRecord, type MasteryStatus } from './mastery';
 import { toLocalDateIso } from '../storage/helpers';
 
+export type ConceptKind = 'grammar' | 'declension' | 'production';
+
 export interface ReviewableConcept {
   conceptId: string;
-  kind: 'grammar' | 'declension';
+  kind: ConceptKind;
   level: Level;
   title: string;
   objective: string;
@@ -159,7 +161,7 @@ export function buildDueConceptDrillBatch(
   title: string;
   objective: string;
   items: DrillItem[];
-  primaryKind: 'grammar' | 'declension';
+  primaryKind: ConceptKind;
 } {
   if (dueNow.length > 0) {
     const top = dueNow[0];
