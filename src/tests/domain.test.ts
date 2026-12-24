@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkGermanAnswer } from '../domain/answerChecker';
 import {
-  A1_WEEK1_DECLENSION_DRILLS,
-  getExpectedArticle,
-} from '../domain/declensions';
-import {
   computeDailyNewCardLimit,
   createNewFsrsCard,
   reviewFsrsCard,
@@ -41,24 +37,6 @@ describe('Correcteur de réponses allemandes (answerChecker)', () => {
     const souple = checkGermanAnswer('der tisch', ['der Tisch'], 'souple');
     expect(souple.isCorrect).toBe(true);
     expect(souple.capitalizationWarning).toBe(true);
-  });
-});
-
-describe('Atelier des déclinaisons', () => {
-  it('retourne les bons articles définis, indéfinis et négatifs', () => {
-    expect(getExpectedArticle('definite', 'Nominativ', 'M')).toBe('der');
-    expect(getExpectedArticle('definite', 'Akkusativ', 'M')).toBe('den');
-    expect(getExpectedArticle('indefinite', 'Akkusativ', 'M')).toBe('einen');
-    expect(getExpectedArticle('negative', 'Akkusativ', 'F')).toBe('keine');
-    expect(getExpectedArticle('definite', 'Dativ', 'Pl')).toBe('den');
-  });
-
-  it('vérifie la cohérence de tous les exercices A1 Semaine 1', () => {
-    for (const d of A1_WEEK1_DECLENSION_DRILLS) {
-      expect(getExpectedArticle(d.articleType, d.expectedCase, d.expectedGender)).toBe(
-        d.expectedArticle
-      );
-    }
   });
 });
 

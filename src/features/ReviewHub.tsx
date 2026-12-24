@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Layers, RotateCcw, Mic, CheckCircle2, GraduationCap, Play, Clock, Sparkles } from 'lucide-react';
+import { Layers, RotateCcw, Mic, BookOpen, CheckCircle2, GraduationCap, Play, Clock, Sparkles } from 'lucide-react';
 import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
 import { checkGermanAnswer } from '../domain/answerChecker';
 import {
@@ -18,11 +18,12 @@ import {
 } from '../storage/db';
 import { VocabularyModule } from './VocabularyModule';
 import { SpeakingAndListening } from './SpeakingAndListening';
+import { ReadingWritingHub } from './ReadingWritingHub';
 import { GermanInputBar } from '../components/GermanInputBar';
 import { DrillRunner, type DrillItem } from '../components/DrillRunner';
 import { MASTERY_LABEL } from './DeclensionHub';
 
-export type ReviewSubTab = 'cards' | 'concepts' | 'errors' | 'speaking';
+export type ReviewSubTab = 'cards' | 'concepts' | 'errors' | 'speaking' | 'reading';
 
 interface ReviewHubProps {
   capitalizationMode: CapitalizationMode;
@@ -134,7 +135,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
 
   return (
     <div className="space-y-5 max-w-4xl mx-auto">
-      <div className="grid grid-cols-4 gap-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5">
+      <div className="grid grid-cols-5 gap-1 sm:gap-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5">
         <button
           type="button"
           onClick={() => {
@@ -191,6 +192,21 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
         >
           <Mic className="w-4 h-4 shrink-0" />
           <span>Oral libre</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setActiveConceptDrill(null);
+            setSubTab('reading');
+          }}
+          className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-xl px-1.5 py-2 text-[11px] sm:text-sm font-semibold min-h-[48px] cursor-pointer ${
+            subTab === 'reading'
+              ? 'bg-indigo-600 text-white'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+          }`}
+        >
+          <BookOpen className="w-4 h-4 shrink-0" />
+          <span>Textes</span>
         </button>
       </div>
 
@@ -417,6 +433,10 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
           speechRate={speechRate}
           onSpeechRateChange={onSpeechRateChange}
         />
+      )}
+
+      {subTab === 'reading' && (
+        <ReadingWritingHub speechRate={speechRate} soundEffectsEnabled={soundEffectsEnabled} />
       )}
     </div>
   );

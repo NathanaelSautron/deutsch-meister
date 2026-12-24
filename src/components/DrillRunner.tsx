@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -9,6 +9,7 @@ import {
   ChevronUp,
   Target,
   RotateCcw,
+  Timer,
 } from 'lucide-react';
 import type { ErrorCategory } from '../domain/schemas';
 import {
@@ -17,6 +18,7 @@ import {
   type CapitalizationMode,
   type UmlautMode,
 } from '../domain/answerChecker';
+import { secondsForQuestion, secondsLeft } from '../domain/questionTimer';
 import { logUserError, recordConceptScore, recordDailyActivity } from '../storage/db';
 import { playFeedbackChime, speakGerman } from '../audio/speech';
 import { useChoiceHotkeys } from '../hooks/useChoiceHotkeys';
@@ -128,6 +130,8 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   const [missed, setMissed] = useState<DrillItem[]>([]);
   const [finished, setFinished] = useState(false);
   const [showRule, setShowRule] = useState(false);
+  const [timed, setTimed] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(0);
 
   const entry = queue[pos];
   const item = entry?.item;
@@ -141,6 +145,18 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
     setFirstTryCorrect(0);
     setMissed([]);
     setFinished(false);
+  };
+
+  /** Rappel actif : une question manquée revient une fois en fin de série. */
+  const requeueMissed = (current: QueueEntry) => {
+    const missedItem = current.item;
+    setMissed((m) => (m.some((x) => x.id === missedItem.id) ? m : [...m, missedItem]));
+    if (!current.isRetry) {
+      setQueue((q) => [
+        ...q,
+        { item: missedItem, options: current.options ? shuffled(current.options) : undefined, isRetry: true },
+      ]);
+    }
   };
 
   const submit = async (choiceIndex?: number) => {
@@ -178,11 +194,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
       if (isCorrect) setFirstTryCorrect((n) => n + 1);
     }
     if (!isCorrect) {
-      setMissed((m) => (m.some((x) => x.id === item.id) ? m : [...m, item]));
-      // Rappel actif : une erreur revient une fois en fin de série.
-      if (!entry.isRetry) {
-        setQueue((q) => [...q, { item, options: entry.options ? shuffled(entry.options) : undefined, isRetry: true }]);
-      }
+      requeueMissed(entry);
     }
 
     await recordDailyActivity({ exercisesCompleted: 1, pointsEarned: isCorrect ? 5 : 2, completedStep });
@@ -199,6 +211,40 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
       });
     }
   };
+
+  /**
+   * Temps écoulé : compte comme une réponse manquée pour la maîtrise, mais n'entre pas
+   * dans le carnet d'erreurs (il n'y a pas de réponse fausse à analyser).
+   */
+  const handleTimeout = async () => {
+    if (!entry || !item || feedback) return;
+    playFeedbackChime('error', soundEffectsEnabled);
+    setFeedback({
+      status: 'wrong',
+      text: `Temps écoulé ! Réponse attendue : « ${item.accepted[0]} ». ${item.explanation}`,
+    });
+    requeueMissed(entry);
+    await recordConceptScore(item.conceptId, false);
+  };
+  const timeoutRef = useRef(handleTimeout);
+  timeoutRef.current = handleTimeout;
+
+  const hasOptions = Boolean(entry?.options);
+  const ticking = timed && !feedback && !finished;
+  useEffect(() => {
+    if (!ticking) return;
+    const deadline = Date.now() + secondsForQuestion(hasOptions) * 1000;
+    setTimeLeft(secondsLeft(deadline, Date.now()));
+    const id = window.setInterval(() => {
+      const left = secondsLeft(deadline, Date.now());
+      setTimeLeft(left);
+      if (left === 0) {
+        window.clearInterval(id);
+        void timeoutRef.current();
+      }
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [ticking, pos, hasOptions]);
 
   const next = () => {
     if (!feedback) return;
@@ -323,6 +369,22 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
           )}
         </div>
 
+        <button
+          type="button"
+          aria-pressed={timed}
+          onClick={() => setTimed((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold min-h-[44px] cursor-pointer ${
+            !timed
+              ? 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+              : ticking && timeLeft <= 5
+              ? 'border-rose-400 bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200'
+              : 'border-indigo-400 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200'
+          }`}
+        >
+          <Timer className="w-4 h-4" />
+          {!timed ? 'Répondre contre la montre' : ticking ? `${timeLeft} s · arrêter le chrono` : 'Arrêter le chrono'}
+        </button>
+
         {/* Énoncé */}
         <div className="space-y-2">
           {item.instruction && (
@@ -427,7 +489,8 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
           </div>
         )}
 
-        {ruleContent && (
+        {/* Contre la montre, la règle n'est consultable qu'après la réponse. */}
+        {ruleContent && !ticking && (
           <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
             <button
               type="button"

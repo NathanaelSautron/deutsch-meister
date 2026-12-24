@@ -2,6 +2,14 @@ import React, { useState } from 'react';
 import { Info } from 'lucide-react';
 import type { SourceRef } from '../domain/schemas';
 
+/** Remplace les noms de fichiers internes par des mots simples (aucun jargon technique à l'écran). */
+export function plainNote(note: string): string {
+  return note.replace(
+    /(?:sources\/donnees\/)?(?:noms|verbes)\.csv(?:\s+et\s+(?:sources\/donnees\/)?(?:noms|verbes)\.csv)?/gi,
+    'le dictionnaire'
+  );
+}
+
 /**
  * Affiche la source ou la mention « Généré par IA, à vérifier »
  * discrètement derrière une petite icône d'information.
@@ -9,8 +17,9 @@ import type { SourceRef } from '../domain/schemas';
 export const SourceBadge: React.FC<{ source: SourceRef }> = ({ source }) => {
   const [open, setOpen] = useState(false);
   const isVerified = source.origin === 'file';
+  const note = source.note ? plainNote(source.note) : undefined;
   const label = isVerified
-    ? `Contenu vérifié (${source.note ?? 'dictionnaire de référence'})`
+    ? `Contenu vérifié (${note ?? 'dictionnaire de référence'})`
     : 'Généré par IA, à vérifier';
 
   return (
@@ -33,12 +42,12 @@ export const SourceBadge: React.FC<{ source: SourceRef }> = ({ source }) => {
           {isVerified ? (
             <>
               <strong className="text-emerald-700 dark:text-emerald-400">Vérifié</strong>
-              {source.note ? ` — ${source.note.replace(/noms\.csv|verbes\.csv/gi, 'dictionnaire')}` : ''}
+              {note ? ` — ${note}` : ''}
             </>
           ) : (
             <>
               <strong className="text-amber-700 dark:text-amber-400">Généré par IA, à vérifier</strong>
-              {source.note ? ` — ${source.note}` : ''}
+              {note ? ` — ${note}` : ''}
             </>
           )}
         </span>
