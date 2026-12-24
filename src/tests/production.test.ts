@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_LEXICON } from '../content/loader';
 import { findProductionItem, PRODUCTION_UNITS } from '../content/production-units';
 import { ALL_REVIEWABLE_CONCEPTS } from '../content/reviewableConcepts';
 import { WRITING_TASKS } from '../content/writing-tasks';
@@ -11,28 +10,9 @@ import {
   productionHints,
 } from '../domain/sentenceProduction';
 import { countSentences } from '../domain/writing';
+import { unknownNouns } from './helpers/nouns';
 
 const ALL_ITEMS = PRODUCTION_UNITS.flatMap((u) => u.drills);
-
-/** Noms propres, formes figées et formes de politesse : pas des noms à vérifier. */
-const NOT_NOUNS = new Set(['Berlin', 'Frankreich', 'Deutsch', 'Clara', 'Lukas', 'Paul', 'Claire', 'Lyon', 'Französisch', 'Englisch', 'Hause', 'Grüße', 'Aufwandes']);
-
-const NOUN_FORMS = new Set(
-  ALL_LEXICON.flatMap((l) =>
-    l.noun
-      ? [l.lemma, l.noun.plural, l.noun.genitiveSg, l.noun.accusativeSg, l.noun.dativeSg, l.noun.dativePl].flatMap((f) => f.split(/[\s/]+/))
-      : []
-  )
-);
-
-/** Mots en majuscule ailleurs qu'en début de phrase : en allemand, ce sont des noms. */
-function unknownNouns(text: string): string[] {
-  return text
-    .split(/(?<=[.!?:])\s*|\n|„/)
-    .flatMap((sentence) => sentence.trim().split(/\s+/).slice(1))
-    .map((w) => w.replace(/[^A-Za-zÄÖÜäöüß]/g, ''))
-    .filter((w) => /^[A-ZÄÖÜ]/.test(w) && !NOUN_FORMS.has(w) && !NOT_NOUNS.has(w));
-}
 
 describe('Production à la phrase — contenu', () => {
   it('couvre A1 à C1, avec au moins 5 phrases par série (séance valide)', () => {

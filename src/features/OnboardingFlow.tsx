@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, Clock, ArrowRight, Compass } from 'lucide-react';
-import { PLACEMENT_QUESTIONS } from '../content/loader';
+import { PlacementTest } from '../components/PlacementTest';
 import type { Level } from '../domain/schemas';
 
 interface OnboardingFlowProps {
@@ -15,20 +15,6 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete }) =>
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [dailyMinutes, setDailyMinutes] = useState<10 | 20 | 45 | 60>(20);
   const [showQuickTest, setShowQuickTest] = useState(false);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-
-  const finishQuickTest = async () => {
-    let score = 0;
-    for (const q of PLACEMENT_QUESTIONS) {
-      if (answers[q.id] === q.correctIndex) score++;
-    }
-    const level: Level = score >= 5 ? 'B1' : score >= 4 ? 'A2' : 'A1';
-    await onComplete({
-      dailyMinutes,
-      estimatedLevel: level,
-      startLessonOneImmediately: true,
-    });
-  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4 py-8">
@@ -162,7 +148,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete }) =>
                   <Compass className="w-4 h-4 text-indigo-600" /> J’ai déjà des bases
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Répondre à 6 courtes questions pour estimer ton niveau
+                  Une question à la fois, 20 au maximum, pour trouver ton point de départ
                 </p>
               </button>
             </div>
@@ -171,42 +157,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete }) =>
 
         {/* Test rapide si « J'ai déjà des bases » */}
         {step === 3 && showQuickTest && (
-          <div className="space-y-4">
-            <h2 className="text-lg font-extrabold">Test rapide (6 questions)</h2>
-            <div className="space-y-3 max-h-[52vh] overflow-y-auto pr-1">
-              {PLACEMENT_QUESTIONS.map((q) => (
-                <div
-                  key={q.id}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2"
-                >
-                  <p className="text-sm font-semibold">{q.prompt}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {q.options.map((opt, idx) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setAnswers((a) => ({ ...a, [q.id]: idx }))}
-                        className={`rounded-lg border px-3 py-1.5 text-xs font-semibold min-h-[36px] cursor-pointer ${
-                          answers[q.id] === idx
-                            ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'border-slate-300 dark:border-slate-700'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => void finishQuickTest()}
-              className="w-full rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white py-3.5 text-base font-bold min-h-[48px] cursor-pointer"
-            >
-              Commencer mon parcours →
-            </button>
-          </div>
+          <PlacementTest
+            onCancel={() => setShowQuickTest(false)}
+            onAccept={(estimatedLevel) =>
+              onComplete({ dailyMinutes, estimatedLevel, startLessonOneImmediately: true })
+            }
+          />
         )}
       </div>
     </div>

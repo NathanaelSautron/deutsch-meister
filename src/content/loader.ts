@@ -41,59 +41,6 @@ export function getLexemesByLevel(level: Level | 'ALL'): Lexeme[] {
   return ALL_LEXICON.filter((item) => item.level === level);
 }
 
-export interface PlacementQuestion {
-  id: string;
-  level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
-  prompt: string;
-  options: string[];
-  correctIndex: number;
-}
-
-export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
-  {
-    id: 'pl-1',
-    level: 'A1',
-    prompt: 'Wie ___ Sie?',
-    options: ['heiße', 'heißt', 'heißen', 'heiß'],
-    correctIndex: 2,
-  },
-  {
-    id: 'pl-2',
-    level: 'A1',
-    prompt: 'Ich trinke ___ Kaffee.',
-    options: ['ein', 'eine', 'einen', 'einem'],
-    correctIndex: 2,
-  },
-  {
-    id: 'pl-3',
-    level: 'A2',
-    prompt: 'Ich helfe ___ Bruder. (der Bruder)',
-    options: ['mein', 'meinen', 'meinem', 'meiner'],
-    correctIndex: 2,
-  },
-  {
-    id: 'pl-4',
-    level: 'A2',
-    prompt: 'Ich bleibe zu Hause, ___ ich krank bin.',
-    options: ['denn', 'weil', 'aber', 'oder'],
-    correctIndex: 1,
-  },
-  {
-    id: 'pl-5',
-    level: 'B1',
-    prompt: 'Das ist der Mann, ___ ich gestern geholfen habe.',
-    options: ['der', 'den', 'dem', 'dessen'],
-    correctIndex: 2,
-  },
-  {
-    id: 'pl-6',
-    level: 'B2',
-    prompt: 'Im Bericht heißt es, die Reform ___ dringend notwendig.',
-    options: ['ist', 'sei', 'wäre', 'wird'],
-    correctIndex: 1,
-  },
-];
-
 export const CURRICULUM_ROADMAP = [
   { level: 'A1' as Level, title: 'Bases & vie quotidienne', units: 24, status: '24 leçons actives', unlocked: true },
   { level: 'A2' as Level, title: 'Passé, datif & subordonnées', units: 6, status: '6 leçons actives', unlocked: true },

@@ -12,7 +12,8 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import { A1_UNIT1, CURRICULUM_ROADMAP, PLACEMENT_QUESTIONS } from '../content/loader';
+import { PlacementTest } from '../components/PlacementTest';
+import { A1_UNIT1, CURRICULUM_ROADMAP } from '../content/loader';
 import { computeMasteryStatus } from '../domain/mastery';
 import {
   db,
@@ -44,7 +45,6 @@ export const DashboardAndSettings: React.FC<DashboardProps> = ({
   const [goetheOpen, setGoetheOpen] = useState(false);
 
   const [showPlacement, setShowPlacement] = useState(false);
-  const [plAnswers, setPlAnswers] = useState<Record<string, number>>({});
   const [plResult, setPlResult] = useState<string | null>(null);
 
   useEffect(() => {
@@ -96,18 +96,6 @@ export const DashboardAndSettings: React.FC<DashboardProps> = ({
     }
   };
 
-  const submitPlacement = async () => {
-    let score = 0;
-    for (const q of PLACEMENT_QUESTIONS) {
-      if (plAnswers[q.id] === q.correctIndex) score++;
-    }
-    const est: Level = score >= 5 ? 'B1' : score >= 4 ? 'A2' : 'A1';
-    await onUpdateProfile({ estimatedLevel: est, placementDone: true });
-    setPlResult(
-      `Estimation de départ : ${est} (${score}/${PLACEMENT_QUESTIONS.length}). Ceci est une estimation interne, pas un diplôme officiel.`
-    );
-  };
-
   const neglectedSkills: string[] = [];
   if (weeklySpeakingMin < 5) neglectedSkills.push('Parler (moins de 5 min cette semaine)');
   if (writingDays < 3) neglectedSkills.push('Écrire (objectif : 3 fois par semaine)');
@@ -129,57 +117,31 @@ export const DashboardAndSettings: React.FC<DashboardProps> = ({
 
         <button
           type="button"
-          onClick={() => setShowPlacement((v) => !v)}
+          onClick={() => {
+            setPlResult(null);
+            setShowPlacement(true);
+          }}
           className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 text-xs font-semibold min-h-[44px] cursor-pointer"
         >
           <Compass className="w-4 h-4" />
-          {profile.placementDone ? 'Refaire le test de niveau' : 'Tester mon niveau (2 min)'}
+          {profile.placementDone ? 'Refaire le test de niveau' : 'Tester mon niveau'}
         </button>
       </div>
 
       {showPlacement && (
-        <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-          <h2 className="font-bold">Test rapide de positionnement</h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            {PLACEMENT_QUESTIONS.map((q) => (
-              <div
-                key={q.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-2"
-              >
-                <p className="text-sm font-semibold">
-                  <span className="text-xs text-indigo-600 mr-1.5">[{q.level}]</span>
-                  {q.prompt}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {q.options.map((opt, idx) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => setPlAnswers((p) => ({ ...p, [q.id]: idx }))}
-                      className={`rounded-lg border px-3 py-2 text-xs font-medium min-h-[36px] cursor-pointer ${
-                        plAnswers[q.id] === idx
-                          ? 'bg-indigo-600 text-white border-indigo-600'
-                          : 'border-slate-300 dark:border-slate-700'
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={submitPlacement}
-            className="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 text-sm font-semibold min-h-[44px] cursor-pointer"
-          >
-            Voir mon estimation
-          </button>
-          {plResult && (
-            <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">{plResult}</p>
-          )}
+        <div className="max-w-xl mx-auto rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 p-5">
+          <PlacementTest
+            onCancel={() => setShowPlacement(false)}
+            onAccept={async (estimatedLevel) => {
+              await onUpdateProfile({ estimatedLevel, placementDone: true });
+              setShowPlacement(false);
+              setPlResult(`C’est noté : l’onglet Apprendre s’ouvrira sur le niveau ${estimatedLevel}. Ta progression est conservée.`);
+            }}
+          />
         </div>
+      )}
+      {plResult && !showPlacement && (
+        <p role="status" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">{plResult}</p>
       )}
 
       {/* Indicateurs clés */}
