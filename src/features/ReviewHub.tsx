@@ -473,7 +473,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
       )}
 
       {subTab === 'reading' && (
-        <ReadingWritingHub speechRate={speechRate} soundEffectsEnabled={soundEffectsEnabled} />
+        <ReadingWritingHub level={level} speechRate={speechRate} soundEffectsEnabled={soundEffectsEnabled} />
       )}
     </div>
   );

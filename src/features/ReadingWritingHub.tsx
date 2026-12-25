@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BookHeart, BookOpen, Check, Copy, NotebookPen, PenLine, RotateCcw, Volume2 } from 'lucide-react';
+import { BookHeart, BookOpen, Check, Copy, NotebookPen, PenLine, Volume2 } from 'lucide-react';
 import { A1_UNIT1 } from '../content/loader';
-import type { ReadingText, WritingTask } from '../domain/schemas';
+import type { Level, WritingTask } from '../domain/schemas';
 import { WRITING_TASKS } from '../content/writing-tasks';
 import { buildCorrectionRequest, countSentences, countWords } from '../domain/writing';
 import {
@@ -11,35 +11,29 @@ import {
   todayIso,
   type JournalEntryRecord,
 } from '../storage/db';
-import { playFeedbackChime, speakGerman } from '../audio/speech';
-import { useChoiceHotkeys } from '../hooks/useChoiceHotkeys';
-import { ChoiceList } from '../components/ChoiceList';
+import { speakGerman } from '../audio/speech';
+import { CARD, PRIMARY_BTN, SECONDARY_BTN } from '../components/cardStyles';
 import { ClickableGermanText } from '../components/ClickableGermanText';
 import { GermanInputBar } from '../components/GermanInputBar';
 import { SourceBadge } from '../components/SourceBadge';
+import { GradedReading } from './GradedReading';
 
 type Section = 'text' | 'story' | 'writing' | 'journal';
 
 const SECTIONS: Array<{ id: Section; label: string; icon: React.FC<{ className?: string }> }> = [
-  { id: 'text', label: 'Texte', icon: BookOpen },
+  { id: 'text', label: 'Lire', icon: BookOpen },
   { id: 'story', label: 'Histoire', icon: BookHeart },
   { id: 'writing', label: 'Écrire', icon: PenLine },
   { id: 'journal', label: 'Journal', icon: NotebookPen },
 ];
 
-const CARD =
-  'rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-5';
-const PRIMARY_BTN =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white px-5 py-3 text-sm font-semibold min-h-[44px] cursor-pointer disabled:cursor-default';
-const SECONDARY_BTN =
-  'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-semibold min-h-[44px] cursor-pointer';
-
 interface HubProps {
+  level: Level;
   speechRate: number;
   soundEffectsEnabled?: boolean;
 }
 
-export const ReadingWritingHub: React.FC<HubProps> = ({ speechRate, soundEffectsEnabled = true }) => {
+export const ReadingWritingHub: React.FC<HubProps> = ({ level, speechRate, soundEffectsEnabled = true }) => {
   const [section, setSection] = useState<Section>('text');
 
   return (
@@ -67,157 +61,11 @@ export const ReadingWritingHub: React.FC<HubProps> = ({ speechRate, soundEffects
       </div>
 
       {section === 'text' && (
-        <ReadingSection speechRate={speechRate} soundEffectsEnabled={soundEffectsEnabled} />
+        <GradedReading level={level} speechRate={speechRate} soundEffectsEnabled={soundEffectsEnabled} />
       )}
       {section === 'story' && <StorySection speechRate={speechRate} />}
       {section === 'writing' && <WritingSection />}
       {section === 'journal' && <JournalSection />}
-    </div>
-  );
-};
-
-const ReadingSection: React.FC<Required<HubProps>> = ({ speechRate, soundEffectsEnabled }) => {
-  const reading = A1_UNIT1.readingText;
-  const [summary, setSummary] = useState('');
-
-  useEffect(() => {
-    void db.readingSummaries.get(reading.id).then((rec) => {
-      if (rec) setSummary(rec.textDe);
-    });
-  }, [reading.id]);
-
-  const changeSummary = (next: string) => {
-    setSummary(next);
-    void db.readingSummaries.put({ readingId: reading.id, textDe: next, updatedAt: Date.now() });
-  };
-
-  return (
-    <div className={CARD}>
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">{reading.level}</span>
-          <h2 lang="de" className="text-xl font-bold">{reading.title}</h2>
-        </div>
-        <SourceBadge source={reading.source} />
-      </div>
-
-      <button
-        type="button"
-        onClick={() => speakGerman(reading.paragraphs.join(' '), { rate: speechRate })}
-        className={SECONDARY_BTN}
-      >
-        <Volume2 className="w-4 h-4" /> Écouter le texte
-      </button>
-
-      <div className="space-y-3 text-base sm:text-lg leading-relaxed">
-        {reading.paragraphs.map((p) => (
-          <p key={p}>
-            <ClickableGermanText text={p} />
-          </p>
-        ))}
-      </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">
-        Touche un mot pour voir sa fiche et l’ajouter à tes révisions.
-      </p>
-
-      <div className="border-t border-slate-200 dark:border-slate-800 pt-4">
-        <Comprehension questions={reading.questions} soundEffectsEnabled={soundEffectsEnabled} />
-      </div>
-
-      <div
-        className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-2"
-        onBlur={() => void syncMemoryMirror()}
-      >
-        <h3 className="font-bold">Résumer en allemand</h3>
-        <p className="text-sm text-slate-600 dark:text-slate-400">{reading.summaryPrompt}</p>
-        <GermanInputBar
-          value={summary}
-          onChange={changeSummary}
-          multiline
-          ariaLabel="Ton résumé en allemand"
-          placeholder="Lukas wohnt in München. Er trinkt…"
-        />
-        <p className="text-xs text-slate-500 dark:text-slate-400">Sauvegardé automatiquement sur cet appareil.</p>
-      </div>
-    </div>
-  );
-};
-
-const Comprehension: React.FC<{
-  questions: ReadingText['questions'];
-  soundEffectsEnabled: boolean;
-}> = ({ questions, soundEffectsEnabled }) => {
-  const [pos, setPos] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [score, setScore] = useState(0);
-
-  const q = questions[pos];
-  const finished = pos >= questions.length;
-
-  const answer = (idx: number) => {
-    if (!q || picked !== null) return;
-    const ok = idx === q.correctIndex;
-    setPicked(idx);
-    if (ok) setScore((s) => s + 1);
-    playFeedbackChime(ok ? 'success' : 'error', soundEffectsEnabled);
-    void recordDailyActivity({ exercisesCompleted: 1, pointsEarned: ok ? 4 : 1, completedStep: 'reading' });
-  };
-
-  const next = () => {
-    if (picked === null) return;
-    setPicked(null);
-    setPos((p) => p + 1);
-  };
-
-  useChoiceHotkeys({
-    enabled: !finished,
-    optionCount: q && picked === null ? q.options.length : 0,
-    onSelect: answer,
-    // Sans réponse donnée, Entrée doit garder son effet normal sur les autres boutons de la page.
-    onEnter: picked !== null ? next : undefined,
-  });
-
-  if (finished) {
-    return (
-      <div className="space-y-3">
-        <h3 className="font-bold">
-          Compréhension : {score} / {questions.length}
-        </h3>
-        <button
-          type="button"
-          onClick={() => {
-            setPos(0);
-            setScore(0);
-          }}
-          className={SECONDARY_BTN}
-        >
-          <RotateCcw className="w-4 h-4" /> Recommencer
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-3">
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-        Question {pos + 1} / {questions.length}
-      </p>
-      <h3 className="font-bold">{q.question}</h3>
-      <ChoiceList
-        options={q.options}
-        onSelect={answer}
-        pickedIndex={picked}
-        correctIndices={[q.correctIndex]}
-        answered={picked !== null}
-      />
-      {picked !== null && (
-        <div className="space-y-3" aria-live="polite">
-          <p className="text-sm text-slate-700 dark:text-slate-300">{q.explanation}</p>
-          <button type="button" onClick={next} className={PRIMARY_BTN}>
-            {pos + 1 >= questions.length ? 'Voir mon score' : 'Question suivante'}
-          </button>
-        </div>
-      )}
     </div>
   );
 };

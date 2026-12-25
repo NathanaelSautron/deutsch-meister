@@ -6,7 +6,7 @@ const NOT_NOUNS = new Set(['Sie', 'Berlin', 'Frankreich', 'Deutsch', 'Clara', 'L
 const NOUN_FORMS = new Set(
   ALL_LEXICON.flatMap((l) =>
     l.noun
-      ? [l.lemma, l.noun.plural, l.noun.genitiveSg, l.noun.accusativeSg, l.noun.dativeSg, l.noun.dativePl].flatMap((f) => f.split(/[\s/]+/))
+      ? [l.lemma, l.noun.plural, l.noun.genitiveSg, l.noun.accusativeSg, l.noun.dativeSg, l.noun.dativePl].flatMap((f) => f.replace(/-/g, '').split(/[\s/]+/))
       : []
   )
 );
