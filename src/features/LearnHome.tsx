@@ -12,6 +12,7 @@ import {
   RotateCw,
   Layers,
   GraduationCap,
+  Zap,
 } from 'lucide-react';
 import {
   ALL_LESSONS,
@@ -32,6 +33,7 @@ import {
   type LessonProgressRecord,
   type UserProfileRecord,
 } from '../storage/db';
+import { ExpressSession } from './ExpressSession';
 import { LessonPlayer } from './LessonPlayer';
 
 interface LearnHomeProps {
@@ -59,6 +61,8 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
   const [activeLesson, setActiveLesson] = useState<LessonData | null>(null);
   const [inProgressMap, setInProgressMap] = useState<Record<string, LessonProgressRecord>>({});
   const [dueCardsCount, setDueCardsCount] = useState(0);
+  const [hasStartedCards, setHasStartedCards] = useState(false);
+  const [express, setExpress] = useState(false);
   const [masteryMap, setMasteryMap] = useState<Record<string, ConceptMasteryRecord>>({});
   const [lightMode, setLightMode] = useState(false);
 
@@ -71,6 +75,7 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
     ]);
     setInProgressMap(Object.fromEntries(list.map((p) => [p.lessonId, p])));
     setDueCardsCount(cards.filter((c) => c.state !== 'new' && c.due <= now).length);
+    setHasStartedCards(cards.some((c) => c.state !== 'new'));
     setMasteryMap(
       Object.fromEntries(masteryList.map((m) => [m.conceptId, m as ConceptMasteryRecord]))
     );
@@ -78,7 +83,7 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
 
   useEffect(() => {
     void loadProgress();
-  }, [activeLesson]);
+  }, [activeLesson, express]);
 
   const conceptSchedule = useMemo(
     () => evaluateConceptSchedule(ALL_REVIEWABLE_CONCEPTS, masteryMap, todayIso()),
@@ -139,6 +144,23 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
           void loadProgress();
         }}
         onComplete={handleCompleteLesson}
+      />
+    );
+  }
+
+  if (express) {
+    return (
+      <ExpressSession
+        profile={profile}
+        onExit={() => setExpress(false)}
+        onContinueLesson={
+          nextLevelLesson
+            ? () => {
+                setExpress(false);
+                setPreviewLesson(nextLevelLesson);
+              }
+            : undefined
+        }
       />
     );
   }
@@ -243,6 +265,9 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
     .filter((l) => Boolean(inProgressMap[l.id]))
     .sort((a, b) => (inProgressMap[b.id]?.updatedAt ?? 0) - (inProgressMap[a.id]?.updatedAt ?? 0))[0];
   const heroLesson = resumedInLevel ?? nextLevelLesson;
+  // Sans leçon ni révision commencée, il n'y a encore rien à revoir.
+  const canDoExpress =
+    completedIds.length > 0 || hasStartedCards || conceptSchedule.dueNow.length + conceptSchedule.upcoming.length > 0;
   const heroProgress = heroLesson ? inProgressMap[heroLesson.id] : undefined;
 
   return (
@@ -280,7 +305,7 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
             <div className="text-sm">
               <p className="font-bold text-sky-950 dark:text-sky-100">Content de te revoir !</p>
               <p className="text-xs text-sky-800 dark:text-sky-300">
-                On reprend doucement par une courte révision de 10 min, sans reproche.
+                On reprend doucement par une séance de 5 min, sans reproche.
               </p>
             </div>
           </div>
@@ -288,11 +313,12 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
             type="button"
             onClick={() => {
               setLightMode(true);
-              onGoToReview();
+              if (canDoExpress) setExpress(true);
+              else onGoToReview();
             }}
             className="rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-4 py-2.5 text-xs font-semibold min-h-[44px] cursor-pointer"
           >
-            Faire une révision courte
+            Reprendre en douceur
           </button>
         </div>
       )}
@@ -360,6 +386,25 @@ export const LearnHome: React.FC<LearnHomeProps> = ({
             </span>
           </div>
         </div>
+      )}
+
+      {canDoExpress && (
+        <button
+          type="button"
+          onClick={() => setExpress(true)}
+          className="w-full flex items-center gap-3 rounded-2xl border-2 border-indigo-500 bg-white dark:bg-slate-900 p-4 text-left min-h-[64px] cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition"
+        >
+          <span className="w-10 h-10 rounded-xl bg-indigo-600 text-white inline-flex items-center justify-center shrink-0">
+            <Zap className="w-5 h-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-bold text-slate-900 dark:text-white">Séance express · 5 min</span>
+            <span className="block text-xs text-slate-600 dark:text-slate-400">
+              Tes révisions du jour, une dictée et des phrases à dire, à la suite.
+            </span>
+          </span>
+          <Play className="w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+        </button>
       )}
 
       {/* Bandeau quotidien : révisions dues (cartes + grammaire/déclinaisons) */}

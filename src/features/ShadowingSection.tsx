@@ -7,7 +7,7 @@ import { NoVoiceNotice } from '../components/NoVoiceNotice';
 import { SourceBadge } from '../components/SourceBadge';
 import { getLessonsForLevel, type LessonData } from '../content/lessons';
 import type { Level } from '../domain/schemas';
-import { shadowLines } from '../domain/shadowing';
+import { shadowLines, type ShadowLine } from '../domain/shadowing';
 import { useGermanVoice } from '../hooks/useGermanVoice';
 import { useMicClip } from '../hooks/useMicClip';
 import { db, recordDailyActivity } from '../storage/db';
@@ -32,7 +32,16 @@ export const ShadowingSection: React.FC<ShadowingSectionProps> = ({ level: start
   const voice = useGermanVoice();
 
   if (lesson) {
-    return <ShadowPlayer key={lesson.id} lesson={lesson} speechRate={speechRate} onExit={() => setLesson(null)} />;
+    return (
+      <ShadowPlayer
+        key={lesson.id}
+        lines={shadowLines(lesson)}
+        title={lesson.title}
+        recordingId={`shadow-${lesson.id}`}
+        speechRate={speechRate}
+        onExit={() => setLesson(null)}
+      />
+    );
   }
 
   return (
@@ -75,12 +84,25 @@ export const ShadowingSection: React.FC<ShadowingSectionProps> = ({ level: start
 
 type Playing = 'model' | 'along' | 'all' | null;
 
-const ShadowPlayer: React.FC<{ lesson: LessonData; speechRate: number; onExit: () => void }> = ({
-  lesson,
+interface ShadowPlayerProps {
+  lines: ShadowLine[];
+  title: string;
+  recordingId: string;
+  speechRate: number;
+  onExit?: () => void;
+  /** Dans une séance plus longue : appelé après la dernière phrase, sans dialogue entier ni bilan. */
+  onFinished?: (practisedAny: boolean) => void;
+}
+
+export const ShadowPlayer: React.FC<ShadowPlayerProps> = ({
+  lines: initialLines,
+  title,
+  recordingId,
   speechRate,
   onExit,
+  onFinished,
 }) => {
-  const [lines] = useState(() => shadowLines(lesson));
+  const [lines] = useState(initialLines);
   /** Index de la phrase ; `lines.length` = dialogue entier ; au-delà = bilan. */
   const [pos, setPos] = useState(0);
   const [slow, setSlow] = useState(false);
@@ -153,7 +175,7 @@ const ShadowPlayer: React.FC<{ lesson: LessonData; speechRate: number; onExit: (
     setPlaying(null);
     if (completed) setPractised(true);
     if (blob && completed) {
-      setClip({ blob, url: URL.createObjectURL(blob), seconds: Math.max(1, Math.round(seconds)), title: lesson.title, kept: false });
+      setClip({ blob, url: URL.createObjectURL(blob), seconds: Math.max(1, Math.round(seconds)), title, kept: false });
     }
   };
 
@@ -162,7 +184,7 @@ const ShadowPlayer: React.FC<{ lesson: LessonData; speechRate: number; onExit: (
     await db.recordings.put({
       id: `rec-${Date.now()}`,
       date: Date.now(),
-      promptId: `shadow-${lesson.id}`,
+      promptId: recordingId,
       promptTitle: `Avec la voix : ${clip.title}`,
       durationSec: clip.seconds,
       audioDataUrl: await blobToDataUrl(clip.blob),
@@ -172,6 +194,10 @@ const ShadowPlayer: React.FC<{ lesson: LessonData; speechRate: number; onExit: (
 
   const goNext = (difficult?: boolean) => {
     stopSpeaking();
+    if (onFinished && pos + 1 >= lines.length) {
+      onFinished(spokenSec > 0);
+      return;
+    }
     setHard((h) => (difficult ? [...new Set([...h, pos])] : h.filter((i) => i !== pos)));
     setPos((p) => p + 1);
     setPractised(false);
@@ -186,7 +212,7 @@ const ShadowPlayer: React.FC<{ lesson: LessonData; speechRate: number; onExit: (
     setClip(null);
   };
 
-  const back = (
+  const back = onExit && (
     <button type="button" onClick={onExit} className={BACK}>
       <ArrowLeft className="w-4 h-4" /> Retour aux dialogues
     </button>
@@ -246,7 +272,7 @@ const ShadowPlayer: React.FC<{ lesson: LessonData; speechRate: number; onExit: (
       {back}
       <div className={CARD}>
         <div className="flex items-center justify-between gap-3 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
-          <span className="truncate">{lesson.title}</span>
+          <span className="truncate">{title}</span>
           <span className="shrink-0">{whole ? 'D’une traite' : `${pos + 1} / ${lines.length}`}</span>
         </div>
 

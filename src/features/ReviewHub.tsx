@@ -5,6 +5,7 @@ import { checkGermanAnswer } from '../domain/answerChecker';
 import {
   buildDueConceptDrillBatch,
   evaluateConceptSchedule,
+  STEP_BY_KIND,
   type ConceptKind,
   type ScheduledConceptReview,
 } from '../domain/conceptReview';
@@ -36,12 +37,6 @@ const KIND_LABEL: Record<ConceptKind, string> = {
   production: 'Phrases',
   dictation: 'Dictée',
 };
-const STEP_BY_KIND = {
-  declension: 'declension',
-  grammar: 'grammar',
-  production: 'writing',
-  dictation: 'writing',
-} as const;
 
 interface ReviewHubProps {
   level: Level;

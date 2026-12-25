@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import { createNewFsrsCard, type FsrsCard } from '../domain/fsrs';
+import { createNewFsrsCard, reviewFsrsCard, type FsrsCard, type FsrsRating } from '../domain/fsrs';
 import {
   migrateLegacyMasteryRecord,
   recordMasteryAttempt,
@@ -465,6 +465,20 @@ export async function recordDailyActivity(partial: {
     void syncMemoryMirror();
     return updated;
   });
+}
+
+/** Enregistre la révision d'une carte : prochaine échéance, mot du jour, activité et copie de secours. */
+export async function commitCardReview(card: FsrsCard, rating: FsrsRating): Promise<FsrsCard> {
+  const updated = reviewFsrsCard(card, rating);
+  await db.fsrsCards.put(updated);
+  if (card.state === 'new') await markNewLexemeSeenToday(card.lexemeId);
+  await recordDailyActivity({
+    reviewsCompleted: 1,
+    pointsEarned: rating >= 3 ? 5 : 2,
+    completedStep: 'vocab',
+  });
+  await syncMemoryMirror();
+  return updated;
 }
 
 export async function logUserError(

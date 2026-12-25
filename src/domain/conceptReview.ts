@@ -5,6 +5,14 @@ import { toLocalDateIso } from '../storage/helpers';
 
 export type ConceptKind = 'grammar' | 'declension' | 'production' | 'dictation';
 
+/** Étape du jour validée par chaque type de notion. */
+export const STEP_BY_KIND = {
+  declension: 'declension',
+  grammar: 'grammar',
+  production: 'writing',
+  dictation: 'writing',
+} as const;
+
 export interface ReviewableConcept {
   conceptId: string;
   kind: ConceptKind;

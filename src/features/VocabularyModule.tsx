@@ -21,27 +21,19 @@ import {
   computeDailyNewCardLimit,
   createNewFsrsCard,
   previewNextIntervals,
-  reviewFsrsCard,
   type FsrsCard,
   type FsrsRating,
 } from '../domain/fsrs';
-import {
-  checkFrenchSentenceTranslation,
-  checkGermanAnswer,
-  type AnswerStatus,
-  type CapitalizationMode,
-  type UmlautMode,
-} from '../domain/answerChecker';
+import type { AnswerStatus, CapitalizationMode, UmlautMode } from '../domain/answerChecker';
+import { cardErrorEntry, gradeCard, ratingForStatus } from '../domain/cardReview';
 import { buildPresentRows, buildTenseExamples } from '../domain/verbConjugation';
 import {
+  commitCardReview,
   db,
   getOrCreateProfile,
   getTodayLog,
   logUserError,
   markLexemesPresented,
-  markNewLexemeSeenToday,
-  recordDailyActivity,
-  syncMemoryMirror,
 } from '../storage/db';
 import { playFeedbackChime, speakGerman } from '../audio/speech';
 import { GermanInputBar } from '../components/GermanInputBar';
@@ -244,63 +236,21 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
   const handleCheck = async () => {
     if (!currentCard || !currentLexeme) return;
 
-    // 1. Phrase allemande → traduction complète en français (JAMAIS un infinitif isolé !)
-    if (currentCard.direction === 'de_to_fr') {
-      const res = checkFrenchSentenceTranslation(
-        answer,
-        currentLexeme.exampleFr,
-        currentLexeme.translationsFr
-      );
-      playFeedbackChime(
-        res.status === 'exact' ? 'success' : res.status === 'almost' ? 'almost' : 'error',
-        soundEffectsEnabled
-      );
-      setCheckMsg({
-        status: res.status,
-        expected: currentLexeme.exampleFr,
-        text: res.feedbackFr,
-      });
-      setSelectedRating(res.status === 'exact' ? 3 : res.status === 'almost' ? 2 : 1);
-      setRevealed(true);
-      return;
-    }
-
-    // 2. Cloze → forme conjuguée / déclinée exacte dans la phrase
-    // 3. Audio / FR→DE → phrase allemande complète en contexte
-    const targets =
-      currentCard.direction === 'cloze'
-        ? [currentLexeme.clozeTarget]
-        : [currentLexeme.exampleDe];
-
-    const res = checkGermanAnswer(answer, targets, capitalizationMode, {
-      pos: currentCard.direction === 'cloze' ? currentLexeme.pos : undefined,
-      umlautMode,
-    });
+    const res = gradeCard(currentCard.direction, currentLexeme, answer, capitalizationMode, umlautMode);
     playFeedbackChime(
       res.status === 'exact' ? 'success' : res.status === 'almost' ? 'almost' : 'error',
       soundEffectsEnabled
     );
-    setCheckMsg({ status: res.status, text: res.feedbackFr, expected: targets[0] });
-    setSelectedRating(res.status === 'exact' ? 3 : res.status === 'almost' ? 2 : 1);
+    setCheckMsg(res);
+    setSelectedRating(ratingForStatus(res.status));
     setRevealed(true);
 
-    if (res.status === 'wrong') {
-      await logUserError({
-        category: currentLexeme.pos === 'noun' ? 'genre' : currentLexeme.pos === 'verb' ? 'verbe' : 'vocabulaire',
-        prompt:
-          currentCard.direction === 'cloze'
-            ? `${currentLexeme.exampleDe.replace(currentLexeme.clozeTarget, '_____')} (${currentLexeme.exampleFr})`
-            : `Traduis en allemand : « ${currentLexeme.exampleFr} »`,
-        expected: targets[0],
-        actual: answer || '(vide)',
-        explanation: `${currentLexeme.exampleDe} — ${currentLexeme.exampleFr}`,
-      });
-    }
+    const entry = res.status === 'wrong' ? cardErrorEntry(currentCard.direction, currentLexeme, answer) : null;
+    if (entry) await logUserError(entry);
   };
 
   const handleCommitRating = async () => {
     if (!currentCard || !currentLexeme) return;
-    const wasNew = currentCard.state === 'new';
     const effectiveRating: FsrsRating =
       checkMsg?.status === 'wrong'
         ? 1
@@ -308,17 +258,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
         ? 2
         : selectedRating;
 
-    const updated = reviewFsrsCard(currentCard, effectiveRating);
-    await db.fsrsCards.put(updated);
-    if (wasNew) {
-      await markNewLexemeSeenToday(currentLexeme.id);
-    }
-    await recordDailyActivity({
-      reviewsCompleted: 1,
-      pointsEarned: effectiveRating >= 3 ? 5 : 2,
-      completedStep: 'vocab',
-    });
-    await syncMemoryMirror();
+    const updated = await commitCardReview(currentCard, effectiveRating);
     await loadQueue({ requeueCard: effectiveRating === 1 ? updated : undefined });
   };
 

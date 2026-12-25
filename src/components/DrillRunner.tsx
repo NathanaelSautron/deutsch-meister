@@ -77,6 +77,10 @@ interface DrillRunnerProps {
   backLabel: string;
   onExit: () => void;
   onFinished?: (summary: DrillSummary) => void;
+  /** Faux : entraînement libre, qui ne change ni la maîtrise ni le calendrier des révisions. */
+  trackMastery?: boolean;
+  /** Vrai dans une séance qui a déjà son bouton de sortie et son bilan. */
+  embedded?: boolean;
 }
 
 interface QueueEntry {
@@ -127,6 +131,8 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   backLabel,
   onExit,
   onFinished,
+  trackMastery = true,
+  embedded = false,
 }) => {
   const initialQueue = useMemo(() => buildQueue(items), [items]);
   const [queue, setQueue] = useState<QueueEntry[]>(initialQueue);
@@ -236,7 +242,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
 
     await recordDailyActivity({ exercisesCompleted: 1, pointsEarned: isCorrect ? 5 : 2, completedStep });
     // Une réussite avec indice ne prouve pas la maîtrise : elle n'est pas comptée.
-    if (!isCorrect || !helped) await recordConceptScore(item.conceptId, isCorrect);
+    if (trackMastery && (!isCorrect || !helped)) await recordConceptScore(item.conceptId, isCorrect);
     if (status === 'wrong') {
       await logUserError({
         category: item.errorCategory,
@@ -263,7 +269,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
       model: item.production ? item.accepted[0] : undefined,
     });
     requeueMissed(entry);
-    await recordConceptScore(item.conceptId, false);
+    if (trackMastery) await recordConceptScore(item.conceptId, false);
   };
   const timeoutRef = useRef(handleTimeout);
   timeoutRef.current = handleTimeout;
@@ -330,6 +336,8 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
       else if (!entry?.options && input.trim()) void submit();
     },
   });
+
+  if (finished && embedded) return null;
 
   // ---------- Bilan ----------
   if (finished) {
@@ -411,13 +419,15 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
 
   return (
     <div className="space-y-4 max-w-2xl mx-auto">
-      <button
-        type="button"
-        onClick={onExit}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 min-h-[44px] cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4" /> {backLabel}
-      </button>
+      {!embedded && (
+        <button
+          type="button"
+          onClick={onExit}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 min-h-[44px] cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" /> {backLabel}
+        </button>
+      )}
 
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-5">
         <div className="space-y-2">
@@ -614,7 +624,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
                 onClick={next}
                 className="flex-1 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-3 text-sm font-semibold min-h-[44px] cursor-pointer"
               >
-                {pos + 1 >= queue.length ? 'Voir mon bilan' : 'Continuer'} <span className="hidden md:inline opacity-70">(Entrée)</span>
+                {pos + 1 >= queue.length && !embedded ? 'Voir mon bilan' : 'Continuer'} <span className="hidden md:inline opacity-70">(Entrée)</span>
               </button>
             </div>
           </div>

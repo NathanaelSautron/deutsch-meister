@@ -1,4 +1,5 @@
 import type { Level } from './schemas';
+import { shuffled } from './shuffle';
 
 export const PLACEMENT_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
 export type PlacementLevel = (typeof PLACEMENT_LEVELS)[number];
@@ -101,15 +102,6 @@ export function nextPlacementQuestion(
     }
   });
   return best;
-}
-
-function shuffled<T>(arr: T[], random: () => number): T[] {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
 }
 
 /** Mélange les questions et leurs options, en suivant la bonne réponse. */

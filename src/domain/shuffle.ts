@@ -1,3 +1,13 @@
+/** Copie mélangée ; `random` est remplaçable dans les tests. */
+export function shuffled<T>(arr: T[], random: () => number = Math.random): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 /**
  * Mélange des blocs de mots en garantissant de ne jamais tomber
  * sur une réponse déjà correcte (si au moins 2 mots distincts).
