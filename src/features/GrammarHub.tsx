@@ -1,59 +1,17 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Volume2, ChevronDown, ChevronUp, Play, ArrowRight } from 'lucide-react';
 import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
-import type { ErrorCategory, Level } from '../domain/schemas';
+import type { Level } from '../domain/schemas';
 import { computeMasteryStatus, type ConceptMasteryRecord } from '../domain/mastery';
 import { db } from '../storage/db';
 import { speakGerman } from '../audio/speech';
-import { DrillRunner, type DrillItem } from '../components/DrillRunner';
+import { DrillRunner } from '../components/DrillRunner';
 import { ClickableGermanText } from '../components/ClickableGermanText';
+import { SourceBadge } from '../components/SourceBadge';
+import { ADVANCED_B2_CARDS, ADVANCED_C1_CARDS } from '../content/advanced-grammar';
+import { grammarDrills as drills, type GrammarCardData } from '../content/grammar-card';
 import { MASTERY_LABEL } from './DeclensionHub';
 import { ProductionHub } from './ProductionHub';
-
-export interface GrammarCardData {
-  id: string;
-  level: Level;
-  conceptId: string;
-  questionTitle: string;
-  technicalHint: string;
-  objective: string;
-  exampleDe: string;
-  exampleFr: string;
-  simpleRule: string;
-  miniTableHeaders: string[];
-  miniTableRows: string[][];
-  frenchTrap: string;
-  drills: DrillItem[];
-}
-
-interface RawGrammarDrill {
-  id: string;
-  i?: string;
-  s?: string;
-  cue?: string;
-  fr?: string;
-  o?: string[];
-  a: string[];
-  e: string;
-  cat: ErrorCategory;
-  pos?: 'noun' | 'verb';
-}
-
-function drills(conceptId: string, raw: RawGrammarDrill[]): DrillItem[] {
-  return raw.map((r) => ({
-    id: r.id,
-    conceptId,
-    instruction: r.i ?? (r.o ? 'Choisis la bonne réponse :' : 'Écris le mot manquant :'),
-    sentence: r.s,
-    cue: r.cue,
-    translationFr: r.fr,
-    options: r.o,
-    accepted: r.a,
-    explanation: r.e,
-    errorCategory: r.cat,
-    pos: r.pos,
-  }));
-}
 
 /**
  * Grammaire (hors déclinaisons) : conjugaison, ordre des mots, temps, modes, connecteurs.
@@ -263,6 +221,8 @@ export const GRAMMAR_CARDS: GrammarCardData[] = [
     ]),
   },
 
+  ...ADVANCED_B2_CARDS,
+
   // ==================== C1 & C2 ====================
   {
     id: 'card-c1c2-core',
@@ -291,7 +251,18 @@ export const GRAMMAR_CARDS: GrammarCardData[] = [
       { id: 'dc1-5', i: 'Comment s’appelle le baccalauréat en Autriche et en Suisse ?', o: ['die Matura', 'die Pause', 'der Befund'], a: ['die Matura'], e: 'Allemagne : das Abitur · Autriche / Suisse : die Matura.', cat: 'vocabulaire' },
     ]),
   },
+  ...ADVANCED_C1_CARDS,
 ];
+
+/** Points à retenir d'une fiche (rien si la règle tient en une phrase). */
+const RulePoints: React.FC<{ points?: string[] }> = ({ points }) =>
+  points ? (
+    <ul className="list-disc pl-5 space-y-1.5">
+      {points.map((p) => (
+        <li key={p}>{p}</li>
+      ))}
+    </ul>
+  ) : null;
 
 interface GrammarHubProps {
   capitalizationMode: CapitalizationMode;
@@ -349,6 +320,7 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
         ruleContent={
           <div className="space-y-2 text-sm">
             <p>{activeCard.simpleRule}</p>
+            <RulePoints points={activeCard.rulePoints} />
             <p className="text-xs text-amber-900 dark:text-amber-200"><strong>Piège :</strong> {activeCard.frenchTrap}</p>
           </div>
         }
@@ -447,7 +419,10 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
 
               {isOpen && (
                 <div className="px-4 sm:px-5 pb-5 pt-3 space-y-4 border-t border-slate-100 dark:border-slate-800">
-                  <p className="text-sm"><strong>Objectif :</strong> {card.objective}</p>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-sm"><strong>Objectif :</strong> {card.objective}</p>
+                    {card.source && <SourceBadge source={card.source} />}
+                  </div>
                   <div className="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 p-3.5 flex items-start justify-between gap-3">
                     <div className="space-y-0.5 min-w-0">
                       <p lang="de" className="font-bold text-base text-slate-900 dark:text-white break-words">
@@ -465,7 +440,10 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
                     </button>
                   </div>
 
-                  <p className="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed">{card.simpleRule}</p>
+                  <div className="space-y-2 text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed">
+                    <p>{card.simpleRule}</p>
+                    <RulePoints points={card.rulePoints} />
+                  </div>
 
                   <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                     <table className="w-full text-xs sm:text-sm border-collapse">
