@@ -73,7 +73,7 @@ interface DrillRunnerProps {
   umlautMode?: UmlautMode;
   speechRate: number;
   soundEffectsEnabled?: boolean;
-  completedStep: 'grammar' | 'declension' | 'writing';
+  completedStep: 'grammar' | 'declension' | 'writing' | 'vocab';
   backLabel: string;
   onExit: () => void;
   onFinished?: (summary: DrillSummary) => void;

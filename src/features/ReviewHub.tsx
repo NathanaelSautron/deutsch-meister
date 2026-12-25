@@ -36,6 +36,7 @@ const KIND_LABEL: Record<ConceptKind, string> = {
   grammar: 'Grammaire',
   production: 'Phrases',
   dictation: 'Dictée',
+  vocabulary: 'Vocabulaire',
 };
 
 interface ReviewHubProps {
@@ -66,7 +67,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
     title: string;
     objective: string;
     items: DrillItem[];
-    completedStep: 'grammar' | 'declension' | 'writing';
+    completedStep: 'grammar' | 'declension' | 'writing' | 'vocab';
   } | null>(null);
   const [retryIdx, setRetryIdx] = useState(0);
   const [retryInput, setRetryInput] = useState('');
@@ -267,7 +268,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                    Révision espacée : grammaire & déclinaisons
+                    Révision espacée : tes notions
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Les notions fragiles reviennent dès le lendemain ; les notions réussies reviennent à J+7 pour valider la maîtrise.
@@ -290,7 +291,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div className="text-sm">
                     <p className="font-bold text-emerald-950 dark:text-emerald-200">
-                      Aucune notion de grammaire ou déclinaison en retard aujourd’hui !
+                      Aucune notion en retard aujourd’hui !
                     </p>
                     <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
                       {conceptSchedule.upcoming.length > 0

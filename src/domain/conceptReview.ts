@@ -3,7 +3,7 @@ import type { Level } from './schemas';
 import { computeMasteryStatus, type ConceptMasteryRecord, type MasteryStatus } from './mastery';
 import { toLocalDateIso } from '../storage/helpers';
 
-export type ConceptKind = 'grammar' | 'declension' | 'production' | 'dictation';
+export type ConceptKind = 'grammar' | 'declension' | 'production' | 'dictation' | 'vocabulary';
 
 /** Étape du jour validée par chaque type de notion. */
 export const STEP_BY_KIND = {
@@ -11,6 +11,7 @@ export const STEP_BY_KIND = {
   grammar: 'grammar',
   production: 'writing',
   dictation: 'writing',
+  vocabulary: 'vocab',
 } as const;
 
 export interface ReviewableConcept {
@@ -192,7 +193,7 @@ export function buildDueConceptDrillBatch(
     }
     return {
       title: `Révision espacée (${Math.min(3, dueNow.length)} notions)`,
-      objective: 'Consolider tes notions de grammaire et déclinaisons dues aujourd’hui.',
+      objective: 'Consolider les notions à revoir aujourd’hui.',
       items: shuffled(selected).slice(0, Math.max(targetSize, 5)),
       primaryKind: top.concept.kind,
     };

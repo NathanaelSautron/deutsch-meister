@@ -11,6 +11,7 @@ import { SourceBadge } from '../components/SourceBadge';
 import { ADVANCED_B2_CARDS, ADVANCED_C1_CARDS } from '../content/advanced-grammar';
 import { grammarDrills as drills, type GrammarCardData } from '../content/grammar-card';
 import { MASTERY_LABEL } from './DeclensionHub';
+import { FalseFriendsHub } from './FalseFriendsHub';
 import { ProductionHub } from './ProductionHub';
 import { WordFormsHub } from './WordFormsHub';
 
@@ -286,6 +287,7 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
   const [openCardId, setOpenCardId] = useState<string>('');
   const [showProduction, setShowProduction] = useState(false);
   const [showForms, setShowForms] = useState(false);
+  const [showFalseFriends, setShowFalseFriends] = useState(false);
   const [activeCard, setActiveCard] = useState<GrammarCardData | null>(null);
   const [mastery, setMastery] = useState<Record<string, ConceptMasteryRecord>>({});
 
@@ -308,6 +310,18 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
         speechRate={speechRate}
         soundEffectsEnabled={soundEffectsEnabled}
         onBack={() => setShowProduction(false)}
+      />
+    );
+  }
+
+  if (showFalseFriends) {
+    return (
+      <FalseFriendsHub
+        capitalizationMode={capitalizationMode}
+        umlautMode={umlautMode}
+        speechRate={speechRate}
+        soundEffectsEnabled={soundEffectsEnabled}
+        onBack={() => setShowFalseFriends(false)}
       />
     );
   }
@@ -372,6 +386,19 @@ export const GrammarHub: React.FC<GrammarHubProps> = ({
         </span>
         <span className="inline-flex items-center gap-1 font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
           Chercher <ArrowRight className="w-4 h-4" />
+        </span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setShowFalseFriends(true)}
+        className="w-full flex items-center justify-between gap-3 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/40 px-4 py-3 text-left text-sm min-h-[48px] cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950"
+      >
+        <span>
+          <strong>Faux amis</strong> : les mots allemands qui trompent les francophones.
+        </span>
+        <span className="inline-flex items-center gap-1 font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
+          Déjouer <ArrowRight className="w-4 h-4" />
         </span>
       </button>
 
