@@ -1,4 +1,5 @@
 import {
+  checkFrenchMeaning,
   checkFrenchSentenceTranslation,
   checkGermanAnswer,
   type AnswerStatus,
@@ -7,6 +8,7 @@ import {
 } from './answerChecker';
 import type { CardDirection, FsrsRating } from './fsrs';
 import type { ErrorCategory, Lexeme } from './schemas';
+import { isWordOnly } from './userWords';
 
 export interface CardResult {
   status: AnswerStatus;
@@ -20,6 +22,22 @@ export function expectedCardAnswer(direction: CardDirection, lexeme: Lexeme): st
   return direction === 'cloze' ? lexeme.clozeTarget : lexeme.exampleDe;
 }
 
+function sameFrench(a: string, b: string): boolean {
+  const norm = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'").replace(/[.!?]/g, '').trim();
+  return norm(a) === norm(b);
+}
+
+/** Consigne de la carte : un mot seul ou une phrase entière. */
+export function cardTask(direction: CardDirection, lexeme: Lexeme): string {
+  const what = isWordOnly(lexeme) ? 'le mot' : 'la phrase';
+  if (direction === 'cloze') return 'Écris le mot manquant, sous sa forme exacte :';
+  if (direction === 'de_to_fr') return `Traduis ${what} en français :`;
+  if (direction === 'audio_to_de') return `Écoute, puis écris ${what} en allemand${withArticle(lexeme)} :`;
+  return `Traduis ${what} en allemand${withArticle(lexeme)} :`;
+}
+
+const withArticle = (lexeme: Lexeme) => (isWordOnly(lexeme) && lexeme.noun ? ', avec son article' : '');
+
 export function gradeCard(
   direction: CardDirection,
   lexeme: Lexeme,
@@ -28,12 +46,17 @@ export function gradeCard(
   umlautMode: UmlautMode
 ): CardResult {
   const expected = expectedCardAnswer(direction, lexeme);
+  if (direction === 'de_to_fr' && isWordOnly(lexeme)) {
+    // Un mot seul : une de ses traductions suffit.
+    const ok = lexeme.translationsFr.some((t) => sameFrench(t, answer)) || checkFrenchMeaning(answer, lexeme.translationsFr);
+    return { status: ok ? 'exact' : 'wrong', text: ok ? 'Exact !' : `Réponse attendue : « ${expected} ».`, expected };
+  }
   if (direction === 'de_to_fr') {
     const res = checkFrenchSentenceTranslation(answer, lexeme.exampleFr, lexeme.translationsFr);
     return { status: res.status, text: res.feedbackFr, expected };
   }
   const res = checkGermanAnswer(answer, [expected], capitalizationMode, {
-    pos: direction === 'cloze' ? lexeme.pos : undefined,
+    pos: direction === 'cloze' || isWordOnly(lexeme) ? lexeme.pos : undefined,
     umlautMode,
   });
   return { status: res.status, text: res.feedbackFr, expected };

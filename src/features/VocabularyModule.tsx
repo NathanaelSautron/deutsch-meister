@@ -13,8 +13,9 @@ import {
   Info,
   Brain,
   FastForward,
+  NotebookPen,
 } from 'lucide-react';
-import { ALL_LEXICON, getLexemesByLevel } from '../content/loader';
+import { ALL_LEXICON, getLexemesByLevel, LEXICON_BY_ID } from '../content/loader';
 import { GENDER_STYLE, type Level, type Lexeme } from '../domain/schemas';
 import {
   buildReviewQueue,
@@ -25,7 +26,10 @@ import {
   type FsrsRating,
 } from '../domain/fsrs';
 import type { AnswerStatus, CapitalizationMode, UmlautMode } from '../domain/answerChecker';
-import { cardErrorEntry, gradeCard, ratingForStatus } from '../domain/cardReview';
+import { cardErrorEntry, cardTask, expectedCardAnswer, gradeCard, ratingForStatus } from '../domain/cardReview';
+import { cardDirections, hasCaseForms, isUserLexemeId, isWordOnly, levelLabel, lexemeForCard, pluralText, userWordToLexeme } from '../domain/userWords';
+import { useUserWords } from '../hooks/useUserWords';
+import { UserWords } from './UserWords';
 import { buildPresentRows, buildTenseExamples } from '../domain/verbConjugation';
 import {
   commitCardReview,
@@ -42,8 +46,6 @@ import { AnswerDiff } from '../components/AnswerDiff';
 import { ClickableGermanText } from '../components/ClickableGermanText';
 
 
-/** Faux pour les noms sans pluriel usuel (marqués « — » ou « ? » dans le lexique). */
-const hasPlural = (plural: string) => Boolean(plural) && plural !== '—' && plural !== '?';
 interface VocabularyModuleProps {
   capitalizationMode: CapitalizationMode;
   umlautMode?: UmlautMode;
@@ -53,7 +55,9 @@ interface VocabularyModuleProps {
   initialLevel?: Level | 'ALL';
 }
 
-const LEVEL_FILTERS: Array<Level | 'ALL'> = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+/** « MINE » : seulement les mots ajoutés par l'apprenant. */
+type PoolFilter = Level | 'ALL' | 'MINE';
+const LEVEL_FILTERS: PoolFilter[] = ['ALL', 'MINE', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
   capitalizationMode,
@@ -63,8 +67,8 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
   soundEffectsEnabled = true,
   initialLevel = 'ALL',
 }) => {
-  const [selectedLevel, setSelectedLevel] = useState<Level | 'ALL'>(initialLevel);
-  const [subTab, setSubTab] = useState<'review' | 'browse'>('review');
+  const [selectedLevel, setSelectedLevel] = useState<PoolFilter>(initialLevel);
+  const [subTab, setSubTab] = useState<'review' | 'browse' | 'mine'>('review');
   const [queue, setQueue] = useState<FsrsCard[]>([]);
   const [currentCard, setCurrentCard] = useState<FsrsCard | null>(null);
   const [presentedSet, setPresentedSet] = useState<Set<string>>(new Set());
@@ -88,7 +92,12 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
     nextDueLabel: null as string | null,
   });
 
-  const lexiconPool = useMemo(() => getLexemesByLevel(selectedLevel), [selectedLevel]);
+  const userWords = useUserWords();
+  const lexiconPool = useMemo(() => {
+    const own = (userWords ?? []).map(userWordToLexeme);
+    if (selectedLevel === 'MINE') return own;
+    return selectedLevel === 'ALL' ? [...own, ...ALL_LEXICON] : getLexemesByLevel(selectedLevel);
+  }, [selectedLevel, userWords]);
   const poolIdSet = useMemo(() => new Set(lexiconPool.map((l) => l.id)), [lexiconPool]);
 
   const loadQueue = async (options?: { requeueCard?: FsrsCard; practiceAhead?: boolean }) => {
@@ -103,8 +112,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
     // Créer les cartes pour le niveau sélectionné si absentes
     const toInsert: FsrsCard[] = [];
     for (const lex of lexiconPool) {
-      const dirs: FsrsCard['direction'][] = ['de_to_fr', 'cloze', 'audio_to_de', 'fr_to_de'];
-      for (const dir of dirs) {
+      for (const dir of cardDirections(lex)) {
         const id = `${lex.id}::${dir}`;
         if (!existingIds.has(id)) {
           toInsert.push(createNewFsrsCard(id, lex.id, dir, now));
@@ -126,12 +134,11 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
     const dailyLimit = computeDailyNewCardLimit(dueReviews.length, 10);
     const newToday = todayLog.newLexemeIdsToday ?? [];
 
-    // Prioriser d'abord les mots déjà découverts en leçon, puis les autres du niveau choisi
+    // Prioriser les mots de l'apprenant, puis ceux déjà découverts en leçon, puis les autres du niveau choisi
     const presentedIds = new Set(profile.presentedLexemeIds ?? []);
     const sortedCards = [...allInLevel].sort((a, b) => {
-      const aPres = presentedIds.has(a.lexemeId) ? 0 : 1;
-      const bPres = presentedIds.has(b.lexemeId) ? 0 : 1;
-      return aPres - bPres;
+      const rank = (id: string) => (isUserLexemeId(id) ? 0 : presentedIds.has(id) ? 1 : 2);
+      return rank(a.lexemeId) - rank(b.lexemeId);
     });
 
     let nextQueue = buildReviewQueue(sortedCards, newToday, dailyLimit, now);
@@ -179,12 +186,12 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
   };
 
   useEffect(() => {
-    void loadQueue();
+    if (userWords) void loadQueue();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedLevel]);
+  }, [selectedLevel, userWords]);
 
   const currentLexeme: Lexeme | undefined = currentCard
-    ? ALL_LEXICON.find((l) => l.id === currentCard.lexemeId)
+    ? lexemeForCard(currentCard, LEXICON_BY_ID, userWords ?? [])
     : undefined;
 
   const needsPresentationFirst = Boolean(
@@ -306,7 +313,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-300'
             }`}
           >
-            {lvl === 'ALL' ? 'Tous (A1–C2)' : lvl}
+            {lvl === 'ALL' ? 'Tous (A1–C2)' : lvl === 'MINE' ? 'Mes mots' : lvl}
           </button>
         ))}
       </div>
@@ -359,7 +366,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
           <button
             type="button"
             onClick={() => setSubTab('review')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold min-h-[36px] cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold min-h-[44px] cursor-pointer ${
               subTab === 'review'
                 ? 'bg-indigo-600 text-white'
                 : 'text-slate-600 dark:text-slate-300'
@@ -370,13 +377,24 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
           <button
             type="button"
             onClick={() => setSubTab('browse')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold min-h-[36px] cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold min-h-[44px] cursor-pointer ${
               subTab === 'browse'
                 ? 'bg-indigo-600 text-white'
                 : 'text-slate-600 dark:text-slate-300'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" /> Lexique ({lexiconPool.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('mine')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold min-h-[44px] cursor-pointer ${
+              subTab === 'mine'
+                ? 'bg-indigo-600 text-white'
+                : 'text-slate-600 dark:text-slate-300'
+            }`}
+          >
+            <NotebookPen className="w-3.5 h-3.5" /> Mes mots ({userWords?.length ?? 0})
           </button>
         </div>
       </div>
@@ -469,11 +487,8 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
-                  {currentLexeme.level} ·{' '}
-                  {currentCard.direction === 'de_to_fr' && 'Traduis la phrase en français'}
-                  {currentCard.direction === 'cloze' && 'Complète la forme exacte en contexte'}
-                  {currentCard.direction === 'audio_to_de' && 'Compréhension orale · Écris la phrase'}
-                  {currentCard.direction === 'fr_to_de' && 'Traduis la phrase en allemand'}
+                  {levelLabel(currentLexeme)} ·{' '}
+                  {cardTask(currentCard.direction, currentLexeme).replace(/ :$/, '')}
                 </span>
                 <SourceBadge source={currentLexeme.source} />
               </div>
@@ -500,9 +515,6 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                         <Turtle className="w-3.5 h-3.5" /> Lent
                       </button>
                     </div>
-                    <p className="text-xs text-slate-500">
-                      Traduis toute la phrase en français :
-                    </p>
                   </>
                 )}
 
@@ -524,16 +536,13 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
 
                 {currentCard.direction === 'audio_to_de' && (
                   <div className="space-y-2.5">
-                    <p className="text-sm text-slate-600 dark:text-slate-300">
-                      Écoute la phrase allemande et écris-la :
-                    </p>
                     <div className="flex items-center justify-center gap-2">
                       <button
                         type="button"
                         onClick={() => playAudio(currentLexeme.exampleDe)}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 text-sm font-semibold min-h-[44px] cursor-pointer"
                       >
-                        <Volume2 className="w-4 h-4" /> Écouter la phrase
+                        <Volume2 className="w-4 h-4" /> {isWordOnly(currentLexeme) ? 'Écouter' : 'Écouter la phrase'}
                       </button>
                       <button
                         type="button"
@@ -548,9 +557,6 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
 
                 {currentCard.direction === 'fr_to_de' && (
                   <>
-                    <p className="text-xs text-slate-500">
-                      Traduis cette phrase complète en allemand :
-                    </p>
                     <p className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
                       {currentLexeme.exampleFr}
                     </p>
@@ -567,7 +573,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                     ? 'Ta traduction en français…'
                     : currentCard.direction === 'cloze'
                     ? 'Mot manquant conjugué / décliné…'
-                    : 'Ta phrase en allemand…'
+                    : 'Ta réponse en allemand…'
                 }
               />
 
@@ -582,12 +588,7 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    const exp =
-                      currentCard.direction === 'de_to_fr'
-                        ? currentLexeme.exampleFr
-                        : currentCard.direction === 'cloze'
-                        ? currentLexeme.clozeTarget
-                        : currentLexeme.exampleDe;
+                    const exp = expectedCardAnswer(currentCard.direction, currentLexeme);
                     setCheckMsg({
                       status: 'wrong',
                       expected: exp,
@@ -816,10 +817,10 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
                   <p>
                     <strong>Pluriel :</strong>{' '}
                     <span className="font-bold text-violet-700 dark:text-violet-300">
-                      {hasPlural(currentLexeme.noun.plural) ? `◆◆ die ${currentLexeme.noun.plural}` : 'pas de pluriel courant'}
+                      {pluralText(currentLexeme.noun.plural)}
                     </span>
                   </p>
-                  {hasSeenAccusative ? (
+                  {!hasCaseForms(currentLexeme) ? null : hasSeenAccusative ? (
                     <p className="text-xs text-slate-600 dark:text-slate-300">
                       <strong>Complément / Génitif :</strong>{' '}
                       {currentLexeme.noun.gender === 'der'
@@ -887,6 +888,17 @@ export const VocabularyModule: React.FC<VocabularyModuleProps> = ({
         </div>
       )}
 
+      {subTab === 'mine' && (
+        <UserWords
+          words={userWords ?? []}
+          speechRate={speechRate}
+          onReview={() => {
+            setSelectedLevel('MINE');
+            setSubTab('review');
+          }}
+        />
+      )}
+
       {subTab === 'browse' && (
         <div className="space-y-4">
           <div className="flex items-center gap-2">
@@ -929,7 +941,7 @@ export const LexemeDetailCard: React.FC<{ lexeme: Lexeme; speechRate: number }> 
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="rounded-md bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-700 dark:text-slate-200">
-            {lexeme.level}
+            {levelLabel(lexeme)}
           </span>
           {genderStyle && lexeme.noun ? (
             <span
@@ -945,7 +957,7 @@ export const LexemeDetailCard: React.FC<{ lexeme: Lexeme; speechRate: number }> 
           <span className="text-base font-bold text-slate-900 dark:text-white">{lexeme.lemma}</span>
           {lexeme.noun && (
             <span className="text-xs text-slate-500">
-              Pl. <strong className="text-violet-700 dark:text-violet-300">{hasPlural(lexeme.noun.plural) ? `die ${lexeme.noun.plural}` : '—'}</strong>
+              Pl. <strong className="text-violet-700 dark:text-violet-300">{pluralText(lexeme.noun.plural)}</strong>
             </span>
           )}
         </div>

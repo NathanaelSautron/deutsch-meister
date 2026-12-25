@@ -18,7 +18,10 @@ export const SourceBadge: React.FC<{ source: SourceRef }> = ({ source }) => {
   const [open, setOpen] = useState(false);
   const isVerified = source.origin === 'file';
   const note = source.note ? plainNote(source.note) : undefined;
-  const label = isVerified
+  const isOwn = source.origin === 'user';
+  const label = isOwn
+    ? 'Ajouté par toi'
+    : isVerified
     ? `Contenu vérifié (${note ?? 'dictionnaire de référence'})`
     : 'Généré par IA, à vérifier';
 
@@ -39,7 +42,12 @@ export const SourceBadge: React.FC<{ source: SourceRef }> = ({ source }) => {
           role="tooltip"
           className="absolute right-0 top-8 z-40 w-60 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 text-xs text-slate-700 dark:text-slate-200 shadow-lg"
         >
-          {isVerified ? (
+          {isOwn ? (
+            <>
+              <strong>Ajouté par toi</strong>
+              {note ? ` — ${note}` : ''}
+            </>
+          ) : isVerified ? (
             <>
               <strong className="text-emerald-700 dark:text-emerald-400">Vérifié</strong>
               {note ? ` — ${note}` : ''}

@@ -9,6 +9,7 @@ import {
 } from '../domain/mastery';
 import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
 import type { ErrorCategory, Level } from '../domain/schemas';
+import { cardDirections, isUserLexemeId, isUserWordRecord, userWordToLexeme, type UserWordRecord } from '../domain/userWords';
 import { isErrorResolved, recordErrorSuccess, toLocalDateIso } from './helpers';
 
 export interface UserProfileRecord {
@@ -116,6 +117,7 @@ export class DeutschMeisterDB extends Dexie {
   storyChoices!: Table<StoryChoiceRecord, string>;
   readingSummaries!: Table<ReadingSummaryRecord, string>;
   lessonProgress!: Table<LessonProgressRecord, string>;
+  userWords!: Table<UserWordRecord, string>;
 
   constructor() {
     super('DeutschMeisterDB');
@@ -197,6 +199,9 @@ export class DeutschMeisterDB extends Dexie {
           });
         }
       });
+
+    // v4 : mots ajoutés par l'apprenant. Table nouvelle : les autres restent inchangées.
+    this.version(4).stores({ userWords: 'id, createdAt' });
   }
 }
 
@@ -287,18 +292,24 @@ export async function ensureMemoryHydrated(): Promise<void> {
   }
 }
 
+const ALL_DIRECTIONS: FsrsCard['direction'][] = ['de_to_fr', 'cloze', 'audio_to_de', 'fr_to_de'];
+
 /**
  * Inscrit immédiatement les mots découverts en leçon dans la mémoire de répétition espacée
  * (sans doublon), afin qu'ils apparaissent dans Réviser avec un vrai suivi FSRS.
  */
 export async function seedCardsForLexemes(lexemeIds: string[]): Promise<void> {
   const now = Date.now();
-  const dirs: FsrsCard['direction'][] = ['de_to_fr', 'cloze', 'audio_to_de', 'fr_to_de'];
+  const ownWords = new Map(
+    (await db.userWords.bulkGet(lexemeIds.filter(isUserLexemeId))).flatMap((w) => (w ? [[w.id, w] as const] : []))
+  );
   const existing = await db.fsrsCards.toArray();
   const existingIds = new Set(existing.map((c) => c.id));
   const toInsert: FsrsCard[] = [];
   for (const lexId of lexemeIds) {
-    for (const dir of dirs) {
+    const own = ownWords.get(lexId);
+    if (isUserLexemeId(lexId) && !own) continue;
+    for (const dir of own ? cardDirections(userWordToLexeme(own)) : ALL_DIRECTIONS) {
       const id = `${lexId}::${dir}`;
       if (!existingIds.has(id)) {
         toInsert.push(createNewFsrsCard(id, lexId, dir, now));
@@ -344,6 +355,26 @@ export async function prioritizeLexemeForReview(lexemeId: string): Promise<void>
     await db.fsrsCards.put({ ...card, state: 'learning', due: now });
   }
   void syncMemoryMirror();
+}
+
+/** Ajoute ou modifie un mot de l'apprenant, avec ses cartes. La progression des cartes gardées ne change pas. */
+export async function saveUserWord(word: UserWordRecord): Promise<void> {
+  await db.transaction('rw', db.userWords, db.fsrsCards, async () => {
+    await db.userWords.put(word);
+    if (!word.clozeTarget) await db.fsrsCards.delete(`${word.id}::cloze`);
+  });
+  // L'apprenant connaît déjà le mot qu'il vient d'écrire : pas d'écran de découverte.
+  await markLexemesPresented([word.id]);
+}
+
+/** Supprime un mot de l'apprenant et ses cartes, sans toucher au reste. */
+export async function deleteUserWord(id: string): Promise<void> {
+  if (!isUserLexemeId(id)) return;
+  await db.transaction('rw', db.userWords, db.fsrsCards, async () => {
+    await db.userWords.delete(id);
+    await db.fsrsCards.where('lexemeId').equals(id).delete();
+  });
+  await syncMemoryMirror();
 }
 
 export async function saveLessonProgress(
@@ -515,7 +546,7 @@ export async function recordConceptScore(conceptId: string, isCorrectOrScore: bo
 }
 
 export interface ExportBundle {
-  schemaVersion: 1 | 2 | 3;
+  schemaVersion: 1 | 2 | 3 | 4;
   exportedAt: string;
   profile: UserProfileRecord;
   fsrsCards: FsrsCard[];
@@ -528,11 +559,12 @@ export interface ExportBundle {
   storyChoices: StoryChoiceRecord[];
   readingSummaries?: ReadingSummaryRecord[];
   lessonProgress?: LessonProgressRecord[];
+  userWords?: UserWordRecord[];
 }
 
 export async function exportAllProgress(): Promise<ExportBundle> {
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     exportedAt: new Date().toISOString(),
     profile: await getOrCreateProfile(),
     fsrsCards: await db.fsrsCards.toArray(),
@@ -545,13 +577,14 @@ export async function exportAllProgress(): Promise<ExportBundle> {
     storyChoices: await db.storyChoices.toArray(),
     readingSummaries: await db.readingSummaries.toArray(),
     lessonProgress: await db.lessonProgress.toArray(),
+    userWords: await db.userWords.toArray(),
   };
 }
 
 export async function importAllProgress(bundle: ExportBundle): Promise<void> {
   if (
     !bundle ||
-    (bundle.schemaVersion !== 1 && bundle.schemaVersion !== 2 && bundle.schemaVersion !== 3) ||
+    ![1, 2, 3, 4].includes(bundle.schemaVersion) ||
     !bundle.profile
   ) {
     throw new Error('Fichier de sauvegarde invalide ou version non reconnue.');
@@ -570,6 +603,7 @@ export async function importAllProgress(bundle: ExportBundle): Promise<void> {
       db.storyChoices,
       db.readingSummaries,
       db.lessonProgress,
+      db.userWords,
     ],
     async () => {
       await db.profile.put({ ...DEFAULT_PROFILE, ...bundle.profile, id: 'default' });
@@ -596,6 +630,8 @@ export async function importAllProgress(bundle: ExportBundle): Promise<void> {
       if (bundle.lessonProgress?.length) {
         await db.lessonProgress.bulkPut(bundle.lessonProgress);
       }
+      const words = Array.isArray(bundle.userWords) ? bundle.userWords.filter(isUserWordRecord) : [];
+      if (words.length) await db.userWords.bulkPut(words);
     }
   );
 }

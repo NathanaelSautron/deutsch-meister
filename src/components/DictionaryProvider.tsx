@@ -14,6 +14,8 @@ import { lookupGermanWord, searchDictionary } from '../domain/dictionary';
 import { prioritizeLexemeForReview } from '../storage/db';
 import { speakGerman } from '../audio/speech';
 import { auxiliaryOf } from '../domain/verbConjugation';
+import { hasCaseForms, isUserLexemeId, levelLabel, pluralText, userWordToLexeme } from '../domain/userWords';
+import { useUserWords } from '../hooks/useUserWords';
 import { SourceBadge } from './SourceBadge';
 import { WordFormsTable } from './WordFormsTable';
 
@@ -40,14 +42,14 @@ interface DictionaryProviderProps {
 
 const LEVELS: Array<Level | 'ALL'> = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-const hasPlural = (plural?: string) => Boolean(plural) && plural !== '—' && plural !== '?';
-
 export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
   speechRate,
   presentedLexemeIds,
   onLexemeAdded,
   children,
 }) => {
+  const userWords = useUserWords();
+  const allWords = useMemo(() => [...ALL_LEXICON, ...(userWords ?? []).map(userWordToLexeme)], [userWords]);
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<'search' | 'card'>('search');
   const [query, setQuery] = useState('');
@@ -67,7 +69,7 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
   const inspectWord = useCallback((rawWord: string) => {
     const clean = rawWord.replace(/^[^A-Za-zÄÖÜäöüß]+|[^A-Za-zÄÖÜäöüß]+$/g, '');
     if (!clean) return;
-    const found = lookupGermanWord(clean, ALL_LEXICON);
+    const found = lookupGermanWord(clean, allWords);
     if (found) {
       setSelectedLexeme(found);
       setUnmatchedWord(null);
@@ -80,7 +82,7 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
       setMode('search');
       setOpen(true);
     }
-  }, []);
+  }, [allWords]);
 
   // Raccourcis globaux : Ctrl/Cmd+K pour ouvrir le dictionnaire, Échap pour fermer
   useEffect(() => {
@@ -104,15 +106,15 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
   };
 
   const isAlreadyInReview = (lexId: string) =>
-    addedIds.has(lexId) || presentedLexemeIds.includes(lexId);
+    addedIds.has(lexId) || isUserLexemeId(lexId) || presentedLexemeIds.includes(lexId);
 
   const results = useMemo(() => {
     const pool =
       levelFilter === 'ALL'
-        ? ALL_LEXICON
+        ? allWords
         : ALL_LEXICON.filter((l) => l.level === levelFilter);
     return searchDictionary(query, pool, 30);
-  }, [query, levelFilter]);
+  }, [query, levelFilter, allWords]);
 
   const ctxValue = useMemo(
     () => ({ openDictionary, inspectWord }),
@@ -177,7 +179,7 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 px-2 py-0.5 text-xs font-extrabold">
-                        {selectedLexeme.level}
+                        {levelLabel(selectedLexeme)}
                       </span>
                       {selectedLexeme.noun && (
                         <span
@@ -205,9 +207,7 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
                 {selectedLexeme.noun && (
                   <p className="text-xs text-slate-600 dark:text-slate-300">
                     <strong>Pluriel :</strong>{' '}
-                    {hasPlural(selectedLexeme.noun.plural)
-                      ? `die ${selectedLexeme.noun.plural}`
-                      : 'pas de pluriel courant'}
+                    {pluralText(selectedLexeme.noun.plural)}
                   </p>
                 )}
 
@@ -224,7 +224,7 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
                   </div>
                 )}
 
-                {(selectedLexeme.verb || selectedLexeme.noun) && (
+                {(selectedLexeme.verb || hasCaseForms(selectedLexeme)) && (
                   <details key={selectedLexeme.id} className="rounded-xl border border-slate-200 dark:border-slate-800 px-3">
                     <summary className="min-h-[44px] flex items-center text-sm font-semibold cursor-pointer">
                       Voir toutes les formes
@@ -345,14 +345,14 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
-                        {lvl === 'ALL' ? `Tous (${ALL_LEXICON.length})` : lvl}
+                        {lvl === 'ALL' ? `Tous (${allWords.length})` : lvl}
                       </button>
                     ))}
                   </div>
                   {unmatchedWord && (
                     <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3 flex items-center justify-between gap-2 text-xs text-amber-950 dark:text-amber-200">
                       <span>
-                        « <strong>{unmatchedWord}</strong> » n’a pas encore de fiche dédiée dans le lexique.
+                        « <strong>{unmatchedWord}</strong> » n’a pas encore de fiche. Tu peux l’ajouter dans Réviser → Cartes → Mes mots.
                       </span>
                       <button
                         type="button"
@@ -389,7 +389,7 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
                           >
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-extrabold text-indigo-700 dark:text-indigo-300">
-                                {lex.level}
+                                {levelLabel(lex)}
                               </span>
                               {lex.noun && (
                                 <span

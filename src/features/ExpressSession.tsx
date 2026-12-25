@@ -6,6 +6,8 @@ import { DICTATION_UNITS } from '../content/dictation-units';
 import { getLessonsForLevel, findLessonById } from '../content/lessons';
 import { LEXICON_BY_ID } from '../content/loader';
 import { ALL_REVIEWABLE_CONCEPTS } from '../content/reviewableConcepts';
+import { lexemeForCard } from '../domain/userWords';
+import { useUserWords } from '../hooks/useUserWords';
 import { evaluateConceptSchedule, STEP_BY_KIND } from '../domain/conceptReview';
 import { buildExpressPlan, openDictationUnits, planMinutes, type ExpressStep } from '../domain/expressSession';
 import type { ConceptMasteryRecord } from '../domain/mastery';
@@ -37,12 +39,13 @@ export const ExpressSession: React.FC<ExpressSessionProps> = ({ profile, onExit,
   const [pos, setPos] = useState(0);
   const [cardPos, setCardPos] = useState(0);
   const [outcome, setOutcome] = useState<Record<number, 'done' | 'skipped'>>({});
+  const userWords = useUserWords();
   const [stopped, setStopped] = useState(false);
   const savedRef = useRef(false);
 
   // Le programme est fixé une fois pour toutes au lancement.
   useEffect(() => {
-    if (voice === 'checking' || plan) return;
+    if (voice === 'checking' || plan || !userWords) return;
     let cancelled = false;
     void Promise.all([db.fsrsCards.toArray(), db.mastery.toArray()]).then(([cards, mastery]) => {
       if (cancelled) return;
@@ -53,7 +56,7 @@ export const ExpressSession: React.FC<ExpressSessionProps> = ({ profile, onExit,
       const lastLesson = findLessonById(done[done.length - 1] ?? '') ?? levelLessons[0];
       setPlan(
         buildExpressPlan({
-          cards: cards.filter((c) => LEXICON_BY_ID.has(c.lexemeId)),
+          cards: cards.filter((c) => lexemeForCard(c, LEXICON_BY_ID, userWords)),
           dueNow,
           upcoming,
           dictationUnits: openDictationUnits(
@@ -70,7 +73,7 @@ export const ExpressSession: React.FC<ExpressSessionProps> = ({ profile, onExit,
     return () => {
       cancelled = true;
     };
-  }, [voice, plan, profile]);
+  }, [voice, plan, profile, userWords]);
 
   const step = plan?.[pos];
   const finished = plan !== null && (stopped || pos >= plan.length);
@@ -191,7 +194,7 @@ export const ExpressSession: React.FC<ExpressSessionProps> = ({ profile, onExit,
         <ReviewCard
           key={card.id}
           card={card}
-          lexeme={LEXICON_BY_ID.get(card.lexemeId)!}
+          lexeme={lexemeForCard(card, LEXICON_BY_ID, userWords ?? [])!}
           {...common}
           onDone={() => (cardPos + 1 < step.cards.length ? setCardPos((n) => n + 1) : advance('done'))}
         />

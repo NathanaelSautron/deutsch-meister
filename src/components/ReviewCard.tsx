@@ -2,21 +2,15 @@ import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2, Volume2, XCircle } from 'lucide-react';
 import { playFeedbackChime, speakGerman } from '../audio/speech';
 import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
-import { cardErrorEntry, expectedCardAnswer, gradeCard, ratingForStatus, type CardResult } from '../domain/cardReview';
+import { cardErrorEntry, cardTask, expectedCardAnswer, gradeCard, ratingForStatus, type CardResult } from '../domain/cardReview';
 import type { FsrsCard } from '../domain/fsrs';
 import type { Lexeme } from '../domain/schemas';
+import { isWordOnly } from '../domain/userWords';
 import { commitCardReview, logUserError } from '../storage/db';
 import { AnswerDiff } from './AnswerDiff';
 import { ClickableGermanText } from './ClickableGermanText';
 import { GermanInputBar } from './GermanInputBar';
 import { SourceBadge } from './SourceBadge';
-
-const TASK: Record<FsrsCard['direction'], string> = {
-  de_to_fr: 'Traduis la phrase en français :',
-  cloze: 'Écris le mot manquant, sous sa forme exacte :',
-  audio_to_de: 'Écoute, puis écris la phrase en allemand :',
-  fr_to_de: 'Traduis la phrase en allemand :',
-};
 
 interface ReviewCardProps {
   card: FsrsCard;
@@ -83,7 +77,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
   return (
     <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">{TASK[direction]}</p>
+        <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">{cardTask(direction, lexeme)}</p>
         <SourceBadge source={lexeme.source} />
       </div>
 
@@ -99,7 +93,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
       )}
       {!result && (direction === 'audio_to_de' || direction === 'de_to_fr') && (
         <button type="button" onClick={listen} className={LISTEN}>
-          <Volume2 className="w-4 h-4" /> Écouter la phrase
+          <Volume2 className="w-4 h-4" /> {isWordOnly(lexeme) ? 'Écouter' : 'Écouter la phrase'}
         </button>
       )}
 
@@ -110,7 +104,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
         onSubmit={() => (result ? void next() : check())}
         disabled={Boolean(result)}
         ariaLabel={direction === 'de_to_fr' ? 'Ta traduction en français' : 'Ta réponse en allemand'}
-        placeholder={direction === 'de_to_fr' ? 'Ta traduction en français' : direction === 'cloze' ? 'Le mot manquant' : 'Ta phrase en allemand'}
+        placeholder={direction === 'de_to_fr' ? 'Ta traduction en français' : direction === 'cloze' ? 'Le mot manquant' : 'Ta réponse en allemand'}
       />
 
       {!result ? (

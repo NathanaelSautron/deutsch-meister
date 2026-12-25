@@ -20,7 +20,7 @@ export const ErrorCategorySchema = z.enum([
 export type ErrorCategory = z.infer<typeof ErrorCategorySchema>;
 
 export const SourceRefSchema = z.object({
-  origin: z.enum(['file', 'ai_unverified']),
+  origin: z.enum(['file', 'ai_unverified', 'user']),
   file: z.string().optional(),
   page: z.string().optional(),
   note: z.string().optional(),
