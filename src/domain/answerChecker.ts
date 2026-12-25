@@ -106,12 +106,25 @@ function analyzeCapitalization(
   return { missingSentenceStartCap, missingNounCap, extraCaps };
 }
 
+/** Mots que l'orthographe officielle permet d'écrire en un ou en deux mots. */
+const SPELLING_VARIANTS: Array<[RegExp, string]> = [
+  [/\bzu Hause\b/g, 'zuhause'],
+  [/\bin Frage\b/g, 'infrage'],
+];
+
+/** Ajoute les autres graphies à la fin : la première réponse reste le modèle affiché. */
+function withSpellingVariants(answers: string[]): string[] {
+  const variants = answers.flatMap((a) => SPELLING_VARIANTS.filter(([re]) => a.search(re) >= 0).map(([re, one]) => a.replace(re, one)));
+  return variants.length > 0 ? [...answers, ...variants] : answers;
+}
+
 export function checkGermanAnswer(
   userInput: string,
   acceptedAnswers: string[],
   capitalizationMode: CapitalizationMode = 'strict',
   options?: AnswerCheckOptions
 ): AnswerCheckResult {
+  acceptedAnswers = withSpellingVariants(acceptedAnswers);
   const userClean = normalizePunctuationAndSpaces(userInput);
   if (!userClean) {
     return {

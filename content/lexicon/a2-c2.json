@@ -272,8 +272,8 @@
     "translationsFr": [
       "cadeau"
     ],
-    "exampleDe": "Ich schenke meiner Freundin ein schönes Geschenk.",
-    "exampleFr": "J’offre un beau cadeau à mon amie.",
+    "exampleDe": "Ich kaufe meiner Freundin ein schönes Geschenk.",
+    "exampleFr": "J’achète un beau cadeau à mon amie.",
     "clozeTarget": "Geschenk",
     "collocations": [],
     "wordFamily": [],
@@ -1623,7 +1623,7 @@
       "vœu"
     ],
     "exampleDe": "Wenn ich einen Wunsch frei hätte, würde ich ein Jahr reisen.",
-    "exampleFr": "Si j’avais un vœu, je voyagerais pendant un an.",
+    "exampleFr": "Si je pouvais faire un vœu, je voyagerais pendant un an.",
     "clozeTarget": "Wunsch",
     "collocations": [],
     "wordFamily": [],
@@ -2705,7 +2705,7 @@
       "sembler"
     ],
     "exampleDe": "Das klingt nach einem wirklich guten Plan!",
-    "exampleFr": "Cela ressemble à un vraiment bon plan !",
+    "exampleFr": "Voilà qui ressemble à un très bon plan !",
     "clozeTarget": "klingt",
     "collocations": [],
     "wordFamily": [],
@@ -2958,8 +2958,8 @@
     "translationsFr": [
       "étude"
     ],
-    "exampleDe": "Laut einer aktuellen Studie steige die Nachfrage weiter an.",
-    "exampleFr": "Selon une étude récente, la demande continuerait d’augmenter.",
+    "exampleDe": "Laut einer aktuellen Studie steigt die Nachfrage weiter an.",
+    "exampleFr": "Selon une étude récente, la demande continue d’augmenter.",
     "clozeTarget": "Studie",
     "collocations": [],
     "wordFamily": [],
@@ -4812,7 +4812,7 @@
       "nécessiter"
     ],
     "exampleDe": "Eine tragfähige Lösung erfordert politisches Augenmaß.",
-    "exampleFr": "Une solution viable exige de la mesure politique.",
+    "exampleFr": "Une solution viable demande du discernement politique.",
     "clozeTarget": "erfordert",
     "collocations": [],
     "wordFamily": [],
@@ -5049,7 +5049,7 @@
       "nuancer",
       "différencier"
     ],
-    "exampleDe": "Bei einer so vielschichtigen Frage gilt es genau zu differenzieren.",
+    "exampleDe": "Bei einer so vielschichtigen Frage gilt es, genau zu differenzieren.",
     "exampleFr": "Sur une question aussi complexe, il convient de nuancer précisément.",
     "clozeTarget": "differenzieren",
     "collocations": [],

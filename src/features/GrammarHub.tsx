@@ -41,7 +41,7 @@ export const GRAMMAR_CARDS: GrammarCardData[] = [
       ['ihr', 'wohnt', 'sprecht', 'fahrt', 'seid'],
       ['sie / Sie', 'wohnen', 'sprechen', 'fahren', 'sind'],
     ],
-    frenchTrap: 'Avec « du », toujours -st (du wohnst). Si le radical finit par -t ou -d, on ajoute un e : du arbeitest, er arbeitet.',
+    frenchTrap: 'Avec « du », on ajoute -st (du wohnst), mais seulement -t après s, ß ou z (du heißt). Si le radical finit par -t ou -d, on ajoute un e : du arbeitest, er arbeitet.',
     drills: drills('gram-a1-present', [
       { id: 'gp-1', s: 'Wo ___ du?', cue: 'wohnen', fr: 'Où habites-tu ?', a: ['wohnst'], e: 'du → radical + -st : du wohnst.', cat: 'verbe', pos: 'verb' },
       { id: 'gp-2', s: 'Er ___ gut Deutsch.', cue: 'sprechen', fr: 'Il parle bien allemand.', o: ['sprecht', 'spricht', 'sprechen'], a: ['spricht'], e: '« sprechen » change e → i avec du et er : er spricht.', cat: 'verbe', pos: 'verb' },
@@ -203,8 +203,8 @@ export const GRAMMAR_CARDS: GrammarCardData[] = [
     questionTitle: '« Konjunktiv I, sich lassen et connecteurs »',
     technicalHint: 'précision stylistique B2',
     objective: 'Rapporter des propos au discours indirect et varier les tournures (sich lassen, trotzdem).',
-    exampleDe: 'Laut Studie sei die Methode wirksam und lasse sich leicht umsetzen.',
-    exampleFr: 'Selon l’étude, la méthode serait efficace et pourrait facilement être appliquée.',
+    exampleDe: 'Der Bericht betont, die Methode sei wirksam und lasse sich leicht umsetzen.',
+    exampleFr: 'Le rapport souligne que la méthode est efficace et facile à appliquer.',
     simpleRule:
       'Le Konjunktiv I (sei, habe, gehe) rapporte des propos sans les prendre à son compte ; « sich lassen + infinitif » remplace « kann … werden » ; les adverbes connecteurs (trotzdem, deshalb) occupent la position 1 et entraînent l’inversion.',
     miniTableHeaders: ['Outil B2', 'Usage', 'Exemple'],
@@ -215,8 +215,8 @@ export const GRAMMAR_CARDS: GrammarCardData[] = [
     ],
     frenchTrap: '« pourtant » = trotzdem (verbe juste après) ; « bien que » = obwohl (verbe à la fin).',
     drills: drills('gram-b2-konj1', [
-      { id: 'db2-1', s: 'Der Bericht betont, die Reform ___ notwendig.', fr: 'Le rapport souligne que la réforme est nécessaire.', o: ['ist', 'sei', 'war'], a: ['sei'], e: 'Discours indirect soutenu : sein → sei (Konjunktiv I).', cat: 'verbe', pos: 'verb' },
-      { id: 'db2-2', s: 'Sie sagte, sie ___ keine Zeit.', fr: 'Elle a dit qu’elle n’avait pas le temps.', o: ['hat', 'habe', 'hätte'], a: ['habe'], e: 'Konjunktiv I de haben à la 3e personne : habe (hätte seulement quand le Konjunktiv I se confond avec l’indicatif, ex. « sie haben »).', cat: 'verbe', pos: 'verb' },
+      { id: 'db2-1', i: 'Complète au discours indirect soutenu :', s: 'Der Bericht betont, die Reform ___ notwendig.', fr: 'Le rapport souligne que la réforme est nécessaire.', o: ['ist', 'sei', 'war'], a: ['sei'], e: 'Discours indirect soutenu : sein → sei (Konjunktiv I).', cat: 'verbe', pos: 'verb' },
+      { id: 'db2-2', i: 'Complète au discours indirect soutenu :', s: 'Sie sagte, sie ___ keine Zeit.', fr: 'Elle a dit qu’elle n’avait pas le temps.', o: ['hat', 'habe', 'hätte'], a: ['habe'], e: 'Konjunktiv I de haben à la 3e personne : habe. À l’oral, on entend aussi « hat » et « hätte » ; à l’écrit soigné, hätte s’emploie seulement quand le Konjunktiv I se confond avec l’indicatif, ex. « sie haben ».', cat: 'verbe', pos: 'verb' },
       { id: 'db2-3', s: 'Mit wenig Aufwand ___ sich viel bewirken.', fr: 'Avec peu d’effort, on peut obtenir beaucoup.', a: ['lässt'], e: '« sich lassen + infinitif » = peut être fait : lässt sich bewirken.', cat: 'verbe', pos: 'verb' },
       { id: 'db2-4', s: 'Die Prüfung war schwer; ___ hat sie 94 Punkte erreicht.', fr: 'L’examen était difficile ; pourtant, elle a obtenu 94 points.', o: ['obwohl', 'trotzdem'], a: ['trotzdem'], e: 'Le verbe suit immédiatement → adverbe connecteur trotzdem (obwohl enverrait le verbe à la fin).', cat: 'ordre_mots' },
       { id: 'db2-5', s: 'Wir müssen eine klare Entscheidung ___.', fr: 'Nous devons prendre une décision claire.', o: ['machen', 'treffen', 'tun'], a: ['treffen'], e: 'Collocation fixe : eine Entscheidung treffen.', cat: 'vocabulaire', pos: 'verb' },

@@ -78,7 +78,7 @@ const COMMON_WORDS: GlossaryEntry[] = [
   'schwierig=difficile', 'schon=déjà', 'sehr=très', 'sei>sein=soit, serait (discours rapporté)', 'seit=depuis',
   'selbst=même ; soi-même', 'selten=rarement', 'sich=se', 'sie=elle, ils, elles ; vous (Sie)', 'so=ainsi, si',
   'sondern=mais (au contraire)', 'spät=tard', 'still=silencieux', 'um=à (heure) ; autour de', 'umgekehrt=inversement',
-  'und=et', 'uns=nous', 'unter=sous, parmi', 'überhaupt=en fait, seulement', 'über=sur, au sujet de',
+  'und=et', 'uns=nous', 'unter=sous, parmi', 'überhaupt=au juste, vraiment', 'über=sur, au sujet de',
   'viel=beaucoup', 'viele=beaucoup de', 'vielen=beaucoup de', 'vier=quatre', 'vom=du',
   'von=de', 'vor=avant, devant ; il y a (durée)', 'vorher=auparavant', 'war>sein=était', 'waren>sein=étaient',
   'warten=attendre', 'wartet>warten=attendre', 'weniger=moins', 'wir=nous', 'wurde>werden=est devenu ; a été (passif)',
@@ -184,7 +184,7 @@ export const READING_TEXTS: GradedText[] = [
     [
       'Seit einer Woche wohnt Claire in einer neuen Wohnung. Die alte Wohnung war zu klein und zu teuer. Die neue ist hell und hat eine große Küche. Nur der Schrank passt nicht in die Küche. Jetzt steht er neben einem Fenster.',
       'Am ersten Abend hat Claire ihren Nachbarn getroffen. Er heißt Paul und wohnt schon zwanzig Jahre in diesem Haus. Claires Lampe hat nicht funktioniert, und Paul hat sie repariert. Claire hat ihm mit einem Kuchen gedankt.',
-      'Am Samstag möchte Claire ihre Freunde einladen. Weil es am Abend laut sein kann, hat sie den Nachbarn eine Nachricht geschrieben: „Liebe Nachbarn, am Samstag habe ich Geburtstag. Wenn Sie Zeit haben, kommen Sie bitte auch! Es gibt Kaffee und Kuchen.“',
+      'Am Samstag möchte Claire ihre Freunde einladen. Weil es am Abend laut werden kann, hat sie den Nachbarn eine Nachricht geschrieben: „Liebe Nachbarn, am Samstag habe ich Geburtstag. Wenn Sie Zeit haben, kommen Sie bitte auch! Es gibt Kaffee und Kuchen.“',
     ],
     [
       ['Pourquoi Claire a-t-elle changé d’appartement ?', 'L’ancien était trop petit et trop cher.', ['L’ancien était trop bruyant.', 'L’ancien était loin de son travail.'], 'Die alte Wohnung war zu klein und zu teuer.', '« zu » devant un adjectif veut dire « trop ».'],
@@ -194,7 +194,7 @@ export const READING_TEXTS: GradedText[] = [
     ],
     [
       'alte>alt=vieux, ancien', 'hell=clair, lumineux', 'passt>passen=aller, convenir (en taille)', 'neben=à côté de',
-      'funktioniert>funktionieren=fonctionner', 'repariert>reparieren=réparer', 'laut=bruyant', 'Liebe>lieb=cher (début de message)',
+      'funktioniert>funktionieren=fonctionner', 'repariert>reparieren=réparer', 'laut=bruyant', 'werden=devenir', 'Liebe>lieb=cher (début de message)',
       'gibt>geben=es gibt : il y a',
     ],
     'Écris en 3 ou 4 phrases un message à tes voisins pour les inviter.'
@@ -204,18 +204,18 @@ export const READING_TEXTS: GradedText[] = [
     [
       'Letztes Jahr ist Lukas im Urlaub nach Frankreich geflogen. Die Reise war kurz, aber sein Koffer ist nicht angekommen. Drei Tage hatte er keine andere Kleidung.',
       'Dieses Jahr möchte er nicht fliegen. Er fährt mit der Bahn nach Lyon und besucht seine Freundin Claire. Die Reise dauert zehn Stunden. Das findet Lukas nicht schlimm, denn er kann lesen, schlafen und aus dem Fenster sehen.',
-      'Claire hat ihm geschrieben: „Das Wetter ist schön, aber am Abend ist es kalt. Nimm bitte warme Kleidung mit!“ Lukas hat schon alles in eine kleine Tasche gelegt. Einen Koffer nimmt er nicht mehr.',
+      'Claire hat ihm geschrieben: „Das Wetter ist schön, aber am Abend ist es kalt. Nimm bitte warme Kleidung mit!“ Lukas hat schon alles in eine kleine Tasche gelegt. Einen Koffer nimmt er nicht mehr mit.',
     ],
     [
       ['Quel problème Lukas a-t-il eu l’an dernier ?', 'Sa valise n’est pas arrivée.', ['Son avion n’est pas parti.', 'Il a perdu son argent.'], 'sein Koffer ist nicht angekommen', '« ankommen » veut dire « arriver ».'],
       ['Que pense-t-il des dix heures de train ?', 'Cela ne le dérange pas.', ['C’est beaucoup trop long.', 'C’est moins cher.'], 'Das findet Lukas nicht schlimm', 'Il peut lire, dormir et regarder par la fenêtre.'],
       ['Que conseille Claire ?', 'De prendre des vêtements chauds', ['De venir en avion', 'De prendre une grande valise'], 'Nimm bitte warme Kleidung mit!', 'Il fait beau, mais froid le soir.'],
-      ['Avec quoi Lukas voyage-t-il cette fois ?', 'Un petit sac', ['Une valise', 'Rien du tout'], 'Lukas hat schon alles in eine kleine Tasche gelegt.', '« Einen Koffer nimmt er nicht mehr » : plus jamais de valise.'],
+      ['Avec quoi Lukas voyage-t-il cette fois ?', 'Un petit sac', ['Une valise', 'Rien du tout'], 'Lukas hat schon alles in eine kleine Tasche gelegt.', '« Einen Koffer nimmt er nicht mehr mit » : il n’emporte plus de valise.'],
     ],
     [
       'Letztes>letzter=dernier', 'Bahn=le train', 'angekommen>ankommen=arriver', 'dauert>dauern=durer',
       'schlimm=grave', 'denn=car', 'schön=beau', 'kalt=froid',
-      'warme>warm=chaud', 'Nimm>mitnehmen=emporter (nimm … mit)', 'nimmt>nehmen=prendre', 'sehen=voir, regarder',
+      'warme>warm=chaud', 'Nimm>mitnehmen=emporter (nimm … mit)', 'nimmt>mitnehmen=emporter (nimmt … mit)', 'sehen=voir, regarder',
       'gelegt>legen=mettre, poser',
     ],
     'Raconte en 4 phrases un voyage : comment, avec qui, et un petit problème.'
@@ -266,7 +266,7 @@ export const READING_TEXTS: GradedText[] = [
     'read-b2-vier-tage', 'B2', 'Vier Tage sind genug', 'Une petite entreprise essaie la semaine de quatre jours.',
     [
       'Soll man nur noch vier Tage pro Woche arbeiten und trotzdem genauso viel verdienen? Über diese Frage wird in vielen Firmen gestritten. Wer dafür ist, betont vor allem die Vorteile für die Gesundheit: Wer mehr Zeit für Familie und Sport habe, sei seltener krank.',
-      'Eine kleine Firma in Berlin hat es ein Jahr lang versucht. Das Ergebnis war überraschend, denn die Kollegen erledigten in vier Tagen fast genauso viel wie vorher in fünf. Möglich wurde das allerdings nur, weil man auf viele unnötige Termine verzichtete. Außerdem wurden die Pausen kürzer, was nicht allen gefiel.',
+      'Eine kleine Firma in Berlin hat es ein Jahr lang ausprobiert. Das Ergebnis war überraschend, denn die Kollegen erledigten in vier Tagen fast genauso viel wie vorher in fünf. Möglich wurde das allerdings nur, weil man auf viele unnötige Termine verzichtete. Außerdem wurden die Pausen kürzer, was nicht allen gefiel.',
       'Auch die Kunden waren nicht immer zufrieden: Wer am Freitag anrief, erreichte oft niemanden. Die Firma fand schließlich einen Kompromiss. Nun haben die einen am Montag frei, die anderen am Freitag.',
       'Ob sich diese Lösung auf andere Berufe übertragen lässt, bleibt offen. In einem Büro kann man Termine streichen; eine Lehrerin oder ein Arzt kann das nicht so leicht.',
     ],
@@ -278,7 +278,7 @@ export const READING_TEXTS: GradedText[] = [
     ],
     [
       'Soll>sollen=devoir (faut-il… ?)', 'genauso=tout autant', 'verdienen=gagner (de l’argent)', 'dafür=pour, favorable',
-      'seltener>selten=rarement', 'krank=malade', 'überraschend=surprenant', 'erledigten>erledigen=accomplir, faire',
+      'ausprobiert>ausprobieren=essayer, tester', 'seltener>selten=rarement', 'krank=malade', 'überraschend=surprenant', 'erledigten>erledigen=accomplir, faire',
       'allerdings=cependant, toutefois', 'unnötige>unnötig=inutile', 'verzichtete>verzichten=auf etwas verzichten : renoncer à', 'zufrieden=satisfait', 'anrief>anrufen=téléphoner',
       'erreichte>erreichen=joindre (quelqu’un)', 'schließlich=finalement', 'frei=libre, en congé', 'übertragen=transposer',
       'streichen=supprimer, rayer', 'leicht=facile', 'gefiel>gefallen=plaire', 'gestritten>streiten=se disputer, débattre',
@@ -290,7 +290,7 @@ export const READING_TEXTS: GradedText[] = [
     'read-b2-handy', 'B2', 'Drei Stunden ohne Handy', 'Une famille range ses téléphones le dimanche.',
     [
       'Kaum jemand legt sein Handy heute ganz weg. Es liegt auf dem Tisch, neben der Suppe, und sobald es klingelt, schauen alle hin. Viele behaupten, das störe sie nicht. Während man miteinander spricht, überlegt man jedoch ständig, ob man eine Nachricht verpasst hat, und hört nur noch halb zu.',
-      'In meiner Familie haben wir deshalb etwas versucht: Am Sonntag sollten alle Handys in einer Tasche an der Haustür bleiben. Meine Tochter fand den Vorschlag furchtbar. Mein Sohn verhandelte: eine Stunde statt des ganzen Tages. Schließlich einigten wir uns auf drei Stunden.',
+      'In meiner Familie haben wir deshalb etwas ausprobiert: Am Sonntag sollten alle Handys in einer Tasche an der Haustür bleiben. Meine Tochter fand den Vorschlag furchtbar. Mein Sohn verhandelte: eine Stunde statt des ganzen Tages. Schließlich einigten wir uns auf drei Stunden.',
       'Die erste halbe Stunde war still, fast unangenehm. Dann begann mein Vater, von seiner ersten Arbeit zu erzählen, und niemand unterbrach ihn. Stattdessen stellten die Kinder Fragen, die ich ihnen nie zugetraut hätte. Obwohl der Vorschlag von mir kam, war ausgerechnet ich es, der nach zwei Stunden heimlich zur Tasche ging.',
     ],
     [
@@ -300,7 +300,7 @@ export const READING_TEXTS: GradedText[] = [
       ['Was ist an diesem Sonntag besonders überraschend?', 'Der Vater selbst hielt nicht drei Stunden durch.', ['Die Tochter wollte länger ohne Handy bleiben.', 'Der Opa hatte auch ein Handy.'], 'war ausgerechnet ich es, der nach zwei Stunden heimlich zur Tasche ging', '« ausgerechnet ich » : moi, justement, qui avais eu l’idée.'],
     ],
     [
-      'Kaum=à peine, presque pas', 'sobald=dès que', 'klingelt>klingeln=sonner', 'störe>stören=déranger',
+      'ausprobiert>ausprobieren=essayer, tester', 'Kaum=à peine, presque pas', 'sobald=dès que', 'klingelt>klingeln=sonner', 'störe>stören=déranger',
       'jedoch=cependant', 'ständig=sans arrêt', 'verpasst>verpassen=manquer', 'halb=à moitié',
       'furchtbar=affreux', 'einigten>einigen=sich einigen auf : se mettre d’accord sur', 'hört>zuhören=écouter (hört … zu)', 'Fragen>Frage=questions', 'statt=au lieu de', 'unangenehm=désagréable', 'unterbrach>unterbrechen=interrompre',
       'zugetraut>zutrauen=croire capable de', 'ausgerechnet=justement, précisément', 'heimlich=en cachette', 'begann>beginnen=commencer',

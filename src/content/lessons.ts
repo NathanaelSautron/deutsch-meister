@@ -152,7 +152,7 @@ export const COURSE_WEEKS: WeekPlan[] = [
           lines: [
             { speaker: 'Lukas', de: 'Hallo! Mein Name ist Lukas. Wie heißt du?', fr: 'Salut ! Je m’appelle Lukas. Comment tu t’appelles ?' },
             { speaker: 'Clara', de: 'Hallo Lukas! Ich heiße Clara.', fr: 'Salut Lukas ! Je m’appelle Clara.' },
-            { speaker: 'Lukas', de: 'Schön! Bis morgen, Tschüss!', fr: 'Super ! À demain, salut !' },
+            { speaker: 'Lukas', de: 'Schön! Tschüss, bis morgen!', fr: 'Super ! Salut, à demain !' },
           ],
           questionFr: 'Comment s’appelle la personne qui répond à Lukas ?',
           options: ['Anna', 'Clara', 'Maria'],
@@ -685,7 +685,7 @@ export const COURSE_WEEKS: WeekPlan[] = [
           {
             id: 's2l2-b1',
             kind: 'reorder',
-            promptFr: 'Remets dans l’ordre : « Nous apprenons l’allemand. »',
+            promptFr: 'Remets dans l’ordre : « Nous apprenons l’allemand chaque jour. »',
             tokens: ['Wir', 'lernen', 'jeden', 'Tag', 'Deutsch'],
             accepted: ['Wir lernen jeden Tag Deutsch', 'Jeden Tag lernen wir Deutsch'],
             hintFr: 'Place « lernen » en 2e position.',
@@ -1370,7 +1370,7 @@ export const COURSE_WEEKS: WeekPlan[] = [
           repeatFr: 'Excusez-moi, combien coûte la salade ?',
           promptDe: 'Was kochst du gern?',
           promptFr: 'Dis à voix haute ce que tu aimes cuisiner ou manger.',
-          modelDe: 'Ich koche gern eine Suppe oder einen Salat.',
+          modelDe: 'Ich koche gern Suppe und ich esse gern Salat.',
         },
       },
       {
@@ -1516,7 +1516,7 @@ export const COURSE_WEEKS: WeekPlan[] = [
         dialogue: {
           title: 'Dîner en famille',
           lines: [
-            { speaker: 'Mutter', de: 'Heute koche ich eine Suppe und einen Salat.', fr: 'Aujourd’hui je cuisine une soupe et une salade.' },
+            { speaker: 'Mutter', de: 'Heute koche ich eine Suppe und mache einen Salat.', fr: 'Aujourd’hui je cuisine une soupe et je fais une salade.' },
             { speaker: 'Vater', de: 'Super! Und ich kaufe frisches Brot und Käse.', fr: 'Super ! Et moi j’achète du pain frais et du fromage.' },
           ],
           questionFr: 'Que va acheter le père ?',
@@ -1673,7 +1673,7 @@ export const COURSE_WEEKS: WeekPlan[] = [
             id: 's4l2-b3',
             kind: 'write',
             promptFr: 'Écris en allemand : « Dimanche je dors longtemps. »',
-            accepted: ['Am Sonntag schlafe ich lang', 'Am Sonntag schlafe ich lange', 'Ich schlafe am Sonntag lang', 'Ich schlafe am Sonntag lange'],
+            accepted: ['Am Sonntag schlafe ich lange', 'Am Sonntag schlafe ich lang', 'Ich schlafe am Sonntag lange', 'Ich schlafe am Sonntag lang'],
             hintFr: 'Am Sonntag + schlafe ich + lang(e).',
             explanationFr: 'Verbe « schlafe » en 2e position juste après « Am Sonntag ».',
             errorCategory: 'ordre_mots',
@@ -1683,7 +1683,7 @@ export const COURSE_WEEKS: WeekPlan[] = [
           title: 'Planifier la semaine',
           lines: [
             { speaker: 'Lukas', de: 'Hast du am Donnerstag Zeit?', fr: 'As-tu le temps jeudi ?' },
-            { speaker: 'Clara', de: 'Am Donnerstag arbeite ich lang, aber am Freitag gehe ich gern ins Kino!', fr: 'Jeudi je travaille tard, mais vendredi je vais volontiers au cinéma !' },
+            { speaker: 'Clara', de: 'Am Donnerstag arbeite ich lange, aber am Freitag gehe ich gern ins Kino!', fr: 'Jeudi je travaille tard, mais vendredi je vais volontiers au cinéma !' },
           ],
           questionFr: 'Quel jour Clara est-elle disponible pour le cinéma ?',
           options: ['Jeudi', 'Vendredi', 'Dimanche'],
@@ -1694,7 +1694,7 @@ export const COURSE_WEEKS: WeekPlan[] = [
           repeatFr: 'Lundi je travaille et le week-end je suis libre.',
           promptDe: 'Was machst du am Samstag und am Sonntag?',
           promptFr: 'Dis à voix haute ce que tu fais samedi et dimanche.',
-          modelDe: 'Am Samstag kaufe ich ein und am Sonntag schlafe ich lang.',
+          modelDe: 'Am Samstag kaufe ich ein und am Sonntag schlafe ich lange.',
         },
       },
       {

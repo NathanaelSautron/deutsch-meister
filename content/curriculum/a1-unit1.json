@@ -114,7 +114,7 @@
       "prompt": "Complète avec le verbe « sein » au présent : Ich ___ aus Frankreich.",
       "contextDe": "Ich ___ aus Frankreich.",
       "acceptedAnswers": ["bin"],
-      "explanation": "Avec « ich », « sein » donne « bin » (verbes.csv).",
+      "explanation": "Avec « ich », « sein » donne « bin ».",
       "errorCategory": "verbe",
       "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
     },
@@ -127,7 +127,7 @@
       "prompt": "Complète avec « sprechen » : Du ___ schon gut Deutsch!",
       "contextDe": "Du ___ schon gut Deutsch!",
       "acceptedAnswers": ["sprichst"],
-      "explanation": "« sprechen » est un verbe fort avec changement e→i à la 2e et 3e personne du singulier : du sprichst (verbes.csv).",
+      "explanation": "« sprechen » est un verbe fort avec changement e→i à la 2e et 3e personne du singulier : du sprichst.",
       "errorCategory": "verbe",
       "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
     },
@@ -140,7 +140,7 @@
       "prompt": "Complète avec « arbeiten » : Er ___ in Berlin.",
       "contextDe": "Er ___ in Berlin.",
       "acceptedAnswers": ["arbeitet"],
-      "explanation": "Le radical « arbeit- » se termine par -t : on intercale un -e- → er arbeitet (verbes.csv).",
+      "explanation": "Le radical « arbeit- » se termine par -t : on intercale un -e- → er arbeitet.",
       "errorCategory": "verbe",
       "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
     },
@@ -153,7 +153,7 @@
       "prompt": "Complète avec « heißen » : Wie ___ du?",
       "contextDe": "Wie ___ du?",
       "acceptedAnswers": ["heißt"],
-      "explanation": "Le radical finit par ß, on ajoute seulement -t : du heißt (verbes.csv).",
+      "explanation": "Le radical finit par ß, on ajoute seulement -t : du heißt.",
       "errorCategory": "verbe",
       "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
     },
@@ -167,7 +167,7 @@
       "contextDe": "___ Tisch ist groß.",
       "options": ["Der", "Die", "Das", "Den"],
       "acceptedAnswers": ["Der"],
-      "explanation": "« Tisch » est masculin (der, noms.csv) et sujet de la phrase → Nominatif : Der.",
+      "explanation": "« Tisch » est masculin (der) et sujet de la phrase → Nominatif : Der.",
       "errorCategory": "genre",
       "source": { "origin": "file", "file": "sources/donnees/noms.csv" }
     },
@@ -193,7 +193,7 @@
       "prompt": "Complète avec la négation (kein/keine/keinen) : Ich habe ___ Zeit.",
       "contextDe": "Ich habe ___ Zeit.",
       "acceptedAnswers": ["keine"],
-      "explanation": "« Zeit » est féminin (die, noms.csv) et COD → Accusatif féminin négatif : keine.",
+      "explanation": "« Zeit » est féminin (die) et COD → Accusatif féminin négatif : keine.",
       "errorCategory": "cas",
       "source": { "origin": "file", "file": "sources/grammaire/memo_grammaire_A1_B1.md" }
     },
@@ -206,7 +206,7 @@
       "prompt": "Quel est le genre du mot composé « Haustür » ?",
       "options": ["der Haustür", "die Haustür", "das Haustür"],
       "acceptedAnswers": ["die Haustür"],
-      "explanation": "Dans un nom composé, le dernier élément donne le genre : die Tür → die Haustür (noms.csv).",
+      "explanation": "Dans un nom composé, le dernier élément donne le genre : die Tür → die Haustür.",
       "errorCategory": "genre",
       "source": { "origin": "file", "file": "sources/donnees/noms.csv" }
     },
@@ -313,7 +313,7 @@
       "type": "translate",
       "prompt": "Traduis en allemand : « Je ne comprends pas le mot. »",
       "acceptedAnswers": ["Ich verstehe das Wort nicht", "Das Wort verstehe ich nicht"],
-      "explanation": "« Wort » est neutre (das, noms.csv). Avec un article défini (das), la négation est « nicht » en fin de phrase.",
+      "explanation": "« Wort » est neutre (das). Avec un article défini (das), la négation est « nicht » en fin de phrase.",
       "errorCategory": "vocabulaire",
       "source": { "origin": "ai_unverified", "note": "Généré par IA, formes vérifiées dans noms.csv et verbes.csv" }
     },
@@ -366,7 +366,7 @@
       "prompt": "Complète avec « haben » : ___ du heute Zeit?",
       "contextDe": "___ du heute Zeit?",
       "acceptedAnswers": ["Hast"],
-      "explanation": "Avec « du », « haben » perd le b : du hast (verbes.csv). En début de phrase, majuscule : Hast.",
+      "explanation": "Avec « du », « haben » perd le b : du hast. En début de phrase, majuscule : Hast.",
       "errorCategory": "verbe",
       "source": { "origin": "file", "file": "sources/donnees/verbes.csv" }
     },
@@ -379,7 +379,7 @@
       "prompt": "En Autriche et en Bavière, comment appelle-t-on souvent « das Brötchen » ?",
       "options": ["die Semmel", "das Brot", "der Kaffee", "die Sprache"],
       "acceptedAnswers": ["die Semmel"],
-      "explanation": "En Autriche et dans le sud de l'Allemagne, on dit « die Semmel » (noms.csv) ; en Suisse alémanique, « das Brötli » ou « das Weggli ».",
+      "explanation": "En Autriche et dans le sud de l'Allemagne, on dit « die Semmel » ; en Suisse alémanique, « das Brötli » ou « das Weggli ».",
       "errorCategory": "vocabulaire",
       "source": { "origin": "file", "file": "sources/donnees/noms.csv" }
     },

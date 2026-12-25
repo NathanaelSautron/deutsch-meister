@@ -144,12 +144,12 @@ export const ADVANCED_LEVEL_PLANS: Array<{
               {
                 id: 'a2l2-b2',
                 kind: 'cloze',
-                promptFr: 'Complète au datif (meine Freundin → féminin) : « J’offre un cadeau à mon amie. »',
-                sentenceWithBlank: 'Ich schenke ___ Freundin ein schönes Geschenk.',
-                translationFr: 'J’offre un beau cadeau à mon amie.',
+                promptFr: 'Complète au datif (meine Freundin → féminin) : « J’achète un cadeau à mon amie. »',
+                sentenceWithBlank: 'Ich kaufe ___ Freundin ein schönes Geschenk.',
+                translationFr: 'J’achète un beau cadeau à mon amie.',
                 accepted: ['meiner'],
                 hintFr: 'Datif féminin : meine → meiner.',
-                explanationFr: 'À qui j’offre ? À mon amie (féminin datif) → meiner Freundin.',
+                explanationFr: 'À qui est-ce destiné ? À mon amie (féminin datif) → meiner Freundin.',
                 errorCategory: 'cas',
               },
               {
@@ -166,15 +166,15 @@ export const ADVANCED_LEVEL_PLANS: Array<{
               title: 'Un cadeau d’anniversaire',
               lines: [
                 { speaker: 'Anna', de: 'Alles Gute zum Geburtstag! Ich habe dir ein Geschenk mitgebracht.', fr: 'Joyeux anniversaire ! Je t’ai apporté un cadeau.' },
-                { speaker: 'Tom', de: 'Oh, danke dir! Der Schal gefällt mir riesig und passt mir perfekt!', fr: 'Oh, merci ! L’écharpe me plaît énormément et me va parfaitement !' },
+                { speaker: 'Tom', de: 'Oh, danke dir! Der Pullover gefällt mir riesig und passt mir perfekt!', fr: 'Oh, merci ! Le pull me plaît énormément et me va parfaitement !' },
               ],
               questionFr: 'Comment réagit Tom au cadeau d’Anna ?',
               options: ['Il ne lui plaît pas', 'Il lui plaît beaucoup et lui va parfaitement', 'Il le trouve trop grand'],
               correctIndex: 1,
             },
             speaking: {
-              repeatDe: 'Ich danke dir für deine Hilfe, das gefällt mir sehr gut.',
-              repeatFr: 'Je te remercie pour ton aide, cela me plaît beaucoup.',
+              repeatDe: 'Ich danke dir für das Geschenk, es gefällt mir sehr gut.',
+              repeatFr: 'Je te remercie pour le cadeau, il me plaît beaucoup.',
               promptDe: 'Was gefällt dir an deiner Stadt und wem hilfst du oft?',
               promptFr: 'Réponds à voix haute en utilisant « gefällt mir » et « ich helfe meinem/meiner… ».',
               modelDe: 'An meiner Stadt gefällt mir der Park. Am Wochenende helfe ich oft meiner Familie.',
@@ -194,7 +194,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
             grammarRule: {
               title: 'Wo? (Datif) vs Wohin? (Accusatif)',
               sentences: [
-                'Avec an, auf, in, neben, über, unter, vor, zwischen : demande-toi s’il y a changement de lieu.',
+                'Avec an, auf, in, neben, über, unter, vor, hinter, zwischen : demande-toi s’il y a changement de lieu.',
                 'Mouvement / destination (wohin? : stellen, legen, gehen) → Accusatif : « Ich stelle die Flasche auf den Tisch ».',
                 'Position fixe (wo? : stehen, liegen, sein) → Datif : « Die Flasche steht auf dem Tisch ».',
               ],
@@ -651,7 +651,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
             dialogue: {
               title: 'Demander conseil',
               lines: [
-                { speaker: 'Marc', de: 'Ich überlege, ob ich für ein Jahr nach Wien ziehen soll. Was würdest du tun?', fr: 'Je réfléchis à déménager à Vienne pour un an. Que ferais-tu ?' },
+                { speaker: 'Marc', de: 'Ich überlege, ob ich für ein Jahr nach Wien ziehen soll. Was würdest du tun?', fr: 'Je me demande si je dois m’installer à Vienne pour un an. Que ferais-tu ?' },
                 { speaker: 'Clara', de: 'Hätte ich die Möglichkeit, würde ich sofort ja sagen! So eine Erfahrung wäre unbezahlbar.', fr: 'Si j’en avais la possibilité, je dirais oui tout de suite ! Une telle expérience n’aurait pas de prix.' },
               ],
               questionFr: 'Que conseille Clara à Marc ?',
@@ -898,7 +898,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
               repeatFr: 'J’apprends chaque jour pour atteindre sûrement mon objectif.',
               promptDe: 'Was tust du, um besser Deutsch zu sprechen?',
               promptFr: 'Réponds à voix haute avec « um … zu » et « Ich versuche, … zu … ».',
-              modelDe: 'Ich höre jeden Tag Podcasts, um native Sprecher besser zu verstehen. Außerdem versuche ich, laut auf Deutsch zu denken.',
+              modelDe: 'Ich höre jeden Tag Podcasts, um Muttersprachler besser zu verstehen. Außerdem versuche ich, laut auf Deutsch zu denken.',
             },
           },
           {
@@ -965,7 +965,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
               title: 'Invitation spontanée',
               lines: [
                 { speaker: 'Lukas', de: 'Sag mal, was machst du eigentlich am Sonntag? Komm doch einfach mal auf einen Kaffee vorbei!', fr: 'Dis donc, tu fais quoi au fait dimanche ? Passe donc prendre un café !' },
-                { speaker: 'Clara', de: 'Das klingt nach einem wirklich guten Plan! Ich bringe halt noch Kuchen mit.', fr: 'Ça ressemble à un vraiment bon plan ! Bon, j’apporte aussi du gâteau.' },
+                { speaker: 'Clara', de: 'Das klingt nach einem wirklich guten Plan! Ich bringe noch Kuchen mit.', fr: 'Voilà un très bon plan ! J’apporte aussi du gâteau.' },
               ],
               questionFr: 'Quel effet produit « doch … mal » dans « Komm doch einfach mal vorbei! » ?',
               options: ['Un ordre sec', 'Une invitation chaleureuse et détendue', 'Un reproche'],
@@ -1093,7 +1093,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
                 'Si le Konjunktiv I est identique à l’indicatif (souvent au pluriel : sie haben), on bascule sur le Konjunktiv II (sie hätten).',
               ],
               examples: [
-                { de: 'Laut einer aktuellen Studie steige die Nachfrage weiter an.', fr: 'Selon une étude récente, la demande continuerait d’augmenter.' },
+                { de: 'Die Autoren der Studie betonen, die Nachfrage steige weiter an.', fr: 'Les auteurs de l’étude soulignent que la demande continue d’augmenter.' },
                 { de: 'Im Bericht heißt es, die Reform sei dringend notwendig.', fr: 'Dans le rapport, il est dit que la réforme est urgente.' },
               ],
             },
@@ -1138,7 +1138,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
             dialogue: {
               title: 'Commenter un article',
               lines: [
-                { speaker: 'Journaliste', de: 'Laut einer neuen Studie steige der Bedarf an mehrsprachigen Fachkräften weiter an.', fr: 'Selon une nouvelle étude, le besoin de spécialistes multilingues continuerait de croître.' },
+                { speaker: 'Journaliste', de: 'In einer neuen Studie heißt es, der Bedarf an mehrsprachigen Fachkräften steige weiter an.', fr: 'D’après une nouvelle étude, le besoin de spécialistes multilingues continue de croître.' },
                 { speaker: 'Analyste', de: 'Die Autorinnen betonen zudem, regelmäßiges Sprechen sei wirksamer als reines Auswendiglernen.', fr: 'Les auteures soulignent en outre que parler régulièrement serait plus efficace que le pur par-cœur.' },
               ],
               questionFr: 'Pourquoi la journaliste utilise-t-elle « steige » et « sei » ?',
@@ -1247,7 +1247,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
               title: 'Exprimer la possibilité sans alourdir la phrase',
               sentences: [
                 '« sich lassen + infinitif » remplace élégamment « können + passif » : « Das Problem lässt sich lösen » = « Das Problem kann gelöst werden ».',
-                'Les adjectifs en « -bar » ou « -lich » jouent le même rôle : « vermeidbar » (évitable), « akzeptabel ».',
+                'Les adjectifs en « -bar » ou « -lich » jouent le même rôle : « vermeidbar » (évitable), « verständlich » (compréhensible).',
                 'C’est l’une des marques les plus appréciées du niveau B2/C1.',
               ],
               examples: [
@@ -1638,7 +1638,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
               repeatFr: 'C’est sans doute l’explication la plus plausible.',
               promptDe: 'Ein Kollege kommt 40 Minuten zu spät und geht nicht ans Telefon. Äußere 2 Vermutungen mit «muss» und «dürfte»!',
               promptFr: 'Formule 2 hypothèses nuancées à voix haute avec « muss … haben » et « dürfte ».',
-              modelDe: 'Er muss im Stau stehen geblieben sein — oder sein Zug dürfte Verspätung haben.',
+              modelDe: 'Er muss im Stau stecken geblieben sein — oder sein Zug dürfte Verspätung haben.',
             },
           },
           {
@@ -1706,7 +1706,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
               title: 'Synthèse d’un rapport',
               lines: [
                 { speaker: 'Chercheur', de: 'Das neu entwickelte Verfahren reduziert den Energieverbrauch um fast dreißig Prozent.', fr: 'Le procédé nouvellement développé réduit la consommation d’énergie de près de trente pour cent.' },
-                { speaker: 'Journaliste', de: 'Und die öffentlich geführte Debatte zeigt, dass eine tragfähige Lösung politisches Augenmaß erfordert.', fr: 'Et le débat mené publiquement montre qu’une solution viable exige de la mesure politique.' },
+                { speaker: 'Journaliste', de: 'Und die öffentlich geführte Debatte zeigt, dass eine tragfähige Lösung politisches Augenmaß erfordert.', fr: 'Et le débat mené publiquement montre qu’une solution viable demande du discernement politique.' },
               ],
               questionFr: 'Que signifie « die öffentlich geführte Debatte » en proposition relative ?',
               options: ['Die Debatte, die öffentlich geführt wird', 'Die Debatte, die niemand führt', 'Die Debatte von morgen'],
@@ -1775,7 +1775,7 @@ export const ADVANCED_LEVEL_PLANS: Array<{
                 id: 'c1l4-b3',
                 kind: 'write',
                 promptFr: 'Traduis en allemand : « Sur une question aussi complexe, il convient de nuancer précisément. »',
-                accepted: ['Bei einer so komplexen Frage gilt es genau zu differenzieren', 'Bei einer so vielschichtigen Frage gilt es genau zu differenzieren'],
+                accepted: ['Bei einer so komplexen Frage gilt es, genau zu differenzieren', 'Bei einer so vielschichtigen Frage gilt es, genau zu differenzieren'],
                 hintFr: 'gilt es + genau zu differenzieren.',
                 explanationFr: '« es gilt + zu + infinitif » = il convient / il s’agit de.',
                 errorCategory: 'vocabulaire',
