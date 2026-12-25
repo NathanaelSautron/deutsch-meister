@@ -6,6 +6,8 @@
  * - Sons discrets de réussite (Web Audio API), désactivables
  */
 
+import { estimateSpeechSeconds } from '../domain/shadowing';
+
 export interface SpeakResult {
   ok: boolean;
   reason?: 'no_speech_api' | 'no_german_voice';
@@ -13,6 +15,10 @@ export interface SpeakResult {
 
 let cachedGermanVoice: SpeechSynthesisVoice | null = null;
 let voicesInitialized = false;
+/** Change à chaque nouvelle lecture ou arrêt : une lecture remplacée n'est pas « terminée ». */
+let playbackId = 0;
+/** Référence gardée exprès : sans elle, certains navigateurs n'annoncent jamais la fin. */
+let currentUtterance: SpeechSynthesisUtterance | null = null;
 
 function scoreGermanVoice(v: SpeechSynthesisVoice, preferredLang: string): number {
   const lang = v.lang.toLowerCase();
@@ -68,7 +74,7 @@ export function waitForGermanVoice(timeoutMs = 600): Promise<SpeechSynthesisVoic
 
 export async function speakGermanAsync(
   text: string,
-  options?: { rate?: number; lang?: 'de-DE' | 'de-AT' | 'de-CH'; audioFile?: string }
+  options?: { rate?: number; lang?: 'de-DE' | 'de-AT' | 'de-CH'; audioFile?: string; onEnd?: () => void }
 ): Promise<SpeakResult> {
   const rate = options?.rate ?? 0.9;
   const lang = options?.lang ?? 'de-DE';
@@ -97,13 +103,61 @@ export async function speakGermanAsync(
     return { ok: false, reason: 'no_german_voice' };
   }
 
+  playbackId += 1;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = voice.lang || lang;
   utterance.voice = voice;
   utterance.rate = Math.max(0.55, Math.min(1.4, rate));
-  window.speechSynthesis.speak(utterance);
+  if (options?.onEnd) {
+    utterance.onend = options.onEnd;
+    utterance.onerror = options.onEnd;
+  }
+  currentUtterance = utterance;
+  window.speechSynthesis.speak(currentUtterance);
   return { ok: true };
+}
+
+let resolveCurrent: (() => void) | null = null;
+
+/** Coupe la lecture en cours. */
+export function stopSpeaking(): void {
+  playbackId += 1;
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  resolveCurrent?.();
+}
+
+/**
+ * Lit la phrase et attend la fin. `completed` est faux si la lecture a été coupée ou n'a pas eu lieu ;
+ * `seconds` est la durée réellement écoulée.
+ */
+export async function speakGermanToEnd(
+  text: string,
+  options?: { rate?: number }
+): Promise<{ completed: boolean; seconds: number }> {
+  const rate = options?.rate ?? 0.9;
+  let finish = () => {};
+  const ended = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  resolveCurrent = finish;
+  const before = playbackId;
+  const res = await speakGermanAsync(text, { rate, onEnd: finish });
+  // Une lecture ajoute 1 ; tout autre changement signifie un arrêt ou un remplacement entre-temps.
+  const mine = before + 1;
+  if (!res.ok || playbackId !== mine) return { completed: false, seconds: 0 };
+
+  const startedAt = Date.now();
+  const estimate = estimateSpeechSeconds(text, rate);
+  let timedOut = false;
+  const guard = window.setTimeout(() => {
+    timedOut = true;
+    finish();
+  }, (estimate * 2.5 + 4) * 1000);
+  await ended;
+  window.clearTimeout(guard);
+  if (playbackId !== mine) return { completed: false, seconds: 0 };
+  return { completed: true, seconds: timedOut ? estimate : (Date.now() - startedAt) / 1000 };
 }
 
 export function speakGerman(

@@ -3,7 +3,7 @@ import type { Level } from './schemas';
 import { computeMasteryStatus, type ConceptMasteryRecord, type MasteryStatus } from './mastery';
 import { toLocalDateIso } from '../storage/helpers';
 
-export type ConceptKind = 'grammar' | 'declension' | 'production';
+export type ConceptKind = 'grammar' | 'declension' | 'production' | 'dictation';
 
 export interface ReviewableConcept {
   conceptId: string;

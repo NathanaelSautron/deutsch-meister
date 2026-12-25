@@ -198,6 +198,7 @@ export function App() {
           )}
           {tab === 'review' && (
             <ReviewHub
+              level={profile.estimatedLevel}
               capitalizationMode={profile.capitalizationMode}
               umlautMode={umlautMode}
               speechRate={profile.speechRate}

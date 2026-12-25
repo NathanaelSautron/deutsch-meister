@@ -1,4 +1,5 @@
 import { DECLENSION_UNITS } from './declension-units';
+import { DICTATION_UNITS } from './dictation-units';
 import { PRODUCTION_UNITS } from './production-units';
 import { GRAMMAR_CARDS } from '../features/GrammarHub';
 import type { ReviewableConcept } from '../domain/conceptReview';
@@ -23,6 +24,14 @@ export const ALL_REVIEWABLE_CONCEPTS: ReviewableConcept[] = [
   ...PRODUCTION_UNITS.map((u) => ({
     conceptId: u.conceptId,
     kind: 'production' as const,
+    level: u.level,
+    title: u.title,
+    objective: u.objective,
+    drills: u.drills,
+  })),
+  ...DICTATION_UNITS.map((u) => ({
+    conceptId: u.conceptId,
+    kind: 'dictation' as const,
     level: u.level,
     title: u.title,
     objective: u.objective,

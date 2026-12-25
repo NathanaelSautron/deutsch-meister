@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Layers, RotateCcw, Mic, BookOpen, CheckCircle2, GraduationCap, Play, Clock, Sparkles } from 'lucide-react';
+import { Volume2, Layers, RotateCcw, Mic, BookOpen, CheckCircle2, GraduationCap, Play, Clock, Sparkles } from 'lucide-react';
 import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
 import { checkGermanAnswer } from '../domain/answerChecker';
 import {
@@ -9,6 +9,9 @@ import {
   type ScheduledConceptReview,
 } from '../domain/conceptReview';
 import type { ConceptMasteryRecord } from '../domain/mastery';
+import type { Level } from '../domain/schemas';
+import { speakGerman } from '../audio/speech';
+import { findDictationItem } from '../content/dictation-units';
 import { findProductionItem } from '../content/production-units';
 import { ALL_REVIEWABLE_CONCEPTS } from '../content/reviewableConcepts';
 import {
@@ -19,7 +22,7 @@ import {
   type ErrorLogRecord,
 } from '../storage/db';
 import { VocabularyModule } from './VocabularyModule';
-import { SpeakingAndListening } from './SpeakingAndListening';
+import { OralHub } from './OralHub';
 import { ReadingWritingHub } from './ReadingWritingHub';
 import { GermanInputBar } from '../components/GermanInputBar';
 import { DrillRunner, type DrillItem } from '../components/DrillRunner';
@@ -31,14 +34,17 @@ const KIND_LABEL: Record<ConceptKind, string> = {
   declension: 'Déclinaison',
   grammar: 'Grammaire',
   production: 'Phrases',
+  dictation: 'Dictée',
 };
 const STEP_BY_KIND = {
   declension: 'declension',
   grammar: 'grammar',
   production: 'writing',
+  dictation: 'writing',
 } as const;
 
 interface ReviewHubProps {
+  level: Level;
   capitalizationMode: CapitalizationMode;
   umlautMode?: UmlautMode;
   speechRate: number;
@@ -49,6 +55,7 @@ interface ReviewHubProps {
 }
 
 export const ReviewHub: React.FC<ReviewHubProps> = ({
+  level,
   capitalizationMode,
   umlautMode = 'tolerant',
   speechRate,
@@ -122,7 +129,9 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
   const unresolved = errors.filter((e) => !e.resolved);
   const currentErr = unresolved[retryIdx % Math.max(1, unresolved.length)];
 
-  const currentSentence = currentErr ? findProductionItem(currentErr.expected) : undefined;
+  const currentSentence = currentErr
+    ? findProductionItem(currentErr.expected) ?? findDictationItem(currentErr.expected)
+    : undefined;
 
   const handleCheckErr = async () => {
     if (!currentErr) return;
@@ -209,7 +218,7 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
           }`}
         >
           <Mic className="w-4 h-4 shrink-0" />
-          <span>Oral libre</span>
+          <span>Oral</span>
         </button>
         <button
           type="button"
@@ -392,6 +401,15 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
                   <p className="text-base font-bold text-slate-900 dark:text-white">
                     {currentErr.prompt}
                   </p>
+                  {currentSentence?.dictation && (
+                    <button
+                      type="button"
+                      onClick={() => speakGerman(currentErr.expected, { rate: speechRate })}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold min-h-[44px] cursor-pointer"
+                    >
+                      <Volume2 className="w-4 h-4" /> Écouter la phrase
+                    </button>
+                  )}
                 </div>
 
                 <GermanInputBar
@@ -448,8 +466,13 @@ export const ReviewHub: React.FC<ReviewHubProps> = ({
       )}
 
       {subTab === 'speaking' && (
-        <SpeakingAndListening
+        <OralHub
+          onProgress={() => void loadData()}
+          level={level}
+          capitalizationMode={capitalizationMode}
+          umlautMode={umlautMode}
           speechRate={speechRate}
+          soundEffectsEnabled={soundEffectsEnabled}
           onSpeechRateChange={onSpeechRateChange}
         />
       )}

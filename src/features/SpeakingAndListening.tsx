@@ -10,6 +10,9 @@ interface SpeakingProps {
   onSpeechRateChange: (rate: number) => void;
 }
 
+/** Répéter avec la voix a maintenant son propre module. */
+const PROMPTS = A1_UNIT1.speakingPrompts.filter((p) => p.mode !== 'shadowing');
+
 const MINIMAL_PAIRS = [
   { id: 'mp-1', a: 'schon', aFr: 'déjà', b: 'schön', bFr: 'beau', focus: 'o simple vs ö (comme « feu »)' },
   { id: 'mp-2', a: 'Stadt', aFr: 'ville', b: 'Staat', bFr: 'État', focus: 'a court vs a long' },
@@ -21,7 +24,7 @@ export const SpeakingAndListening: React.FC<SpeakingProps> = ({
   speechRate,
   onSpeechRateChange,
 }) => {
-  const [selectedPromptId, setSelectedPromptId] = useState(A1_UNIT1.speakingPrompts[0].id);
+  const [selectedPromptId, setSelectedPromptId] = useState(PROMPTS[0].id);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [timerModeSec, setTimerModeSec] = useState<number>(180);
   const [recording, setRecording] = useState(false);
@@ -33,9 +36,7 @@ export const SpeakingAndListening: React.FC<SpeakingProps> = ({
   const chunksRef = useRef<Blob[]>([]);
   const recStartRef = useRef<number>(0);
 
-  const prompt =
-    A1_UNIT1.speakingPrompts.find((p) => p.id === selectedPromptId) ??
-    A1_UNIT1.speakingPrompts[0];
+  const prompt = PROMPTS.find((p) => p.id === selectedPromptId) ?? PROMPTS[0];
 
   useEffect(() => {
     void db.recordings.orderBy('date').reverse().toArray().then(setRecordings);
@@ -110,7 +111,7 @@ export const SpeakingAndListening: React.FC<SpeakingProps> = ({
             Parler couramment, Écoute & Prononciation
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            L’oral dès la 1re semaine : réponses éclair 5 s, phrases réflexes, 3-2-1 min, shadowing et enregistrements datés.
+            L’oral dès la 1re semaine : réponses éclair 5 s, phrases réflexes, 3-2-1 min et enregistrements datés.
           </p>
         </div>
 
@@ -127,9 +128,9 @@ export const SpeakingAndListening: React.FC<SpeakingProps> = ({
         </label>
       </div>
 
-      {/* Sélecteur des 6 modes d'oral */}
+      {/* Sélecteur des modes d'oral */}
       <div className="flex flex-wrap gap-2">
-        {A1_UNIT1.speakingPrompts.map((p) => (
+        {PROMPTS.map((p) => (
           <button
             key={p.id}
             type="button"

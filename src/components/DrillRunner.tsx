@@ -21,13 +21,14 @@ import {
 } from '../domain/answerChecker';
 import { secondsForQuestion, secondsLeft } from '../domain/questionTimer';
 import { logUserError, recordConceptScore, recordDailyActivity } from '../storage/db';
-import { playFeedbackChime, speakGerman } from '../audio/speech';
+import { playFeedbackChime, speakGerman, stopSpeaking } from '../audio/speech';
 import { useChoiceHotkeys } from '../hooks/useChoiceHotkeys';
 import { closestAccepted, describeSentenceGap, productionHints } from '../domain/sentenceProduction';
 import { AnswerDiff } from './AnswerDiff';
 import { ChoiceList } from './ChoiceList';
 import { GermanInputBar } from './GermanInputBar';
 import { ClickableGermanText } from './ClickableGermanText';
+import { NoVoiceNotice } from './NoVoiceNotice';
 
 /** Un exercice court (QCM ou saisie) avec sa règle d'explication. */
 export interface DrillItem {
@@ -44,6 +45,8 @@ export interface DrillItem {
   translationFr?: string;
   /** Vrai si l'on attend une phrase entière, écrite à partir de `sentence`. */
   production?: boolean;
+  /** Dictée : la phrase attendue est lue à voix haute, jamais affichée avant la réponse. */
+  dictation?: boolean;
   /** Options du QCM. Absent = réponse à écrire (production). */
   options?: string[];
   accepted: string[];
@@ -143,11 +146,14 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   const [showRule, setShowRule] = useState(false);
   const [timed, setTimed] = useState(false);
   const [timeLeft, setTimeLeft] = useState(0);
+  const [noVoice, setNoVoice] = useState(false);
+  const [skipped, setSkipped] = useState(0);
 
   const entry = queue[pos];
   const item = entry?.item;
 
   const restart = () => {
+    setSkipped(0);
     setHintsShown(0);
     setQueue(buildQueue(items));
     setPos(0);
@@ -263,7 +269,8 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   timeoutRef.current = handleTimeout;
 
   const questionKind = entry?.options ? 'choice' : item?.production ? 'sentence' : 'word';
-  const ticking = timed && !feedback && !finished;
+  // Pas de chrono pour une dictée : l'écoute prendrait le temps de la réponse.
+  const ticking = timed && !item?.dictation && !feedback && !finished;
   useEffect(() => {
     if (!ticking) return;
     const deadline = Date.now() + secondsForQuestion(questionKind) * 1000;
@@ -279,8 +286,29 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
     return () => window.clearInterval(id);
   }, [ticking, pos, questionKind]);
 
+  const dictate = (rate = speechRate) => {
+    if (!item) return;
+    setNoVoice(false);
+    speakGerman(item.accepted[0], { rate, onNoGermanVoice: () => setNoVoice(true) });
+  };
+  useEffect(() => {
+    if (!item?.dictation || finished) return;
+    dictate();
+    return stopSpeaking;
+  }, [pos, item?.id, finished]);
+
+  /** Sans voix allemande, la dictée est impossible : on passe, sans rien compter. */
+  const skip = () => {
+    if (!entry?.isRetry) setSkipped((n) => n + 1);
+    advance();
+  };
+
   const next = () => {
     if (!feedback) return;
+    advance();
+  };
+
+  const advance = () => {
     setFeedback(null);
     setPicked(null);
     setInput('');
@@ -305,7 +333,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
 
   // ---------- Bilan ----------
   if (finished) {
-    const pct = Math.round((firstTryCorrect / Math.max(1, items.length)) * 100);
+    const pct = Math.round((firstTryCorrect / Math.max(1, items.length - skipped)) * 100);
     return (
       <div className="space-y-5 max-w-2xl mx-auto">
         <button
@@ -318,9 +346,11 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-4">
           <div className="text-center space-y-2">
             <CheckCircle2 className={`w-12 h-12 mx-auto ${pct >= 85 ? 'text-emerald-500' : pct >= 60 ? 'text-amber-500' : 'text-rose-500'}`} />
-            <h2 className="text-xl font-bold">Bilan : {firstTryCorrect} / {items.length} du premier coup ({pct} %)</h2>
+            <h2 className="text-xl font-bold">Bilan : {firstTryCorrect} / {items.length - skipped} du premier coup ({pct} %)</h2>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              {pct >= 85
+              {skipped === items.length
+                ? 'Rien n’a été compté : cette série a besoin d’une voix allemande sur ton appareil.'
+                : pct >= 85
                 ? 'Très solide. Reviens dans quelques jours pour confirmer : c’est l’écart dans le temps qui ancre la notion.'
                 : pct >= 60
                 ? 'Bonne base, mais pas encore automatique. Refais la série demain.'
@@ -369,7 +399,11 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
 
   const fullSentence = filledSentence(item);
   const spokenSentence = item.production ? feedback?.model : fullSentence;
-  const hints = item.production ? productionHints(item.accepted[0]) : [];
+  const hints = item.dictation
+    ? [`Le sens : ${item.translationFr}`, productionHints(item.accepted[0])[0]]
+    : item.production
+    ? productionHints(item.accepted[0])
+    : [];
   const correctIndices = entry.options
     ? entry.options.map((o, i) => (item.accepted.includes(o) ? i : -1)).filter((i) => i >= 0)
     : [];
@@ -405,7 +439,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
           )}
         </div>
 
-        <button
+        {!item.dictation && <button
           type="button"
           aria-pressed={timed}
           onClick={() => setTimed((v) => !v)}
@@ -419,12 +453,43 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
         >
           <Timer className="w-4 h-4" />
           {!timed ? 'Répondre contre la montre' : ticking ? `${timeLeft} s · arrêter le chrono` : 'Arrêter le chrono'}
-        </button>
+        </button>}
 
         {/* Énoncé */}
         <div className="space-y-2">
           {item.instruction && (
             <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">{item.instruction}</p>
+          )}
+          {item.dictation && !feedback && (
+            noVoice ? (
+              <div className="space-y-2">
+                <NoVoiceNotice onRetry={() => dictate()} />
+                <button
+                  type="button"
+                  onClick={skip}
+                  className="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-semibold min-h-[44px] cursor-pointer"
+                >
+                  Passer cette phrase
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => dictate()}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-3 text-sm font-bold min-h-[52px] cursor-pointer"
+                >
+                  <Volume2 className="w-5 h-5" /> Réécouter
+                </button>
+                <button
+                  type="button"
+                  onClick={() => dictate(Math.max(0.6, speechRate - 0.25))}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-3 text-sm font-semibold min-h-[52px] cursor-pointer"
+                >
+                  <Volume2 className="w-4 h-4" /> Lentement
+                </button>
+              </div>
+            )
           )}
           {item.sentence && (
             <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-4 py-3.5">
@@ -468,7 +533,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
               disabled={Boolean(feedback)}
               multiline={item.production}
               ariaLabel="Ta réponse en allemand"
-              placeholder={item.production ? 'Écris la phrase entière' : 'Écris le mot manquant'}
+              placeholder={item.dictation ? 'Écris ce que tu entends' : item.production ? 'Écris la phrase entière' : 'Écris le mot manquant'}
             />
             {hintsShown > 0 && !feedback && (
               <ul aria-live="polite" className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3 text-sm space-y-1">
@@ -529,6 +594,9 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
               <p className="text-base font-semibold">
                 <ClickableGermanText text={feedback.model} />
               </p>
+            )}
+            {item.dictation && (
+              <p lang="fr" className="text-sm text-slate-600 dark:text-slate-300 italic">{item.translationFr}</p>
             )}
             <div className="flex flex-wrap gap-2">
               {spokenSentence && (
