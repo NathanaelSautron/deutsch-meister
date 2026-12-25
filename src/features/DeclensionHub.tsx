@@ -1,14 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Play, Shuffle, Sparkles, Table2, Info } from 'lucide-react';
+import { ChevronDown, ChevronUp, ArrowRight, Play, Shuffle, Sparkles, Table2, Info } from 'lucide-react';
 import { DECLENSION_UNITS, DECLENSION_UNIT_BY_ID, type DeclensionUnit } from '../content/declension-units';
 import { DECLENSION_TABLES, PERSONAL_PRONOUNS } from '../domain/declensions';
 import { computeMasteryStatus, type ConceptMasteryRecord, type MasteryStatus } from '../domain/mastery';
-import { GENDER_STYLE, type GrammaticalCase } from '../domain/schemas';
+import { GENDER_STYLE, type GrammaticalCase, type Level } from '../domain/schemas';
 import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
 import { db } from '../storage/db';
 import { DrillRunner, type DrillItem } from '../components/DrillRunner';
+import { GenderChallenge } from './GenderChallenge';
 
 interface DeclensionHubProps {
+  level: Level;
   capitalizationMode: CapitalizationMode;
   umlautMode?: UmlautMode;
   speechRate: number;
@@ -74,6 +76,7 @@ const UnitRule: React.FC<{ unit: DeclensionUnit }> = ({ unit }) => (
 );
 
 export const DeclensionHub: React.FC<DeclensionHubProps> = ({
+  level,
   capitalizationMode,
   umlautMode = 'tolerant',
   speechRate,
@@ -83,6 +86,7 @@ export const DeclensionHub: React.FC<DeclensionHubProps> = ({
   const [openUnitId, setOpenUnitId] = useState<string>('');
   const [session, setSession] = useState<{ title: string; objective: string; items: DrillItem[]; unit?: DeclensionUnit } | null>(null);
   const [showTables, setShowTables] = useState(false);
+  const [showChallenge, setShowChallenge] = useState(false);
 
   const loadMastery = useCallback(async () => {
     const list = await db.mastery.toArray();
@@ -126,6 +130,17 @@ export const DeclensionHub: React.FC<DeclensionHubProps> = ({
       items,
     });
   };
+
+  if (showChallenge) {
+    return (
+      <GenderChallenge
+        level={level}
+        speechRate={speechRate}
+        soundEffectsEnabled={soundEffectsEnabled}
+        onBack={() => setShowChallenge(false)}
+      />
+    );
+  }
 
   if (session) {
     return (
@@ -198,6 +213,19 @@ export const DeclensionHub: React.FC<DeclensionHubProps> = ({
           « Maîtrisé » = au moins 85 % de réussite lors de deux séances d’au moins 5 réponses, espacées d’au moins 7 jours.
         </p>
       </div>
+
+      <button
+        type="button"
+        onClick={() => setShowChallenge(true)}
+        className="w-full flex items-center justify-between gap-3 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/40 px-4 py-3 text-left text-sm min-h-[48px] cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950"
+      >
+        <span>
+          <strong>Défi genre 60 s</strong> : <span lang="de">der, die</span> ou <span lang="de">das</span>, le plus vite possible.
+        </span>
+        <span className="inline-flex items-center gap-1 font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
+          Jouer <ArrowRight className="w-4 h-4" />
+        </span>
+      </button>
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {(['der', 'die', 'das', 'plural'] as const).map((g) => (

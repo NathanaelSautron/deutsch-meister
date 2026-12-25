@@ -8,6 +8,7 @@ import {
   type LegacyMasteryRecord,
 } from '../domain/mastery';
 import type { CapitalizationMode, UmlautMode } from '../domain/answerChecker';
+import type { GenderBest } from '../domain/genderChallenge';
 import type { ErrorCategory, Level } from '../domain/schemas';
 import { cardDirections, isUserLexemeId, isUserWordRecord, userWordToLexeme, type UserWordRecord } from '../domain/userWords';
 import { isErrorResolved, recordErrorSuccess, toLocalDateIso } from './helpers';
@@ -37,6 +38,8 @@ export interface UserProfileRecord {
   /** Mots déjà présentés à l'utilisateur : aucun mot n'est interrogé avant d'être présenté. */
   presentedLexemeIds?: string[];
   declensionHeatmap: Record<string, { attempts: number; errors: number }>;
+  /** Meilleur score du défi genre, par niveau. */
+  genderChallengeBests?: Partial<Record<Level, GenderBest>>;
 }
 
 export interface ErrorLogRecord {

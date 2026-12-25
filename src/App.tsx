@@ -219,6 +219,7 @@ export function App() {
           )}
           {tab === 'declensions' && (
             <DeclensionHub
+              level={profile.estimatedLevel}
               capitalizationMode={profile.capitalizationMode}
               umlautMode={umlautMode}
               speechRate={profile.speechRate}

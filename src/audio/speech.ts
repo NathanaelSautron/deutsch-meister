@@ -190,6 +190,8 @@ export function playFeedbackChime(kind: 'success' | 'almost' | 'error', enabled 
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
+    // Le nombre de sorties audio ouvertes est limité : on ferme celle-ci dès la fin du son.
+    osc.onended = () => void ctx.close().catch(() => undefined);
     gain.connect(ctx.destination);
 
     const now = ctx.currentTime;
