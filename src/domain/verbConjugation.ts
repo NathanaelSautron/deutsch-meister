@@ -1,5 +1,16 @@
 import type { Lexeme } from './schemas';
 
+/**
+ * Sens arbitrés : « stoßen » (pousser) prend haben, mais « stoßen auf » (se heurter à), le sens
+ * enseigné ici, prend sein.
+ */
+const AUXILIARY_BY_SENSE: Record<string, 'haben' | 'sein'> = { 'stoßen auf + Akk': 'sein' };
+
+export function auxiliaryOf(lex: Lexeme): 'haben' | 'sein' {
+  const v = lex.verb;
+  return AUXILIARY_BY_SENSE[v?.fixedPreposition ?? ''] ?? (v?.auxiliary === 'sein' ? 'sein' : 'haben');
+}
+
 export interface ConjugatedRow {
   pronoun: string;
   stem: string;
@@ -83,7 +94,7 @@ export function buildPresentRows(lex: Lexeme): ConjugatedRow[] {
 export function buildTenseExamples(lex: Lexeme) {
   const v = lex.verb;
   if (!v) return null;
-  const auxIch = v.auxiliary === 'sein' ? 'bin' : 'habe';
+  const auxIch = auxiliaryOf(lex) === 'sein' ? 'bin' : 'habe';
   const isOralPraet = lex.lemma === 'sein' || lex.lemma === 'haben';
 
   return {

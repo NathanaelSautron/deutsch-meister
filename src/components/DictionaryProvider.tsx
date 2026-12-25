@@ -13,7 +13,9 @@ import { GENDER_STYLE, type Level, type Lexeme } from '../domain/schemas';
 import { lookupGermanWord, searchDictionary } from '../domain/dictionary';
 import { prioritizeLexemeForReview } from '../storage/db';
 import { speakGerman } from '../audio/speech';
+import { auxiliaryOf } from '../domain/verbConjugation';
 import { SourceBadge } from './SourceBadge';
+import { WordFormsTable } from './WordFormsTable';
 
 interface DictionaryContextValue {
   openDictionary: (initialQuery?: string) => void;
@@ -217,9 +219,20 @@ export const DictionaryProvider: React.FC<DictionaryProviderProps> = ({
                     </p>
                     <p>
                       <strong>Passé :</strong> Präteritum <em>{selectedLexeme.verb.praeteritumIch}</em> ·
-                      Perfekt <em>{selectedLexeme.verb.auxiliary === 'sein' ? 'ist' : 'hat'} {selectedLexeme.verb.partizipII}</em>
+                      Perfekt <em>{auxiliaryOf(selectedLexeme) === 'sein' ? 'ist' : 'hat'} {selectedLexeme.verb.partizipII}</em>
                     </p>
                   </div>
+                )}
+
+                {(selectedLexeme.verb || selectedLexeme.noun) && (
+                  <details key={selectedLexeme.id} className="rounded-xl border border-slate-200 dark:border-slate-800 px-3">
+                    <summary className="min-h-[44px] flex items-center text-sm font-semibold cursor-pointer">
+                      Voir toutes les formes
+                    </summary>
+                    <div className="pb-3">
+                      <WordFormsTable lexeme={selectedLexeme} speechRate={speechRate} />
+                    </div>
+                  </details>
                 )}
 
                 {selectedLexeme.grammarNote && (
